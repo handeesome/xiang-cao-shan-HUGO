@@ -43,7 +43,7 @@
     {{ end }}
   </div>
 
-  {{ if default true (default .Site.Params.BookToC .Params.BookToC) }}
+  {{ if partialCached "docs/has-toc.html" . .RelPermalink }}
   <label
     for="toc-control"
     class="book-header-control"

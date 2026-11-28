@@ -8,32 +8,6 @@
 
   <input type="checkbox" class="hidden toggle" id="menu-control" tabindex="-1" aria-hidden="true" />
   <input type="checkbox" class="hidden toggle" id="toc-control" tabindex="-1" aria-hidden="true" />
-{{ if .IsHome }}
-  {{ $banner := resources.Get "images/banner.png" }}
-
-  {{ $small := $banner.Resize "800x webp" }}
-  {{ $medium := $banner.Resize "1200x webp" }}
-  {{ $large := $banner.Resize "1600x webp" }}
-
-  <img
-    src="{{ $medium.RelPermalink }}"
-    srcset="
-      {{ $small.RelPermalink }} 800w,
-      {{ $medium.RelPermalink }} 1200w,
-      {{ $large.RelPermalink }} 1600w
-    "
-    sizes="100vw"
-    width="{{ $medium.Width }}"
-    height="{{ $medium.Height }}"
-    alt="香草山横幅图"
-    class="banner-header"
-    decoding="async"
-    loading="lazy"
-  />
-  <div class="home-banner-theme">
-    {{ partial "home-theme-toggle.html" . }}
-  </div>
-{{ end }}
   <main class="container flex">
     <aside class="book-menu" id="book-menu-panel" aria-label="站点导航">
       <div class="book-menu-content">
@@ -73,7 +47,7 @@
 
     <label for="menu-control" class="hidden book-menu-overlay" aria-hidden="true"></label>
 
-    {{ if default true (default .Site.Params.BookToC .Params.BookToC) }}
+    {{ if partialCached "docs/has-toc.html" . .RelPermalink }}
     <aside class="book-toc">
       <div class="book-toc-content">
         {{ template "toc" . }} <!-- Table of Contents -->
@@ -100,7 +74,7 @@
 {{ define "header" }}
   {{ partial "docs/header" . }}
 
-  {{ if default true (default .Site.Params.BookToC .Params.BookToC) }}
+  {{ if partialCached "docs/has-toc.html" . .RelPermalink }}
   <aside class="hidden clearfix" id="book-mobile-toc" aria-labelledby="book-mobile-toc-title">
     <div class="book-mobile-toc-heading" id="book-mobile-toc-title">本页目录</div>
     {{ partial "docs/mobile-toc" . }}

@@ -269,23 +269,6 @@ audio {
   }
 }
 
-body > img.banner-header {
-  display: block;
-  width: 100%;
-  max-height: 17rem;
-  object-fit: cover;
-  object-position: top;
-  border-bottom: 1px solid var(--gray-200);
-  z-index: 1;
-  position: relative;
-}
-
-@media screen and (max-width: $mobile-breakpoint) {
-  body > img.banner-header {
-    display: none;
-  }
-}
-
 /* Prevent main from overlapping */
 main.container {
   margin-top: 0; /* Just in case */

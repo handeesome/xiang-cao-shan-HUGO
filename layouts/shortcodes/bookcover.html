@@ -18,7 +18,7 @@
     {{ errorf "bookcover: image not found (%s) on %s" $imagePath .Page.File.Path }}
   {{ else }}
     {{ warnf "bookcover: image not found (%s) on %s" $imagePath .Page.File.Path }}
-    <div class="book-cover is-missing" data-author="{{ $author }}">
+    <div class="book-cover is-missing" data-author="{{ $author }}" data-title="{{ $title | plainify }}">
       <a href="{{ $url }}"{{ if $canResume }} data-resume-book{{ end }}>
         <div class="book-cover-placeholder" aria-hidden="true"></div>
         <div class="book-name">{{ $title }}</div>

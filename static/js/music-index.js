@@ -20,9 +20,7 @@
     parseInt(params.get('page') || '1', 10) || 1
   );
   let page = requestedPage;
-  const sortModeFromUrl = params.get('sort') || 'numeric';
-
-  let sortMode = musicSort?.value || sortModeFromUrl || 'numeric';
+  let sortMode = params.get('sort') === 'title' ? 'title' : 'numeric';
 
   const formatDuration = s => {
     if (!s) return '--:--';
@@ -199,7 +197,7 @@
 
   function renderLoadingState() {
     app.innerHTML = renderSkeleton();
-    app.prepend(createMusicStatus('正在加载音乐…', 'loading'));
+    app.prepend(createMusicStatus('正在加载诗歌…', 'loading'));
   }
 
   function setMusicStatus(message, state = '') {
@@ -207,12 +205,13 @@
     if (!status) {
       status = createMusicStatus(message, state);
       app.prepend(status);
-      return;
+      return status;
     }
 
     status.textContent = message;
     if (state) status.dataset.state = state;
     else delete status.dataset.state;
+    return status;
   }
 
   function clearMusicStatus() {
@@ -388,11 +387,16 @@
       if (sequence !== renderSequence) return;
 
       console.warn('[music-index] Failed to refresh music library:', e);
-      if (cachedData) {
-        setMusicStatus('暂时无法更新，当前显示上次加载的内容。', 'warning');
-      } else {
-        app.innerHTML = '<p class="music-load-status" role="alert">加载失败，请稍后重试。</p>';
-      }
+      if (!cachedData) app.replaceChildren();
+      const message = cachedData ? '暂时无法更新，当前显示上次加载的内容。' : '诗歌加载失败。';
+      const status = setMusicStatus(message, 'warning');
+      if (!cachedData) status.setAttribute('role', 'alert');
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'music-retry';
+      retry.textContent = '重试';
+      retry.addEventListener('click', renderFolderPage, { once: true });
+      status.append(' ', retry);
     }
   }
 

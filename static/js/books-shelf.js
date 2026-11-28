@@ -16,13 +16,19 @@
   const sortTrigger = controls.querySelector('[aria-controls="book-sort-dialog"]');
   const authorTrigger = controls.querySelector('[aria-controls="book-author-dialog"]');
   const listToggle = controls.querySelector('[data-shelf-list]');
+  const searchTrigger = controls.querySelector('[aria-controls="book-shelf-search"]');
+  const searchPanel = document.getElementById('book-shelf-search');
+  const searchInput = document.getElementById('book-shelf-query');
+  const searchStatus = document.querySelector('[data-shelf-search-status]');
   const gridImageSizes = new Map(Array.from(shelf.querySelectorAll('img[sizes]'), image => [image, image.sizes]));
   let mode = 'default';
   let selectedAuthor = 'all';
   let listView = false;
+  let query = '';
 
   const zhCompare = (a, b) =>
     (a || '').localeCompare(b || '', 'zh');
+  const searchText = value => (value || '').normalize('NFKC').toLowerCase();
 
   // Use the current shelf to build and validate the available author filters.
   const authorOptions = authorDialog.querySelector('.book-shelf-dialog-options');
@@ -49,13 +55,18 @@
     authorTrigger.classList.toggle('is-active', selectedAuthor !== 'all');
     activeAuthor.textContent = selectedAuthor === 'all' ? '' : `作者：${selectedAuthor}`;
 
-    // Note: book cards are DOM nodes already in the document; we reorder/move them.
-    shelf.innerHTML = '';
-
-    let list = [...books];
-    if (selectedAuthor !== 'all') {
-      list = list.filter(b => b.dataset.author === selectedAuthor);
+    const list = books.filter(({ dataset: { author, title } }) =>
+      (selectedAuthor === 'all' || author === selectedAuthor) &&
+      (!query || searchText(title).includes(query) || searchText(author).includes(query))
+    );
+    if (searchStatus) {
+      searchStatus.textContent = query
+        ? (list.length ? `找到 ${list.length} 本书` : '没有找到符合条件的书。试试其他关键词。')
+        : '';
     }
+
+    // Move the existing book cards so their resume links are preserved.
+    shelf.replaceChildren();
 
     // -------------------------
     // DEFAULT ORDER
@@ -160,6 +171,34 @@
 
   bindDialog(sortDialog, value => { mode = value; });
   bindDialog(authorDialog, value => { selectedAuthor = value; });
+  if (searchTrigger && searchPanel && searchInput) {
+    const closeSearch = () => {
+      searchPanel.hidden = true;
+      searchTrigger.setAttribute('aria-expanded', 'false');
+      searchInput.value = '';
+      query = '';
+      render();
+    };
+    searchTrigger.addEventListener('click', () => {
+      if (!searchPanel.hidden) {
+        closeSearch();
+        return;
+      }
+      searchPanel.hidden = false;
+      searchTrigger.setAttribute('aria-expanded', 'true');
+      searchInput.focus();
+    });
+    searchInput.addEventListener('input', () => {
+      query = searchText(searchInput.value.trim());
+      render();
+    });
+    searchInput.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      closeSearch();
+      searchTrigger.focus({ preventScroll: true });
+    });
+  }
   listToggle.addEventListener('click', () => {
     setListView(!listView);
     saveSettings();

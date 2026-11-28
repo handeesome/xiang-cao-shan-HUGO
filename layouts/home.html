@@ -1,6 +1,9 @@
 {{ define "main" }}
   <article class="markdown book-article">
     <h1 class="visually-hidden">{{ .Title }}</h1>
+    <div class="home-desktop-theme">
+      {{ partial "home-theme-toggle.html" . }}
+    </div>
     {{ $today := time.In "Asia/Shanghai" now }}
     {{ $earliest := ($today.AddDate 0 0 -6).Format "2006-01-02" }}
     {{ $updates := where .Site.Data.recent_updates "date" "ge" $earliest }}

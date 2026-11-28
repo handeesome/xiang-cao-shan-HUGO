@@ -178,6 +178,22 @@ booktoc: false
   color: var(--body-font-color);
 }
 
+.music-retry {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--gray-200);
+  border-radius: 0.55rem;
+  background: var(--body-background);
+  color: var(--color-link);
+  font: inherit;
+  cursor: pointer;
+}
+
+.music-retry:focus-visible {
+  outline: 2px solid var(--color-link) !important;
+  outline-offset: -2px;
+}
+
 @keyframes musicShimmer {
   0% {
     background-position: -200% 0;

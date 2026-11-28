@@ -4,7 +4,12 @@ type: docs
 bookToC: false
 ---
 
+<div id="book-shelf-search" class="book-shelf-search" hidden>
+  <label class="visually-hidden" for="book-shelf-query">搜索书名或作者</label>
+  <input type="search" id="book-shelf-query" placeholder="搜索书名或作者" autocomplete="off" enterkeyhint="search">
+</div>
 <p class="book-shelf-active-author" data-shelf-active-author aria-live="polite"></p>
+<p class="book-shelf-search-status" data-shelf-search-status role="status"></p>
 <div class="book-shelf book-shelf--library">
 {{< bookcover title="基督是我们的满足" author="约翰达秘" url="基督是我们的满足/" image="images/books/基督是我们的满足.webp" priority="high" >}}
 {{< bookcover title="效法基督" author="托马斯·厄·肯培" url="效法基督/" image="images/books/效法基督.jpg" priority="high" >}}
