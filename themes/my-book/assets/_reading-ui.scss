@@ -1,12 +1,55 @@
-// Shared reading UI palette. The homepage keeps its existing appearance.
+$reading-paper-background: #fbf9f3;
+$reading-paper-text: #403428;
+$reading-night-background: #1b222c;
+$reading-night-text: #e8edf3;
+
+// Shared palette for the homepage and content pages.
+.home-library,
 .book-content-layout {
   --body-font-color: #26333f;
   --color-link: #1f4e78;
+  --color-link-hover: #193f62;
+  --color-on-link: #fff;
   --color-visited-link: #1f4e78;
   --gray-100: #f4f6f8;
   --gray-200: #dfe5eb;
   --gray-500: #667085;
   --readable-muted-color: #667085;
+}
+
+html[data-reading-theme="paper"] {
+  --body-background: #{$reading-paper-background};
+
+  body {
+    --body-font-color: #{$reading-paper-text};
+    --gray-100: #f3eee4;
+    --gray-200: #ded6c8;
+    --gray-500: #62564a;
+    --readable-muted-color: var(--gray-500);
+    --reading-highlight: #f3e5bc;
+  }
+}
+
+html[data-reading-theme="night"] {
+  color-scheme: dark;
+  --body-background: #{$reading-night-background};
+
+  body {
+    --body-font-color: #{$reading-night-text};
+    --color-link: #a5cafe;
+    --color-link-hover: #c7ddff;
+    --color-on-link: #{$reading-night-background};
+    --color-visited-link: var(--color-link);
+    --gray-100: #28333f;
+    --gray-200: #4d6072;
+    --gray-500: #afbcca;
+    --readable-muted-color: var(--gray-500);
+    --icon-filter: brightness(0) invert(1);
+    --reading-highlight: #4b3d25;
+  }
+}
+
+.book-content-layout {
   --reading-control-radius: 0.5rem;
   --reading-panel-radius: 0.75rem;
 
@@ -18,7 +61,6 @@
     border-bottom-color: var(--gray-200);
   }
 
-  .book-filters select,
   .book-cover img,
   .book-pagination a,
   .children-list li a {
@@ -41,10 +83,11 @@
 
   .play-all-button {
     background-color: var(--color-link);
+    color: var(--color-on-link);
     border-radius: var(--reading-control-radius);
 
     &:hover {
-      background-color: #193f62;
+      background-color: var(--color-link-hover);
     }
   }
 
@@ -59,7 +102,6 @@
 
 @media (max-width: $mobile-breakpoint) {
   .book-content-layout .book-header {
-    border-bottom: 1px solid var(--gray-200);
     margin-bottom: 1.25rem;
   }
 }

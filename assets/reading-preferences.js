@@ -5,14 +5,15 @@
   const MAX_SIZE = 26;
   const root = document.documentElement;
   const validFont = (font) => ["sans", "serif"].includes(font);
+  const validTheme = (theme) => ["light", "paper", "night"].includes(theme);
+  const read = () => {
+    try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; }
+  };
+  const saved = read();
   // Older "mixed" preferences keep the same sans body and serif headings.
-  let font = "sans";
-  let size = null;
-  try {
-    const saved = JSON.parse(localStorage.getItem(KEY));
-    if (validFont(saved?.font)) font = saved.font;
-    if (Number.isInteger(saved?.size) && saved.size >= MIN_SIZE && saved.size <= MAX_SIZE) size = saved.size;
-  } catch {}
+  let font = validFont(saved?.font) ? saved.font : "sans";
+  let size = Number.isInteger(saved?.size) && saved.size >= MIN_SIZE && saved.size <= MAX_SIZE ? saved.size : null;
+  let theme = validTheme(saved?.theme) ? saved.theme : "light";
 
   // Apply before the article is painted, including when reading position restores.
   const apply = () => {
@@ -20,11 +21,46 @@
     if (size === null) root.style.removeProperty("--reading-text-size");
     else root.style.setProperty("--reading-text-size", `${size}px`);
   };
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const applyTheme = () => {
+    root.dataset.readingTheme = theme;
+    if (!themeColor) return;
+    const background = getComputedStyle(root).getPropertyValue("--body-background").trim();
+    if (background) themeColor.setAttribute("content", background);
+  };
+  const save = (preferences) => {
+    try { localStorage.setItem(KEY, JSON.stringify({ ...read(), ...preferences })); } catch {}
+  };
   apply();
+  applyTheme();
 
   document.addEventListener("DOMContentLoaded", () => {
     const control = document.querySelector(".reading-preferences");
     const article = document.querySelector("body[data-reading-path] .book-article");
+    const themeOptions = control?.querySelector(".reading-theme-options");
+    const themes = themeOptions ? Array.from(themeOptions.querySelectorAll("[data-reading-theme]")) : [];
+    const homeThemeToggles = document.querySelectorAll("[data-home-theme-toggle]");
+    const syncTheme = () => {
+      themes.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.readingTheme === theme)));
+      homeThemeToggles.forEach((button) => button.setAttribute("aria-pressed", String(theme === "night")));
+    };
+    const changeTheme = (next) => {
+      if (!validTheme(next) || next === theme) return;
+      theme = next;
+      applyTheme();
+      syncTheme();
+    };
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) changeTheme(read()?.theme);
+    });
+    homeThemeToggles.forEach((button) => {
+      button.addEventListener("click", () => {
+        changeTheme(theme === "night" ? "light" : "night");
+        save({ theme });
+      });
+      button.hidden = false;
+    });
+    syncTheme();
     if (!control || !article) return;
     const toggle = control.querySelector(".reading-preferences-toggle");
     const panel = control.querySelector(".reading-preferences-panel");
@@ -69,7 +105,7 @@
         const target = fraction > 0 ? edge - fraction * after.height : before.top;
         window.scrollTo({ top: Math.max(0, window.scrollY + after.top - target), behavior: "instant" });
       }
-      try { localStorage.setItem(KEY, JSON.stringify({ font, size })); } catch {}
+      save({ font, size });
     };
     fonts.forEach((button) => button.addEventListener("click", () => {
       if (button.dataset.readingFont === font) return;
@@ -79,6 +115,10 @@
       const next = Math.min(MAX_SIZE, Math.max(MIN_SIZE, bodySize() + Number(button.dataset.readingSize)));
       if (next === bodySize()) return;
       update(() => { size = next; });
+    }));
+    themes.forEach((button) => button.addEventListener("click", () => {
+      changeTheme(button.dataset.readingTheme);
+      save({ theme });
     }));
     toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
     document.addEventListener("pointerdown", (event) => {

@@ -1,3 +1,11 @@
+{{ if or .IsHome (eq .Path "/books") }}
+  {{ $libraryStyles := resources.Get "_home-library.scss" | css.Sass (dict "targetPath" "home-library.css") | resources.Minify | resources.Fingerprint }}
+  <link rel="stylesheet" href="{{ $libraryStyles.RelPermalink }}" integrity="{{ $libraryStyles.Data.Integrity }}">
+{{ end }}
+{{ if .Params.mobileChapterTools }}
+  {{ $chapterStyles := resources.Get "_mobile-chapter.scss" | css.Sass (dict "targetPath" "mobile-chapter.css") | resources.Minify | resources.Fingerprint }}
+  <link rel="stylesheet" href="{{ $chapterStyles.RelPermalink }}" integrity="{{ $chapterStyles.Data.Integrity }}">
+{{ end }}
 {{ $script := resources.Get "reading-progress.js" | resources.Minify }}
 <script data-home-path="{{ .Site.Home.RelPermalink }}" data-is-home="{{ .IsHome }}">
   {{ $script.Content | safeJS }}

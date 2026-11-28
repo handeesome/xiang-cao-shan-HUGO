@@ -4,7 +4,7 @@
   {{ partial "docs/html-head" . }}
   {{ partial "docs/inject/head" . }}
 </head>
-<body dir="{{ default "ltr" .Site.Language.LanguageDirection }}"{{ if not .IsHome }} class="book-content-layout"{{ end }}{{ if and (partial "book-context.html" .) (strings.TrimSpace .RawContent) (not .Params.BookHref) }} data-reading-path="{{ .RelPermalink }}"{{ end }}>
+<body dir="{{ default "ltr" .Site.Language.LanguageDirection }}" class="{{ if .IsHome }}home-library{{ else }}book-content-layout{{ end }}"{{ if and (partial "book-context.html" .) (strings.TrimSpace .RawContent) (not .Params.BookHref) }} data-reading-path="{{ .RelPermalink }}"{{ end }}>
 
   <input type="checkbox" class="hidden toggle" id="menu-control" tabindex="-1" aria-hidden="true" />
   <input type="checkbox" class="hidden toggle" id="toc-control" tabindex="-1" aria-hidden="true" />
@@ -28,8 +28,11 @@
     alt="香草山横幅图"
     class="banner-header"
     decoding="async"
-    fetchpriority="high"
+    loading="lazy"
   />
+  <div class="home-banner-theme">
+    {{ partial "home-theme-toggle.html" . }}
+  </div>
 {{ end }}
   <main class="container flex">
     <aside class="book-menu" id="book-menu-panel" aria-label="站点导航">

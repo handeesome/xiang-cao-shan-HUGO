@@ -4,33 +4,8 @@ type: docs
 bookToC: false
 ---
 
-# 香草山书架
-
-<div class="book-filters">
-  <div class="book-filter">
-    <label for="viewMode">书籍排序:</label>
-    <div class="select-wrap">
-        <select id="viewMode">
-        <option value="default">默认排序</option>
-        <option value="title">按标题</option>
-        <option value="authorTitle">按作者 + 标题</option>
-        <option value="groupByAuthor">按作者（分组）</option>
-        </select>
-    </div>
-  </div>
-
-  <div class="book-filter">
-    <label for="authorFilter">作者:</label>
-    <div class="select-wrap">
-        <select id="authorFilter">
-        <option value="all">全部</option>
-        </select>
-    </div>
-  </div>
-</div>
-
-
-<div class="book-shelf">
+<p class="book-shelf-active-author" data-shelf-active-author aria-live="polite"></p>
+<div class="book-shelf book-shelf--library">
 {{< bookcover title="基督是我们的满足" author="约翰达秘" url="基督是我们的满足/" image="images/books/基督是我们的满足.webp" priority="high" >}}
 {{< bookcover title="效法基督" author="托马斯·厄·肯培" url="效法基督/" image="images/books/效法基督.jpg" priority="high" >}}
 {{< bookcover title="倪柝声全集" author="倪柝声" url="倪柝声全集/" image="images/books/倪柝声全集.jpg" priority="high" >}}
@@ -66,6 +41,7 @@ bookToC: false
 {{< bookcover title="十字架：信心的试金石" author="宾路易师母" url="十字架信心的试金石/" image="images/books/十字架信心的试金石.jpg" >}}
 {{< bookcover title="靠圣灵行事" author="劳威廉" url="靠圣灵行事/" image="images/books/靠圣灵行事.jpg" >}}
 {{< bookcover title="进国度之路" author="罗伯特·郭维德" url="进国度之路/" image="images/books/进国度之路.jpg" >}}
+{{< bookcover title="恩言拾穗" author="羚羊" url="恩言拾穗/" image="images/books/恩言拾穗.jpg" >}}
 {{< bookcover title="敬虔的默想" author="托马斯·曼顿" url="敬虔的默想/" image="images/books/敬虔的默想.jpg" >}}
 {{< bookcover title="公共敬拜重中之重" author="大卫·克拉克森" url="公共敬拜重中之重/" image="images/books/公共敬拜重中之重.jpg" >}}
 {{< bookcover title="心意更新的牧师" author="理查德·巴克斯特" url="心意更新的牧师/" image="images/books/心意更新的牧师.webp" >}}

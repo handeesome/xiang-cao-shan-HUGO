@@ -6,17 +6,18 @@ title = '香草山'
 theme = 'my-book'
 
 [[menu.before]]
-  name = "📖 书架"
-  pageRef = "/books"
+  name = "书架"
+  pageRef = "/"
+  params = { fragment = "bookshelf" }
   weight = 1
 
 [[menu.before]]
-  name = "🎼 音乐"
+  name = "诗歌"
   pageRef = "/music"
   weight = 2
 
 [[menu.before]]
-  name = "🧒 儿童"
+  name = "儿童"
   pageRef = "/children"
   weight = 3
 

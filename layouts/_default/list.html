@@ -2,6 +2,12 @@
   {{ partial "section-auto-redirect.html" . }}
 
   <article class="markdown book-article">
+    {{ if eq .Path "/books" }}
+      <div class="book-shelf-heading">
+        <h1>香草山书架</h1>
+        {{ partial "book-shelf-controls.html" . }}
+      </div>
+    {{ end }}
     {{ if .Params.showChildrenList }}
       {{ if not (findRE "(?i)<h1(?:\\s|>)" .Content 1) }}
       <h1>{{ .Title }}</h1>
