@@ -8,10 +8,17 @@ isableRenderFast
 node_modules/
 
 .*
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/recent-updates.yml
 
 *.py
 !scripts/generate_audio_sync.py
 !scripts/test_generate_audio_sync.py
+!scripts/update_recent_updates.py
+!scripts/test_update_recent_updates.py
 __pycache__/
 *.py[cod]
 
