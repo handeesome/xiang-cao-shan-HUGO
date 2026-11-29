@@ -3,6 +3,12 @@
 {{ $author := .Get "author" | default "Unknown Author" }}
 {{ $url := .Get "url" | default .Page.RelPermalink }}
 {{ $priority := eq (.Get "priority" | default "") "high" }}
+{{ $library := eq .Page.Path "/books" }}
+{{ $canResume := or $library (eq .Page.Path "/children") }}
+{{ $target := urls.Parse $url }}
+{{ if and $library (not $target.IsAbs) (not (hasPrefix $url "/")) }}
+  {{ $url = relref .Page $url }}
+{{ end }}
 
 {{ $strict := .Site.Params.features.strictShortcodes | default (.Site.Params.strictShortcodes | default false) }}
 {{ $img := resources.Get $imagePath }}
@@ -12,8 +18,8 @@
     {{ errorf "bookcover: image not found (%s) on %s" $imagePath .Page.File.Path }}
   {{ else }}
     {{ warnf "bookcover: image not found (%s) on %s" $imagePath .Page.File.Path }}
-    <div class="book-cover is-missing" data-author="{{ $author }}">
-      <a href="{{ $url }}">
+    <div class="book-cover is-missing" data-author="{{ $author }}" data-title="{{ $title | plainify }}">
+      <a href="{{ $url }}"{{ if $canResume }} data-resume-book{{ end }}>
         <div class="book-cover-placeholder" aria-hidden="true"></div>
         <div class="book-name">{{ $title }}</div>
         <div class="book-author">{{ $author }}</div>
@@ -37,7 +43,7 @@
   {{ end }}
 
   <div class="book-cover" data-author="{{ $author }}" data-title="{{ $title | plainify }}">
-    <a href="{{ $url }}">
+    <a href="{{ $url }}"{{ if $canResume }} data-resume-book{{ end }}>
       <img
         src="{{ $coverSm.RelPermalink }}"
         srcset="{{ $coverXs.RelPermalink }} 160w, {{ $coverSmall.RelPermalink }} 240w, {{ $coverSm.RelPermalink }} 320w, {{ $coverMd.RelPermalink }} 480w"

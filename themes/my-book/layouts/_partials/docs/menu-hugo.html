@@ -9,14 +9,14 @@
 {{ define "book-menu-hugo" }}
 <ul>
   {{ range . }}
+  {{ $url := .URL }}
+  {{ with .Params.fragment }}
+    {{ $url = printf "%s#%s" $url . }}
+  {{ end }}
   <li>
-    <a href="{{ .URL }}" {{ with .Params.class }}class="{{ . }}"{{ end }} {{ if not .Page }}target="_blank" rel="noopener"{{ end }}>
+    <a href="{{ $url }}" {{ with .Params.class }}class="{{ . }}"{{ end }} {{ if not .Page }}target="_blank" rel="noopener"{{ end }}>
       {{- .Pre -}}
-      {{ with .Page }}
-        {{ partial "docs/title" .Page }}
-      {{ else }}
-        {{ .Name }}
-      {{ end }}
+      {{- .Name -}}
       {{- .Post -}}
     </a>
     {{- with .Children }}

@@ -1,3 +1,20 @@
+{{ if or .IsHome (in (slice "/books" "/music" "/children") .Path) }}
+<nav class="site-header-nav" aria-label="主栏目">
+  {{ if .IsHome }}
+  <span class="site-header-brand">{{ .Site.Title }}</span>
+  {{ else }}
+  <a class="site-header-brand" href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a>
+  {{ end }}
+  <div class="site-header-links">
+    {{ range .Site.Menus.before }}
+      {{ if and .Page (not .Page.IsHome) }}
+      <a href="{{ .URL }}"{{ if eq .Page.Path $.Path }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{ end }}
+    {{ end }}
+    {{ if .IsHome }}{{ partial "home-theme-toggle.html" . }}{{ end }}
+  </div>
+</nav>
+{{ else }}
 <div class="flex align-center justify-between">
   <label
     for="menu-control"
@@ -26,7 +43,7 @@
     {{ end }}
   </div>
 
-  {{ if default true (default .Site.Params.BookToC .Params.BookToC) }}
+  {{ if partialCached "docs/has-toc.html" . .RelPermalink }}
   <label
     for="toc-control"
     class="book-header-control"
@@ -45,3 +62,4 @@
   <span class="book-header-control book-header-control-spacer" aria-hidden="true"></span>
   {{ end }}
 </div>
+{{ end }}

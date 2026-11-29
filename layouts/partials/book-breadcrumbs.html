@@ -2,7 +2,11 @@
 {{ with partial "book-context.html" . }}
 <nav class="book-breadcrumbs" aria-label="阅读位置">
   <ol>
-    <li><a href="{{ .Hub.RelPermalink }}">{{ .HubTitle }}</a></li>
+    {{ $hubURL := .Hub.RelPermalink }}
+    {{ if eq $page.Section "books" }}
+      {{ $hubURL = printf "%s#bookshelf" $page.Site.Home.RelPermalink }}
+    {{ end }}
+    <li><a href="{{ $hubURL }}">{{ .HubTitle }}</a></li>
     <li>
       <span class="book-breadcrumb-separator" aria-hidden="true">/</span>
       {{ if eq $page.RelPermalink .Book.RelPermalink }}

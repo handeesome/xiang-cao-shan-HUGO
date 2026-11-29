@@ -1,0 +1,25 @@
+@media (max-width: 1024px) {
+  .book-content-layout .book-header {
+    margin-bottom: 0.75rem;
+  }
+
+  .book-header-context {
+    color: var(--body-font-color);
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .book-header-current {
+    display: none;
+  }
+
+  .book-page > .book-article {
+    inline-size: 100%;
+
+    > h1:first-child {
+      margin: 0 0 0.35rem;
+      font-size: 1.625rem;
+      line-height: 1.3;
+    }
+  }
+}

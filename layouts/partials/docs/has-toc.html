@@ -1,0 +1,13 @@
+{{- $visible := false -}}
+{{- if default true (default .Site.Params.BookToC .Params.BookToC) -}}
+  {{- $links := findRESubmatch `<a href="#([^"]+)"` .TableOfContents 2 -}}
+  {{- if gt (len $links) 1 -}}
+    {{- $visible = true -}}
+  {{- else if eq (len $links) 1 -}}
+    {{- $id := htmlUnescape (index (index $links 0) 1) -}}
+    {{- with index .Fragments.HeadingsMap $id -}}
+      {{- $visible = gt .Level 1 -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $visible -}}

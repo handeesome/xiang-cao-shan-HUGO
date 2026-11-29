@@ -24,10 +24,12 @@ function harness(options = {}) {
   panel.inert = true;
   const fonts = ['sans', 'serif'].map(readingFont => new Element({ readingFont }));
   const steps = [-1, 1].map(readingSize => new Element({ readingSize: String(readingSize) }));
+  const themes = ['light', 'paper', 'night'].map(readingTheme => new Element({ readingTheme }));
   const nodes = { '.reading-preferences-toggle': toggle, '.reading-preferences-panel': panel, '.reading-size-value': output };
+  nodes['.reading-theme-options'] = { querySelectorAll: () => themes };
   control.querySelector = selector => nodes[selector];
   control.querySelectorAll = selector => selector === '[data-reading-font]' ? fonts : steps;
-  control.contains = target => [control, toggle, panel, output, ...fonts, ...steps].includes(target);
+  control.contains = target => [control, toggle, panel, output, ...fonts, ...steps, ...themes].includes(target);
   const window = new EventTarget();
   const desktop = new EventTarget();
   desktop.matches = options.desktop ?? false;
@@ -42,23 +44,34 @@ function harness(options = {}) {
   } };
   const article = { querySelectorAll: () => [block] };
   const document = new EventTarget();
+  const homeTheme = new Element();
+  const themeColor = new Element();
+  const backgrounds = { light: 'white', paper: '#fbf9f3', night: '#1b222c' };
   const toolbar = { append: node => { node.parentElement = toolbar; } };
   document.body = { append: node => { node.parentElement = document.body; } };
   document.documentElement = root;
   document.querySelector = selector => {
+    if (selector === 'meta[name="theme-color"]') return themeColor;
     if (selector === '.reading-preferences') return options.nonReading ? null : control;
     if (selector === '.book-reading-toolbar') return toolbar;
     if (selector.includes('.book-article')) return article;
     return { getBoundingClientRect: () => ({ bottom: 60 }) };
   };
+  document.querySelectorAll = selector => selector === '[data-home-theme-toggle]' && options.home ? [homeTheme] : [];
   document.getElementById = () => null;
-  const storage = new Map([[KEY, typeof options.saved === 'string' ? options.saved : JSON.stringify(options.saved ?? null)]]);
+  const storage = options.storage ?? new Map([[KEY, typeof options.saved === 'string' ? options.saved : JSON.stringify(options.saved ?? null)]]);
   const read = () => { if (options.blocked) throw Error('blocked'); return storage.get(KEY); };
   const write = (key, value) => { if (options.blocked) throw Error('blocked'); storage.set(key, value); };
-  vm.runInNewContext(source, { document, window, localStorage: { getItem: read, setItem: write }, getComputedStyle: () => ({ fontSize: `${options.baseSize ?? 17}px` }) });
+  vm.runInNewContext(source, {
+    document, window, localStorage: { getItem: read, setItem: write },
+    getComputedStyle: () => ({
+      fontSize: `${options.baseSize ?? 17}px`,
+      getPropertyValue: key => key === '--body-background' ? backgrounds[root.dataset.readingTheme] : '',
+    }),
+  });
   document.dispatchEvent(new Event('DOMContentLoaded'));
   const click = element => element.dispatchEvent(new Event('click'));
-  return { root, control, toggle, panel, output, fonts, steps, window, block, click, properties, toolbar, body: document.body,
+  return { root, control, toggle, panel, output, fonts, steps, themes, homeTheme, themeColor, window, block, click, properties, toolbar, body: document.body,
     setDesktop: matches => { desktop.matches = matches; desktop.dispatchEvent(new Event('change')); window.dispatchEvent(new Event('resize')); },
     hideControls: () => document.dispatchEvent(new Event('reading-controls-hidden')),
     outside: () => { const event = new Event('pointerdown'); document.dispatchEvent(event); },
@@ -137,9 +150,45 @@ test('scrolling the controls away collapses the font strip', () => {
   assert.equal(h.panel.inert, true);
 });
 
-test('non-reading pages do not initialize or display a preference control', () => {
-  const h = harness({ nonReading: true });
-  assert.equal(h.control.hidden, true);
+test('theme changes apply to non-reading pages, including on back navigation', () => {
+  const storage = new Map();
+  const home = harness({ nonReading: true, storage });
+  const chapter = harness({ storage, y: 350 });
+  chapter.click(chapter.themes[2]);
+  assert.equal(chapter.window.scrollY, 350);
+  assert.equal(chapter.saved().theme, 'night');
+  assert.equal(chapter.themes[2].getAttribute('aria-pressed'), 'true');
+  assert.equal(harness({ nonReading: true, storage }).root.dataset.readingTheme, 'night');
+  const restored = new Event('pageshow');
+  restored.persisted = true;
+  home.window.dispatchEvent(restored);
+  assert.equal(home.root.dataset.readingTheme, 'night');
+  assert.equal(home.themeColor.getAttribute('content'), '#1b222c');
+  assert.equal(home.control.hidden, true);
+});
+
+test('the homepage switches night mode off without overwriting later reading typography', () => {
+  const storage = new Map();
+  const home = harness({ home: true, nonReading: true, storage });
+  const chapter = harness({ storage });
+  chapter.click(chapter.themes[2]);
+  chapter.click(chapter.fonts[1]);
+  chapter.click(chapter.steps[1]);
+
+  const restored = new Event('pageshow');
+  restored.persisted = true;
+  home.window.dispatchEvent(restored);
+  assert.equal(home.homeTheme.hidden, false);
+  assert.equal(home.homeTheme.getAttribute('aria-pressed'), 'true');
+
+  home.click(home.homeTheme);
+  assert.equal(home.homeTheme.getAttribute('aria-pressed'), 'false');
+  assert.equal(home.themeColor.getAttribute('content'), 'white');
+  assert.deepEqual(home.saved(), { font: 'serif', size: 18, theme: 'light' });
+  assert.equal(harness({ storage }).themes[0].getAttribute('aria-pressed'), 'true');
+
+  home.click(home.homeTheme);
+  assert.equal(home.saved().theme, 'night');
 });
 
 test('legacy mixed preference maps to sans body and keeps the saved size', () => {

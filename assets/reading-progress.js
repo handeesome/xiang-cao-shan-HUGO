@@ -2,6 +2,7 @@
   "use strict";
 
   const KEY = "xiangcaoshan.reading.v1";
+  const RESUME_HASH = "#xiangcaoshan-resume";
   const settings = document.currentScript.dataset;
   const home = new URL(settings.homePath, location.origin);
   const validPath = (value) => {
@@ -15,43 +16,84 @@
       return null;
     }
   };
-  const read = () => {
-    try {
-      const raw = localStorage.getItem(KEY);
-      if (raw?.length > 300000) return { version: 1, pages: {} };
-      const data = JSON.parse(raw);
-      if (data?.version === 1 && data.pages && typeof data.pages === "object" && !Array.isArray(data.pages)) return data;
-    } catch {}
-    return { version: 1, pages: {} };
+  const bookFor = (path) => {
+    const relative = path?.slice(home.pathname.length);
+    const book = relative?.match(/^(?:books|children)\/[^/]+/);
+    return book ? home.pathname + book[0] + "/" : null;
   };
   const write = (data) => {
     try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {}
   };
+  const read = () => {
+    const empty = { version: 2, books: {} };
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw?.length > 300000) return empty;
+      const data = JSON.parse(raw);
+      if (data?.version === 2 && data.books && typeof data.books === "object" && !Array.isArray(data.books)) return data;
+      if (data?.version !== 1 || !data.pages || typeof data.pages !== "object" || Array.isArray(data.pages)) return empty;
+      const lastPath = validPath(data.lastPath);
+      for (const [key, entry] of Object.entries(data.pages)) {
+        const path = validPath(key);
+        const book = bookFor(path);
+        if (!book || !Number.isFinite(entry?.scrollY)) continue;
+        const previous = empty.books[book];
+        if (!previous || (previous.path !== lastPath && (path === lastPath || (entry.updatedAt ?? 0) > (previous.updatedAt ?? 0)))) {
+          empty.books[book] = { ...entry, path };
+        }
+      }
+      const lastBook = bookFor(lastPath);
+      if (empty.books[lastBook]) empty.lastBook = lastBook;
+      write(empty);
+    } catch {}
+    return empty;
+  };
+  const bookmark = (data, book) => {
+    if (typeof book !== "string") return null;
+    const entry = data.books[book];
+    const path = validPath(entry?.path);
+    return bookFor(path) === book && Number.isFinite(entry?.scrollY) ? { ...entry, path } : null;
+  };
 
-  if (settings.isHome === "true" && !location.search && !location.hash) {
-    const data = read();
-    const path = validPath(data.lastPath);
-    if (path && data.pages[path] && Number.isFinite(data.pages[path].scrollY)) {
-      location.replace(path);
-      return;
-    }
-  }
+  const current = new URL(location.href);
+  const navigation = performance.getEntriesByType("navigation")[0]?.type;
 
   document.addEventListener("DOMContentLoaded", () => {
-    // Explicit home links stay on the homepage, including when opened in a new tab.
-    document.querySelectorAll("a[href]").forEach((link) => {
-      const url = new URL(link.href, location.href);
-      if (url.origin === home.origin && url.pathname === home.pathname && !url.search && !url.hash) {
-        url.searchParams.set("home", "1");
-        link.href = url.href;
-      }
-    });
+    const isHome = settings.isHome === "true";
+    if (isHome && current.pathname !== home.pathname) return;
+    const resume = isHome ? document.querySelector("[data-resume-reading]") : null;
+    const covers = Array.from(document.querySelectorAll("[data-resume-book]"), (link) => ({
+      link, href: link.getAttribute("href"), book: bookFor(validPath(link.href))
+    }));
+    if (resume || covers.length) {
+      const updateLinks = () => {
+        const data = read();
+        for (const { link, href, book } of covers) {
+          const entry = bookmark(data, book);
+          link.href = entry ? entry.path + RESUME_HASH : href;
+        }
+        if (resume) {
+          const entry = bookmark(data, data.lastBook);
+          if (entry) resume.href = entry.path + RESUME_HASH;
+          else resume.removeAttribute("href");
+          resume.hidden = !entry;
+        }
+      };
+      updateLinks();
+      window.addEventListener("pageshow", (event) => { if (event.persisted) updateLinks(); });
+      window.addEventListener("storage", (event) => { if (event.key === KEY || event.key === null) updateLinks(); });
+    }
+    if (isHome) return;
 
     const path = validPath(document.body.dataset.readingPath);
+    const book = bookFor(path);
     const article = document.querySelector(".book-article");
-    if (!path || !article) return;
+    if (!book || path !== validPath(current.pathname) || !article) return;
 
-    const saved = read().pages[path];
+    const requestedResume = current.hash === RESUME_HASH;
+    if (requestedResume) window.history.replaceState(window.history.state, "", current.pathname + current.search);
+    const entry = requestedResume && navigation !== "back_forward" ? bookmark(read(), book) : null;
+    const saved = entry?.path === path ? entry : null;
     const audios = Array.from(article.querySelectorAll("audio"));
     // Floating audio controls move independently of the text and cannot be anchors.
     const blocks = Array.from(article.querySelectorAll("h1, h2, h3, h4, h5, h6, p, li, blockquote, figure"));
@@ -69,8 +111,7 @@
     const rememberedAudio = audioProgress && audios.find((audio) => audioKey(audio) === audioProgress.key);
     if (audioProgress && !rememberedAudio) audioProgress = null;
     let pendingAudio = Boolean(rememberedAudio && audioProgress.time > 0 && !audioProgress.finished);
-    const back = performance.getEntriesByType("navigation")[0]?.type === "back_forward";
-    let restoreAllowed = Boolean(saved && Number.isFinite(saved.scrollY) && !location.hash && !back);
+    let restoreAllowed = Boolean(saved);
     let restoring = restoreAllowed;
     let saveTimer;
     let restoreObserver;
@@ -93,10 +134,9 @@
         }
       }
       const data = read();
-      data.pages[path] = { scrollY: y, width: innerWidth, anchor, audio: audioProgress, updatedAt: Date.now() };
-      if (!document.hidden) data.lastPath = path;
-      Object.keys(data.pages).sort((a, b) => (data.pages[b]?.updatedAt || 0) - (data.pages[a]?.updatedAt || 0))
-        .slice(30).forEach((key) => delete data.pages[key]);
+      if (document.hidden && data.books[book] && data.books[book].path !== path) return;
+      data.books[book] = { path, scrollY: y, width: innerWidth, anchor, audio: audioProgress, updatedAt: Date.now() };
+      if (!document.hidden) data.lastBook = book;
       write(data);
     };
     const scheduleSave = () => {

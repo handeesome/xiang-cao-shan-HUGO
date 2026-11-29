@@ -1,0 +1,46 @@
+<div class="book-shelf-controls" hidden>
+  <button type="button" aria-label="书架排序" aria-haspopup="dialog" aria-controls="book-sort-dialog" title="书架排序">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 4v15m-3-3 3 3 3-3M11 5h10m-10 5h8m-8 5h5m-5 5h3" />
+    </svg>
+  </button>
+  <button type="button" aria-label="按作者筛选" aria-haspopup="dialog" aria-controls="book-author-dialog" title="按作者筛选">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 5h18l-7 8v5l-4 2v-7z" />
+    </svg>
+  </button>
+  <button type="button" data-shelf-list aria-label="列表视图" aria-pressed="false" title="列表视图">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 5h3v3H4zm0 6h3v3H4zm0 6h3v3H4zM11 6.5h9m-9 6h9m-9 6h9" />
+    </svg>
+  </button>
+  <button type="button" aria-label="搜索书籍" aria-expanded="false" aria-controls="book-shelf-search" title="搜索书籍">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="m15.1 15.1 5 5" />
+    </svg>
+  </button>
+</div>
+
+<dialog class="book-shelf-dialog" id="book-sort-dialog" aria-labelledby="book-sort-title" closedby="any">
+  <div class="book-shelf-dialog-header">
+    <h3 id="book-sort-title">书架排序</h3>
+    <form method="dialog"><button type="submit" autofocus>关闭</button></form>
+  </div>
+  <div class="book-shelf-dialog-options">
+    <button type="button" data-value="default" aria-pressed="true">默认排序</button>
+    <button type="button" data-value="title" aria-pressed="false">按标题</button>
+    <button type="button" data-value="authorTitle" aria-pressed="false">按作者和标题</button>
+    <button type="button" data-value="groupByAuthor" aria-pressed="false">按作者分组</button>
+  </div>
+</dialog>
+
+<dialog class="book-shelf-dialog" id="book-author-dialog" aria-labelledby="book-author-title" closedby="any">
+  <div class="book-shelf-dialog-header">
+    <h3 id="book-author-title">按作者筛选</h3>
+    <form method="dialog"><button type="submit" autofocus>关闭</button></form>
+  </div>
+  <div class="book-shelf-dialog-options">
+    <button type="button" data-value="all" aria-pressed="true">全部作者</button>
+  </div>
+</dialog>
