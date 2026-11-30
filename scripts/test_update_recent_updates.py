@@ -43,16 +43,21 @@ class RecentUpdatesTests(unittest.TestCase):
     def test_upsert_merges_same_day_and_deduplicates_after_a_date_change(self):
         group = {"book": "书", "author": "作者", "cover": "book.jpg", "page": "/books/书"}
         item = {"page": "/books/书/first", "src": "1.mp3", "title": "第一篇"}
+        same_chapter = dict(item, src="1-2.mp3")
         next_item = {"page": "/books/书/second", "src": "2.mp3", "title": "第二篇"}
         group["items"] = {updates.AUDIO: [item]}
         with contextlib.redirect_stdout(io.StringIO()):
             rows = updates.upsert([], {"书": group}, "2026-11-28")
             self.assertEqual(updates.upsert(rows, {"书": group}, "2026-11-29"), rows)
+            group["items"][updates.AUDIO].append(same_chapter)
+            rows = updates.upsert(rows, {"书": group}, "2026-11-28")
+            self.assertEqual(rows[0]["title"], "第一篇")
+            self.assertEqual(rows[0]["page"], "/books/书/first")
             group["items"][updates.AUDIO].append(next_item)
             result = updates.upsert(rows, {"书": group}, "2026-11-28")
         self.assertEqual(len(result), 1)
-        self.assertEqual(result[0]["items"], [item, next_item])
-        self.assertEqual(result[0]["title"], "新增 2 段语音")
+        self.assertEqual(result[0]["items"], [same_chapter, item, next_item])
+        self.assertEqual(result[0]["title"], "《第一篇》等 2 篇")
         self.assertEqual(result[0]["page"], "/books/书")
 
     def test_live_page_checks_the_actual_chapter_and_same_origin_audio_endpoint(self):

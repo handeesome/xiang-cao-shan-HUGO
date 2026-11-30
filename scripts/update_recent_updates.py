@@ -166,13 +166,10 @@ def upsert(manifest, groups, published_date):
                 continue
             items = sorted(old_items + additions, key=lambda item: (item["page"], item.get("src", "")))
             first = items[0]
-            title = (
-                f"新增 {len(items)} 段语音" if kind == AUDIO
-                else f"《{first['title']}》等 {len(items)} 篇" if len(items) > 1
-                else first["title"]
-            )
+            chapter_count = len({site_path(item["page"]) for item in items})
+            title = f"《{first['title']}》等 {chapter_count} 篇" if chapter_count > 1 else first["title"]
             entry = {
-                "date": published_date, "page": group["page"] if len({i["page"] for i in items}) > 1 else first["page"],
+                "date": published_date, "page": group["page"] if chapter_count > 1 else first["page"],
                 "book": group["book"], "author": group["author"], "title": title,
                 "cover": group["cover"], "kind": kind, "items": items,
             }
