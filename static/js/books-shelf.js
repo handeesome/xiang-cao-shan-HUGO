@@ -128,13 +128,36 @@
 
   function bindDialog(dialog, update) {
     const trigger = controls.querySelector(`[aria-controls="${dialog.id}"]`);
-    const options = dialog.querySelector('.book-shelf-dialog-options');
+    let pressedBackdrop = false;
+
+    function isBackdrop(event) {
+      if (event.target !== dialog) return false;
+      const { left, right, top, bottom } = dialog.getBoundingClientRect();
+      return event.clientX < left || event.clientX >= right ||
+        event.clientY < top || event.clientY >= bottom;
+    }
+
     trigger.addEventListener('click', () => dialog.showModal());
-    dialog.addEventListener('close', () => trigger.focus({ preventScroll: true }));
-    options.addEventListener('click', event => {
-      const option = event.target.closest('button[data-value]');
-      if (!option) return;
-      update(option.dataset.value);
+    dialog.addEventListener('close', () => {
+      pressedBackdrop = false;
+      trigger.focus({ preventScroll: true });
+    });
+    // Browsers without the closedby attribute retarget backdrop taps to the dialog.
+    dialog.addEventListener('pointerdown', event => {
+      pressedBackdrop = event.isPrimary && event.button === 0 && isBackdrop(event);
+    });
+    dialog.addEventListener('pointercancel', () => { pressedBackdrop = false; });
+    dialog.addEventListener('click', event => {
+      const clickedBackdrop = pressedBackdrop && isBackdrop(event);
+      pressedBackdrop = false;
+      if (clickedBackdrop && dialog.open) {
+        dialog.close();
+        return;
+      }
+
+      const button = event.target.closest('button[data-value], button[data-shelf-reset]');
+      if (!button) return;
+      update(button.dataset.value ?? button.dataset.shelfReset);
       render();
       saveSettings();
       dialog.close();

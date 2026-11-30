@@ -25,7 +25,7 @@
 <dialog class="book-shelf-dialog" id="book-sort-dialog" aria-labelledby="book-sort-title" closedby="any">
   <div class="book-shelf-dialog-header">
     <h3 id="book-sort-title">书架排序</h3>
-    <form method="dialog"><button type="submit" autofocus>关闭</button></form>
+    <button type="button" data-shelf-reset="default" autofocus>恢复默认</button>
   </div>
   <div class="book-shelf-dialog-options">
     <button type="button" data-value="default" aria-pressed="true">默认排序</button>
@@ -38,7 +38,7 @@
 <dialog class="book-shelf-dialog" id="book-author-dialog" aria-labelledby="book-author-title" closedby="any">
   <div class="book-shelf-dialog-header">
     <h3 id="book-author-title">按作者筛选</h3>
-    <form method="dialog"><button type="submit" autofocus>关闭</button></form>
+    <button type="button" data-shelf-reset="all" autofocus>恢复默认</button>
   </div>
   <div class="book-shelf-dialog-options">
     <button type="button" data-value="all" aria-pressed="true">全部作者</button>
