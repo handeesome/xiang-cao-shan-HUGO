@@ -1,4 +1,4 @@
-name: Propose recent updates
+name: Update recent releases
 
 on:
   push:
@@ -16,13 +16,12 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency:
   group: recent-updates-${{ github.sha }}
 
 jobs:
-  propose:
+  update:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 16
@@ -47,38 +46,49 @@ jobs:
           tar -xzf "$archive" -C "$RUNNER_TEMP/hugo-bin" hugo
           "$RUNNER_TEMP/hugo-bin/hugo" version
           echo "$RUNNER_TEMP/hugo-bin" >> "$GITHUB_PATH"
-      - name: Verify published additions and propose the manifest
+      - name: Verify published additions and update the manifest
         env:
           RELEASE_BASE: ${{ inputs.base || github.event.before }}
           RELEASE_DATE: ${{ inputs.date }}
-          GH_TOKEN: ${{ github.token }}
         run: |
           base_commit="$(git rev-parse --verify --end-of-options "$RELEASE_BASE^{commit}")"
           date_arg=()
           if [[ -n "$RELEASE_DATE" ]]; then
             date_arg=(--date "$RELEASE_DATE")
           fi
-          /usr/bin/python3 scripts/update_recent_updates.py \
-            --base "$base_commit" --head "$GITHUB_SHA" \
-            --write --verify --wait 480 "${date_arg[@]}"
-          if git diff --quiet -- data/recent_updates.yaml; then
-            exit 0
-          fi
 
-          branch="codex/recent-updates-$GITHUB_SHA-${base_commit:0:12}"
-          pulls="$(gh pr list --head "$branch" --base main --state all --json number --jq length)"
-          if [[ "$pulls" -ne 0 ]]; then
-            exit 0
-          fi
-          remote_branch="$(git ls-remote --heads origin "$branch")"
-          if [[ -z "$remote_branch" ]]; then
-            git switch -c "$branch"
+          manifest="$RUNNER_TEMP/recent_updates.yaml"
+          wait_seconds=480
+          git fetch origin refs/heads/main
+          for attempt in 1 2 3; do
+            main_commit="$(git rev-parse FETCH_HEAD)"
+            git merge-base --is-ancestor "$GITHUB_SHA" "$main_commit"
+            # Detect this release at its original commit, using the latest manifest.
+            git switch --detach "$GITHUB_SHA"
+            git show "$main_commit:data/recent_updates.yaml" > "$manifest"
+            /usr/bin/python3 scripts/update_recent_updates.py \
+              --base "$base_commit" --head "$GITHUB_SHA" --output "$manifest" \
+              --write --verify --wait "$wait_seconds" "${date_arg[@]}"
+
+            git switch --detach "$main_commit"
+            cp "$manifest" data/recent_updates.yaml
+            if git diff --quiet -- data/recent_updates.yaml; then
+              exit 0
+            fi
             git add -- data/recent_updates.yaml
             git -c user.name='github-actions[bot]' \
                 -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
                 commit -m 'Update recent book releases'
-            git push origin "HEAD:refs/heads/$branch"
-          fi
-          gh pr create --base main --head "$branch" \
-            --title '更新首页最近更新' \
-            --body '按本次内容发布生成的清单。已检查线上章节和新增录音入口。'
+            if git push origin HEAD:refs/heads/main; then
+              exit 0
+            fi
+
+            git fetch origin refs/heads/main
+            if [[ "$(git rev-parse FETCH_HEAD)" == "$main_commit" ]]; then
+              exit 1
+            fi
+            # A concurrent push won. Regenerate against its manifest.
+            wait_seconds=0
+          done
+          echo "::error::main advanced during all three update attempts"
+          exit 1

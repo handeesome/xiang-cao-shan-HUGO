@@ -22,7 +22,7 @@
 
 最近更新可用 `python scripts/update_recent_updates.py --base <发布前提交>` 预览。脚本需 Hugo 和 PyYAML。加上 `--verify --write` 会先检查线上章节和录音入口，再写入 `data/recent_updates.yaml`。已知实际发布日期时用 `--date YYYY-MM-DD` 指定北京时间日期。省略日期时使用核实公开发布当天的北京时间。
 
-推送书籍内容到 `main` 后，`Propose recent updates` 工作流会等待公开站点更新，并为核实的遗漏开一个清单 PR。仓库的 Actions 设置需允许 GitHub Actions 创建 PR。如果部署超过等待时间，可在站点更新后重跑该流程。补旧批次时可手动运行并填写发布前的提交和实际发布日期。
+推送书籍内容到 `main` 后，`Update recent releases` 工作流会等待公开站点更新，核对线上章节和录音，并将有变动的 `data/recent_updates.yaml` 直接提交到 `main`。工作流使用内置的 GitHub Actions 令牌，需有直接推送 `main` 的权限。首页在清单提交部署后显示新条目。如果站点部署超过等待时间，可在站点更新后重跑工作流。补旧批次时可手动运行，并填写发布前的提交和实际发布日期。
 
 没有旧 JSON 的 `needs_review` 任务不适用 `--repair`。命令成功、`cached` 或 Hugo 构建通过都不能单独证明时间正确。已有候选仍带不确定性时，按实际证据和用户授权的精度标准处理。
 
