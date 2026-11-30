@@ -51,9 +51,10 @@
                 <span class="home-update-content">
                   <span class="home-update-book">{{ $latest.entry.book }}{{ with $latest.entry.author }} · {{ . }}{{ end }}</span>
                   {{ range $items }}
-                    <span class="home-update-detail" data-update-expires="{{ .expires }}" data-update-href="{{ .page.RelPermalink }}">
+                    {{ $isChapter := eq .entry.kind "新章节" }}
+                    <span class="home-update-detail {{ if $isChapter }}home-update-detail--chapter{{ else }}home-update-detail--audio{{ end }}" data-update-expires="{{ .expires }}" data-update-href="{{ .page.RelPermalink }}">
                       <strong>{{ default .page.Title .entry.title }}</strong>
-                      <span class="home-update-kind">{{ .entry.kind }}</span>
+                      <span class="home-update-kind">{{ .entry.kind }}{{ if $isChapter }}<span class="home-update-audio-label"> · 新增语音</span>{{ end }}</span>
                     </span>
                   {{ end }}
                 </span>

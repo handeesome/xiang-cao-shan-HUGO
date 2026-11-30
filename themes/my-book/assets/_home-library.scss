@@ -180,6 +180,17 @@
     gap: 0 0.5rem;
   }
 
+  .home-update-audio-label,
+  .home-update-content:has(.home-update-detail--chapter) .home-update-detail--audio {
+    display: none;
+  }
+
+  .home-update-content:has(.home-update-detail--audio)
+    .home-update-detail--chapter:not(.home-update-detail--chapter ~ .home-update-detail--chapter)
+    .home-update-audio-label {
+    display: inline;
+  }
+
   .home-update-book,
   .home-update-kind {
     font-size: 0.875rem;
