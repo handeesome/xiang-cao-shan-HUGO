@@ -28,6 +28,7 @@ bookToC: false
 {{< bookcover title="末世神的工作" author="史百克" url="末世神的工作/" image="images/books/末世神的工作.jpg" >}}
 {{< bookcover title="人算什么？" author="史百克" url="人算什么/" image="images/books/人算什么.jpg" >}}
 {{< bookcover title="得胜的生命" author="倪柝声" url="得胜的生命/" image="images/books/得胜的生命.jpg" >}}
+{{< bookcover title="得胜的生命第二部" author="倪柝声" url="得胜的生命第二部/" image="images/books/得胜的生命.webp" >}}
 {{< bookcover title="魂与灵" author="宾路易师母" url="魂与灵/" image="images/books/魂与灵.jpg" >}}
 {{< bookcover title="十字架的诀要" author="慕安得烈" url="十字架的诀要/" image="images/books/十字架的诀要.jpg" >}}
 {{< bookcover title="永远的十字架" author="倪柝声" url="永远的十字架/" image="images/books/永远的十字架.jpg" >}}
