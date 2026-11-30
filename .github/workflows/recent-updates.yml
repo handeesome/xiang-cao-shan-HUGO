@@ -1,0 +1,71 @@
+name: Propose recent updates
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'content/books/**'
+  workflow_dispatch:
+    inputs:
+      base:
+        description: Git revision before the content release
+        required: true
+      date:
+        description: Known Beijing publication date (YYYY-MM-DD)
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: recent-updates-${{ github.sha }}
+
+jobs:
+  propose:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+      - name: Install Hugo and YAML support
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y hugo python3-yaml
+      - name: Verify published additions and propose the manifest
+        env:
+          RELEASE_BASE: ${{ inputs.base || github.event.before }}
+          RELEASE_DATE: ${{ inputs.date }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          base_commit="$(git rev-parse --verify --end-of-options "$RELEASE_BASE^{commit}")"
+          date_arg=()
+          if [[ -n "$RELEASE_DATE" ]]; then
+            date_arg=(--date "$RELEASE_DATE")
+          fi
+          /usr/bin/python3 scripts/update_recent_updates.py \
+            --base "$base_commit" --head "$GITHUB_SHA" \
+            --write --verify --wait 480 "${date_arg[@]}"
+          if git diff --quiet -- data/recent_updates.yaml; then
+            exit 0
+          fi
+
+          branch="codex/recent-updates-$GITHUB_SHA-${base_commit:0:12}"
+          pulls="$(gh pr list --head "$branch" --base main --state all --json number --jq length)"
+          if [[ "$pulls" -ne 0 ]]; then
+            exit 0
+          fi
+          remote_branch="$(git ls-remote --heads origin "$branch")"
+          if [[ -z "$remote_branch" ]]; then
+            git switch -c "$branch"
+            git add -- data/recent_updates.yaml
+            git -c user.name='github-actions[bot]' \
+                -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+                commit -m 'Update recent book releases'
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          gh pr create --base main --head "$branch" \
+            --title '更新首页最近更新' \
+            --body '按本次内容发布生成的清单。已检查线上章节和新增录音入口。'
