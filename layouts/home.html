@@ -9,32 +9,56 @@
     {{ $updates := where .Site.Data.recent_updates "date" "ge" $earliest }}
     {{ $updates = where $updates "date" "le" ($today.Format "2006-01-02") }}
     {{ $updates = where $updates "kind" "in" (slice "新章节" "新增语音") }}
-    {{ with first 5 (sort $updates "date" "desc") }}
+    {{ $byBook := newScratch }}
+    {{ $books := slice }}
+    {{ range $entry := sort $updates "date" "desc" }}
+      {{ with $.Site.GetPage $entry.page }}
+        {{ $bookURL := .RelPermalink }}
+        {{ with partial "book-context.html" . }}
+          {{ $bookURL = .Book.RelPermalink }}
+        {{ end }}
+        {{ if not ($byBook.Get $bookURL) }}
+          {{ $books = $books | append $bookURL }}
+        {{ end }}
+        {{ $expires := (time.AsTime $entry.date "Asia/Shanghai").AddDate 0 0 7 }}
+        {{ $byBook.Add $bookURL (slice (dict "entry" $entry "page" . "expires" $expires.Unix)) }}
+      {{ else }}
+        {{ errorf "Recent update points to a missing page: %s" $entry.page }}
+      {{ end }}
+    {{ end }}
+    {{ with first 5 $books }}
       <section class="home-updates" aria-labelledby="home-updates-title">
         <h2 id="home-updates-title">最近更新</h2>
         <ul class="home-update-slides" id="home-update-slides" role="list">
-          {{ range $index, $entry := . }}
-            {{ with $.Site.GetPage $entry.page }}
-              {{ $expires := (time.AsTime $entry.date "Asia/Shanghai").AddDate 0 0 7 }}
-              <li data-expires="{{ $expires.Unix }}">
-                <a class="home-update-card" href="{{ .RelPermalink }}">
-                  <span class="home-update-cover">
-                    {{ with resources.Get (default "" $entry.cover) }}
-                      {{ $small := .Resize "160x webp q80" }}
-                      {{ $large := .Resize "240x webp q80" }}
-                      <img src="{{ $small.RelPermalink }}" srcset="{{ $small.RelPermalink }} 160w, {{ $large.RelPermalink }} 240w" sizes="72px" width="{{ $small.Width }}" height="{{ $small.Height }}" alt="" decoding="async"{{ if $index }} loading="lazy"{{ end }}>
-                    {{ end }}
-                  </span>
-                  <span class="home-update-content">
-                    <span class="home-update-book">{{ $entry.book }}{{ with $entry.author }} · {{ . }}{{ end }}</span>
-                    <strong>{{ default .Title $entry.title }}</strong>
-                    <span class="home-update-kind">{{ $entry.kind }}</span>
-                  </span>
-                </a>
-              </li>
-            {{ else }}
-              {{ errorf "Recent update points to a missing page: %s" $entry.page }}
+          {{ range $index, $bookURL := . }}
+            {{ $items := $byBook.Get $bookURL }}
+            {{ $latest := index $items 0 }}
+            {{ $href := $latest.page.RelPermalink }}
+            {{ range $items }}
+              {{ if ne .page.RelPermalink $latest.page.RelPermalink }}
+                {{ $href = $bookURL }}
+              {{ end }}
             {{ end }}
+            <li data-expires="{{ $latest.expires }}">
+              <a class="home-update-card" href="{{ $href }}">
+                <span class="home-update-cover">
+                  {{ with resources.Get (default "" $latest.entry.cover) }}
+                    {{ $small := .Resize "160x webp q80" }}
+                    {{ $large := .Resize "240x webp q80" }}
+                    <img src="{{ $small.RelPermalink }}" srcset="{{ $small.RelPermalink }} 160w, {{ $large.RelPermalink }} 240w" sizes="72px" width="{{ $small.Width }}" height="{{ $small.Height }}" alt="" decoding="async"{{ if $index }} loading="lazy"{{ end }}>
+                  {{ end }}
+                </span>
+                <span class="home-update-content">
+                  <span class="home-update-book">{{ $latest.entry.book }}{{ with $latest.entry.author }} · {{ . }}{{ end }}</span>
+                  {{ range $items }}
+                    <span class="home-update-detail" data-update-expires="{{ .expires }}" data-update-href="{{ .page.RelPermalink }}">
+                      <strong>{{ default .page.Title .entry.title }}</strong>
+                      <span class="home-update-kind">{{ .entry.kind }}</span>
+                    </span>
+                  {{ end }}
+                </span>
+              </a>
+            </li>
           {{ end }}
         </ul>
         {{ if gt (len .) 1 }}
