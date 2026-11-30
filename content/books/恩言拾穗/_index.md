@@ -1,5 +1,5 @@
 ---
 title: "恩言拾穗"
-showChildrenList: true
+showChildrenList: false
 bookToC: false
 ---
