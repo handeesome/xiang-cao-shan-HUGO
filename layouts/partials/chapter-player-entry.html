@@ -1,0 +1,6 @@
+<div class="chapter-player-entry chapter-player-entry--{{ . }}" hidden>
+  <button type="button" class="chapter-player-toggle" aria-label="打开章节播放器" aria-expanded="false" aria-controls="chapter-player">
+    {{ partial "chapter-player-icon.html" "speaker" }}
+  </button>
+  <span id="chapter-player-unavailable-{{ . }}" class="chapter-player-unavailable" role="status" hidden>本篇语音尚未上线</span>
+</div>

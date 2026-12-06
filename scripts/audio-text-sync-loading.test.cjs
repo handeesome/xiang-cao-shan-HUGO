@@ -10,9 +10,11 @@ const flush = () => new Promise(resolve => setImmediate(resolve));
 function page(count = 4, fetchData) {
   const requests = [];
   const warnings = [];
+  const scrolls = [];
   let scans = 0;
   const paragraphs = Array.from({ length: count }, (_, index) => {
-    const element = { tagName: 'P', textContent: `正文第${index + 1}段`, active: false };
+    const element = { index, tagName: 'P', textContent: `正文第${index + 1}段`, active: false,
+      getBoundingClientRect: () => ({ top: 300 + index * 100 }) };
     element.classList = {
       add: () => element.active = true,
       remove: () => element.active = false,
@@ -20,6 +22,7 @@ function page(count = 4, fetchData) {
     return element;
   });
   const article = { querySelectorAll: () => { scans++; return paragraphs; } };
+  paragraphs.forEach((paragraph) => { paragraph.closest = (selector) => selector === '.book-article' ? article : null; });
   const audios = paragraphs.map((_, index) => {
     const events = new Map();
     return {
@@ -27,6 +30,7 @@ function page(count = 4, fetchData) {
       currentTime: 0,
       paused: true,
       closest: () => article,
+      compareDocumentPosition: (paragraph) => paragraph.index >= index ? 4 : 2,
       addEventListener(name, fn) {
         if (!events.has(name)) events.set(name, []);
         events.get(name).push(fn);
@@ -45,11 +49,14 @@ function page(count = 4, fetchData) {
       targetIndex: index, targetText: paragraphs[index].textContent,
     }] }),
   });
-  let ready;
+  const documentEvents = new Map();
   vm.runInNewContext(script, {
+    Node: { DOCUMENT_POSITION_FOLLOWING: 4 },
+    window: { scrollY: 50, scrollTo: ({ top }) => scrolls.push(top) },
     document: {
-      addEventListener: (_, fn) => ready = fn,
+      addEventListener: (event, fn) => documentEvents.set(event, fn),
       querySelectorAll: () => audios,
+      querySelector: () => ({ getBoundingClientRect: () => ({ bottom: 64 }) }),
     },
     fetch(url) {
       const index = Number(url.match(/sync-(\d+)/)[1]);
@@ -58,9 +65,89 @@ function page(count = 4, fetchData) {
     },
     console: { warn: (...args) => warnings.push(args) },
   });
-  ready();
-  return { audios, paragraphs, requests, warnings, get scans() { return scans; } };
+  documentEvents.get('DOMContentLoaded')();
+  const chapterProgress = (audio, time, type = 'position', revealPassage) => {
+    documentEvents.get('chapter-audio-progress')?.({ detail: { audio, time, type, revealPassage } });
+  };
+  const locate = (passage, signal = new AbortController().signal) => {
+    const detail = { passage, signal };
+    documentEvents.get('chapter-audio-locate')({ detail });
+    return detail.result;
+  };
+  return { audios, paragraphs, requests, warnings, scrolls, chapterProgress, locate, get scans() { return scans; } };
 }
+
+test('an explicitly revealed seek scrolls under the header once and playback updates do not scroll', async () => {
+  const p = page(3);
+  p.chapterProgress(p.audios[1], 5, 'position', true);
+  await flush();
+  assert.equal(p.paragraphs[1].active, true);
+  assert.deepEqual(p.scrolls, [370]);
+  p.chapterProgress(p.audios[1], 6);
+  p.chapterProgress(p.audios[2], 2);
+  await flush();
+  assert.deepEqual(p.scrolls, [370]);
+  assert.equal(p.paragraphs[2].active, true);
+});
+
+test('a delayed cue lookup cannot scroll back after the reader seeks again', async () => {
+  let resolve;
+  const p = page(3, (index, response) => index === 1 ? new Promise(done => {
+    resolve = () => done(response(index));
+  }) : Promise.resolve(response(index)));
+  p.chapterProgress(p.audios[1], 5, 'position', true);
+  p.chapterProgress(p.audios[2], 5, 'position', true);
+  await flush();
+  resolve();
+  await flush();
+  assert.deepEqual(p.scrolls, [470]);
+  assert.equal(p.paragraphs[2].active, true);
+});
+
+test('a seek into silence or to the end reveals a nearby synced paragraph without highlighting silence', async () => {
+  const p = page(1);
+  p.chapterProgress(p.audios[0], 0, 'position', true);
+  await flush();
+  p.chapterProgress(p.audios[0], 12, 'complete', true);
+  await flush();
+  assert.deepEqual(p.scrolls, [270, 270]);
+  assert.equal(p.paragraphs[0].active, false);
+});
+
+test('locating a later passage loads its recording and returns its local start', async () => {
+  const p = page(5);
+  const point = await p.locate(p.paragraphs[3]);
+  assert.equal(point.audio, p.audios[3]);
+  assert.equal(point.time, 1);
+  assert.deepEqual(p.requests, [0, 3]);
+  assert.equal(p.paragraphs.some(el => el.active), false);
+});
+
+test('a cancelled passage lookup cannot return a late playback point', async () => {
+  let resolve;
+  const p = page(3, (index, response) => index === 2 ? new Promise(done => {
+    resolve = () => done(response(index));
+  }) : Promise.resolve(response(index)));
+  const cancel = new AbortController();
+  const result = p.locate(p.paragraphs[2], cancel.signal);
+  cancel.abort();
+  resolve();
+  assert.equal(await result, null);
+  assert.deepEqual(p.requests, [0, 2]);
+});
+
+test('the chapter player uses the current recording time and clears an unsynced recording', async () => {
+  const p = page(3);
+  p.chapterProgress(p.audios[0], 5);
+  await flush();
+  assert.equal(p.paragraphs[0].active, true);
+  p.chapterProgress(p.audios[1], 4);
+  await flush();
+  assert.deepEqual(p.paragraphs.map(el => el.active), [false, true, false]);
+  assert.equal(p.audios[1].currentTime, 0);
+  p.chapterProgress({}, 5);
+  assert.deepEqual(p.paragraphs.map(el => el.active), [false, false, false]);
+});
 
 test('31-segment page initially loads one sync file and scans its article once', async () => {
   const p = page(31);

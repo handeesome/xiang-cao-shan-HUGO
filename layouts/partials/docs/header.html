@@ -43,6 +43,10 @@
     {{ end }}
   </div>
 
+  {{ if and (partial "book-context.html" .) (strings.TrimSpace .RawContent) (not .Params.BookHref) }}
+    {{ partial "chapter-player-entry.html" "mobile" }}
+  {{ end }}
+
   {{ if partialCached "docs/has-toc.html" . .RelPermalink }}
   <label
     for="toc-control"

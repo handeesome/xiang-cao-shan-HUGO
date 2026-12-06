@@ -65,7 +65,7 @@
     };
 
     const updateActiveAudio = () => {
-      if (!mobileView.matches || !audios.length) {
+      if (!mobileView.matches || !audios.length || document.body.classList.contains("has-chapter-player")) {
         setActiveAudio(-1);
         return;
       }

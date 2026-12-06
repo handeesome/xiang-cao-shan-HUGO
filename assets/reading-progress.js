@@ -110,6 +110,7 @@
       ? { ...saved.audio } : null;
     const rememberedAudio = audioProgress && audios.find((audio) => audioKey(audio) === audioProgress.key);
     if (audioProgress && !rememberedAudio) audioProgress = null;
+    if (rememberedAudio && !audioProgress.finished) rememberedAudio.dataset.chapterResumeTime = audioProgress.time;
     let pendingAudio = Boolean(rememberedAudio && audioProgress.time > 0 && !audioProgress.finished);
     let restoreAllowed = Boolean(saved);
     let restoring = restoreAllowed;
@@ -180,9 +181,11 @@
         cancelRestore();
         pendingAudio = false;
         audios.forEach((audio) => {
+          delete audio.dataset.chapterResumeTime;
           audio.pause();
           try { audio.currentTime = 0; } catch {}
         });
+        document.dispatchEvent(new Event("chapter-audio-reset"));
         audioProgress = null;
         window.scrollTo({ top: 0, behavior: "instant" });
         save();
@@ -201,6 +204,7 @@
 
     audios.forEach((audio) => {
       const capture = (event) => {
+        if (document.body.classList.contains("has-chapter-player") && audio.classList.contains("chapter-audio")) return;
         if (audio.readyState < 1) return;
         if (audio.paused && audios.some((other) => other !== audio && !other.paused)) return;
         if (!["play", "seeking"].includes(event.type) && audio.currentTime === 0 && audioKey(audio) !== audioProgress?.key) return;
@@ -210,6 +214,13 @@
         scheduleSave();
       };
       ["play", "pause", "timeupdate", "seeking", "seeked", "ended"].forEach((event) => audio.addEventListener(event, capture));
+    });
+    document.addEventListener("chapter-audio-progress", ({ detail }) => {
+      const { audio, time, type, finished } = detail;
+      if (!["position", "complete"].includes(type) || !audios.includes(audio) || !Number.isFinite(time)) return;
+      pendingAudio = false;
+      audioProgress = { key: audioKey(audio), time, finished };
+      scheduleSave();
     });
     if (pendingAudio) {
       const restoreAudio = () => {

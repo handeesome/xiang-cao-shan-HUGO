@@ -58,7 +58,7 @@ function harness(options = {}) {
   document.hidden = false;
   const url = new URL(options.url ?? (options.home ? 'https://site.test/' : `https://site.test${PATH}${options.resume ? RESUME : ''}`));
   const location = { origin: url.origin, href: url.href };
-  const context = { document, window, location, URL, innerWidth: options.width ?? 390,
+  const context = { document, window, location, URL, Event, innerWidth: options.width ?? 390,
     performance: { getEntriesByType: () => [{ type: options.navigation ?? 'navigate' }] },
     localStorage: { getItem: key => { if (options.blockStorage) throw Error('blocked'); return storage.get(key); }, setItem: (key, value) => { if (options.blockStorage) throw Error('blocked'); storage.set(key, value); } },
     requestAnimationFrame: fn => frames.push(fn),

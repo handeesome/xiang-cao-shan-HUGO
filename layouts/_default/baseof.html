@@ -1,10 +1,11 @@
+{{- $readingPage := and (partial "book-context.html" .) (strings.TrimSpace .RawContent) (not .Params.BookHref) -}}
 <!DOCTYPE html>
 <html lang="{{ default .Site.Language.Lang .Site.LanguageCode  }}" dir="{{ default "ltr" .Site.Language.LanguageDirection }}">
 <head>
   {{ partial "docs/html-head" . }}
   {{ partial "docs/inject/head" . }}
 </head>
-<body dir="{{ default "ltr" .Site.Language.LanguageDirection }}" class="{{ if .IsHome }}home-library{{ else }}book-content-layout{{ end }}"{{ if and (partial "book-context.html" .) (strings.TrimSpace .RawContent) (not .Params.BookHref) }} data-reading-path="{{ .RelPermalink }}"{{ end }}>
+<body dir="{{ default "ltr" .Site.Language.LanguageDirection }}" class="{{ if .IsHome }}home-library{{ else }}book-content-layout{{ end }}"{{ if $readingPage }} data-reading-path="{{ .RelPermalink }}"{{ end }}>
 
   <input type="checkbox" class="hidden toggle" id="menu-control" tabindex="-1" aria-hidden="true" />
   <input type="checkbox" class="hidden toggle" id="toc-control" tabindex="-1" aria-hidden="true" />
@@ -21,9 +22,10 @@
       </header>
 
       {{ partial "docs/inject/content-before" . }}
-      {{ if and (partial "book-context.html" .) (strings.TrimSpace .RawContent) (not .Params.BookHref) }}
+      {{ if $readingPage }}
       <div class="book-reading-toolbar">
         {{ partial "book-breadcrumbs.html" . }}
+        {{ partial "chapter-player-entry.html" "desktop" }}
         {{ partial "reading-preferences.html" . }}
       </div>
       {{ else }}
@@ -58,10 +60,19 @@
 
   {{ partial "docs/inject/body" . }}
 
+  <script defer src="{{ "js/audio-text-sync.js" | relURL }}"></script>
+  {{ if $readingPage }}
+    {{ partial "chapter-player.html" . }}
+    <script defer src="{{ "js/chapter-player.js" | relURL }}"></script>
+    <div id="chapter-passage-action" class="chapter-passage-action" role="group" aria-label="段落播放" hidden>
+      <span role="status" hidden>正在定位音频…</span>
+      <button type="button">{{ partial "chapter-player-icon.html" "play" }}从这开始播放</button>
+    </div>
+    <script defer src="{{ "js/chapter-passage-action.js" | relURL }}"></script>
+  {{ end }}
   {{ if default true .Site.Params.features.audioPlayAll }}
   <script defer src="{{ "js/audio-play-all.js" | relURL }}"></script>
   {{ end }}
-  <script defer src="{{ "js/audio-text-sync.js" | relURL }}"></script>
   <script defer src="{{ "js/mobile-reading-controls.js" | relURL }}"></script>
   <script defer src="{{ "js/mobile-header-controls.js" | relURL }}"></script>
 </body>

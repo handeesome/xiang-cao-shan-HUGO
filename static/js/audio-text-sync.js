@@ -9,6 +9,9 @@
 
     let activeController = null;
     let activeAudio = null;
+    let activeTime = 0;
+    let pendingReveal = null;
+    let chapterPlayerOwnsSync = false;
     const articleCandidates = new WeakMap();
     const controllers = new WeakMap();
     const pendingControllers = new WeakMap();
@@ -68,22 +71,31 @@
         activeCue = null;
       };
 
-      const update = () => {
-        const currentTime = audio.currentTime;
+      const cueAt = (currentTime) => {
         let nextCue = null;
 
         for (const cue of cues) {
           if (cue.start > currentTime) break;
           if (currentTime < cue.end) nextCue = cue;
         }
+        return nextCue;
+      };
 
+      const update = (currentTime) => {
+        const nextCue = cueAt(currentTime);
         if (nextCue === activeCue) return;
         clear();
         activeCue = nextCue;
         activeCue?.element.classList.add("audio-sync-active");
       };
 
-      return { audio, clear, update };
+      const startFor = (element) => cues.find((cue) => cue.element === element && cue.targetText?.trim() &&
+        Number.isFinite(cue.start) && cue.start >= 0 && cue.end > cue.start)?.start;
+
+      const passageForSeek = (time) =>
+        (cueAt(time) ?? cues.find((cue) => cue.start > time) ?? cues.at(-1)).element;
+
+      return { clear, update, startFor, passageForSeek };
     };
 
     const prepare = (audio) => {
@@ -102,9 +114,24 @@
       return pendingControllers.get(audio);
     };
 
-    const activate = (audio) => {
+    const revealPassageAt = async (audio, time) => {
+      const request = {};
+      pendingReveal = request;
+      const controller = controllers.has(audio) ? controllers.get(audio) : await prepare(audio);
+      if (pendingReveal !== request) return;
+      pendingReveal = null;
+      const passage = controller?.passageForSeek(time);
+      if (!passage) return;
+
+      const headerBottom = document.querySelector(".book-header")?.getBoundingClientRect().bottom ?? 0;
+      const top = passage.getBoundingClientRect().top + window.scrollY - Math.max(0, headerBottom) - 16;
+      window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+    };
+
+    const activate = (audio, time = audio.currentTime) => {
+      activeTime = time;
       const controller = controllers.get(audio);
-      if (activeAudio === audio && pendingControllers.has(audio) && !controller) {
+      if (activeAudio === audio && pendingControllers.has(audio) && !controllers.has(audio)) {
         return;
       }
       activeAudio = audio;
@@ -112,35 +139,84 @@
         activeController.clear();
       }
       activeController = controller || null;
-      if (controller) {
-        controller.update();
+      if (controllers.has(audio)) {
+        controller?.update(activeTime);
         return;
       }
       prepare(audio).then((ready) => {
         // Loading an earlier segment must not highlight it after a switch.
         if (activeAudio !== audio) return;
         activeController = ready;
-        ready?.update();
+        ready?.update(activeTime);
       });
     };
+
+    const locatePassage = async (passage, signal) => {
+      const article = passage.closest(".book-article");
+      const recordings = syncedAudios.filter((audio) => audio.closest(".book-article") === article);
+      // Start with the recording placed just above the passage. Always confirm with a cue.
+      const nearest = Math.max(0, recordings.findLastIndex((audio) =>
+        audio.compareDocumentPosition(passage) & Node.DOCUMENT_POSITION_FOLLOWING));
+      const ordered = recordings.slice(nearest).concat(recordings.slice(0, nearest).reverse());
+      const item = passage.closest("li");
+      for (const audio of ordered) {
+        if (signal.aborted) break;
+        const controller = await prepare(audio);
+        const time = controller?.startFor(passage) ?? (item ? controller?.startFor(item) : undefined);
+        if (!signal.aborted && time !== undefined) return { audio, time };
+      }
+      return null;
+    };
+
+    document.addEventListener("chapter-audio-locate", ({ detail }) => {
+      detail.result = locatePassage(detail.passage, detail.signal);
+    });
+
+    document.addEventListener("chapter-audio-progress", ({ detail }) => {
+      const { audio, time, type, revealPassage } = detail;
+      chapterPlayerOwnsSync = true;
+      const index = syncedAudios.indexOf(audio);
+      const changed = activeAudio !== audio;
+      if (changed || type !== "position" || revealPassage !== undefined) pendingReveal = null;
+      if (type !== "position" || index === -1) {
+        activeController?.clear();
+        activeController = null;
+        activeAudio = null;
+      } else {
+        activate(audio, time);
+        const nextAudio = syncedAudios[index + 1];
+        if (changed && nextAudio) prepare(nextAudio);
+      }
+      if (revealPassage && index !== -1) revealPassageAt(audio, time);
+    });
+
+    ["wheel", "touchmove"].forEach((event) => {
+      document.addEventListener(event, () => { pendingReveal = null; }, { passive: true });
+    });
 
     syncedAudios.forEach((audio, index) => {
       ["pointerdown", "focus"].forEach((eventName) => {
         audio.addEventListener(eventName, () => prepare(audio));
       });
       audio.addEventListener("play", () => {
+        if (chapterPlayerOwnsSync) return;
         activate(audio);
         const nextAudio = syncedAudios[index + 1];
         if (nextAudio) prepare(nextAudio);
       });
       ["seeking", "seeked"].forEach((eventName) => {
-        audio.addEventListener(eventName, () => activate(audio));
+        audio.addEventListener(eventName, () => {
+          if (!chapterPlayerOwnsSync) activate(audio);
+        });
       });
       audio.addEventListener("timeupdate", () => {
-        if (activeAudio === audio) activeController?.update();
+        if (chapterPlayerOwnsSync || activeAudio !== audio) return;
+        activeTime = audio.currentTime;
+        activeController?.update(activeTime);
       });
       ["ended", "emptied"].forEach((eventName) => {
         audio.addEventListener(eventName, () => {
+          if (chapterPlayerOwnsSync) return;
           controllers.get(audio)?.clear();
           if (activeAudio !== audio) return;
           activeAudio = null;

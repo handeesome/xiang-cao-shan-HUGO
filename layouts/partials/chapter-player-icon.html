@@ -1,0 +1,16 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  {{ if eq . "speaker" }}
+  <path d="M11 4 6 8H3v8h3l5 4V4Zm4 5a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>
+  {{ else if eq . "close" }}
+  <path d="m6 9 6 6 6-6"/>
+  {{ else if or (eq . "back") (eq . "forward") }}
+  <path d="M4 10a8.5 8.5 0 1 1 .8 7.9M4 5v5h5"{{ if eq . "forward" }} transform="translate(24 0) scale(-1 1)"{{ end }}/>
+  {{ else if eq . "play" }}
+  <path d="m9 5 11 7-11 7Z" fill="currentColor" stroke="none"/>
+  {{ else if eq . "pause" }}
+  <path d="M9 6v12m6-12v12" stroke-width="3"/>
+  {{ else if eq . "alarm" }}
+  <circle cx="12" cy="13" r="7"/>
+  <path d="M12 9.5V13l2.5 1.5M5.5 3.5l-3 3m16-3 3 3M7 18l-2 3m12-3 2 3"/>
+  {{ end }}
+</svg>

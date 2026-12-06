@@ -1,0 +1,47 @@
+.book-article :is(p, li)[tabindex="0"]:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.book-article .chapter-passage-selected {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--color-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+}
+
+.chapter-passage-action {
+  position: fixed;
+  z-index: 1050;
+  border: 1px solid var(--gray-200);
+  border-radius: 0.75rem;
+  background: var(--body-background);
+  color: var(--body-font-color);
+  box-shadow: 0 0.3rem 1.1rem rgba(0, 0, 0, 0.15);
+  font-size: 0.875rem;
+  white-space: nowrap;
+
+  &[hidden], [hidden] { display: none; }
+
+  button:not([hidden]), [role="status"]:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.75rem;
+  }
+
+  button {
+    gap: 0.25rem;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: var(--color-link);
+    font: inherit;
+    cursor: pointer;
+
+    &:hover { background: var(--gray-100); }
+    &:focus-visible { outline: 2px solid var(--color-link); outline-offset: 2px; }
+  }
+
+  svg { width: 18px; height: 18px; }
+}

@@ -2,7 +2,10 @@
   "use strict";
 
   document.addEventListener("DOMContentLoaded", () => {
-    const audios = Array.from(document.querySelectorAll("audio"));
+    const unifiedPlayer = document.body.classList.contains("has-chapter-player");
+    const audios = Array.from(document.querySelectorAll("audio[controls]")).filter(
+      (audio) => !unifiedPlayer || !audio.matches(".book-article audio.chapter-audio")
+    );
     if (!audios.length) return;
 
     audios.forEach((audio, index) => {
