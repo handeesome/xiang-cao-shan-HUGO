@@ -5,7 +5,7 @@ weight: 2
 
 # 二、仰望圣灵的运行
 
-{{< audio src="2.mp3" >}}
+{{< audio src="2.mp3" sync="/audio-sync/劳威廉对教会临别赠言/chapter02/audio-01.json" >}}
 
 ## （一）我们完全单单靠神
 

@@ -5,7 +5,7 @@ weight: 4
 
 # 四、两种的认识
 
-{{< audio src="4.mp3" >}}
+{{< audio src="4.mp3" sync="/audio-sync/劳威廉对教会临别赠言/chapter04/audio-01.json" >}}
 
 ## （一）属人与属神的美德
 
