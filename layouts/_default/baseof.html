@@ -4,6 +4,15 @@
 <head>
   {{ partial "docs/html-head" . }}
   {{ partial "docs/inject/head" . }}
+  {{ if $readingPage }}
+    <script>
+      document.documentElement.classList.add("chapter-player-initializing");
+      document.addEventListener("DOMContentLoaded", () => {
+        // Let the deferred player initialize before restoring the native fallback.
+        setTimeout(() => document.documentElement.classList.remove("chapter-player-initializing"), 0);
+      }, { once: true });
+    </script>
+  {{ end }}
 </head>
 <body dir="{{ default "ltr" .Site.Language.LanguageDirection }}" class="{{ if .IsHome }}home-library{{ else }}book-content-layout{{ end }}"{{ if $readingPage }} data-reading-path="{{ .RelPermalink }}"{{ end }}>
 

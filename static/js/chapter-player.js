@@ -67,6 +67,7 @@
     const navigation = ["menu-control", "toc-control"].map((id) => document.getElementById(id)).filter(Boolean);
     const find = (name) => panel.querySelector(`.chapter-player-${name}`);
     const media = find("media");
+    const closeButton = find("close");
     const play = find("play");
     const playIcon = find("play-icon");
     const pauseIcon = find("pause-icon");
@@ -99,6 +100,7 @@
     let playAttempt = 0;
     let playbackRate = 1;
     let activeOptions = null;
+    let optionsBeforePointerFocus = null;
     let sleepMode = "off";
     let sleepDeadline = null;
     let sleepTimeout;
@@ -225,9 +227,7 @@
       panel.hidden = !visible;
       toggles.forEach((toggle) => {
         toggle.setAttribute("aria-expanded", String(visible));
-        const label = visible ? "收起章节播放器" : toggle.closest(".chapter-player-entry--desktop")
-          ? "播放本篇" : "打开章节播放器";
-        toggle.setAttribute("aria-label", label);
+        toggle.setAttribute("aria-label", visible ? "收起章节播放器" : "打开章节播放器");
       });
       document.body.classList.toggle("chapter-player-open", visible);
       refreshSleepClock();
@@ -406,14 +406,8 @@
       if (media.error) failPlayback();
     });
 
-    toggles.forEach((toggle) => toggle.addEventListener("click", () => {
-      if (open) closePlayer();
-      else {
-        openPlayer();
-        if (toggle.closest(".chapter-player-entry--desktop") && !wanted) playOrPause();
-      }
-    }));
-    find("close").addEventListener("click", () => closePlayer());
+    toggles.forEach((toggle) => toggle.addEventListener("click", () => open ? closePlayer() : openPlayer()));
+    closeButton.addEventListener("click", () => closePlayer());
     play.addEventListener("click", playOrPause);
     retry.addEventListener("click", () => playbackFailed ? playOrPause() : loadDurations());
     back.addEventListener("click", () => seekTo(chapterTime() - 15));
@@ -428,11 +422,25 @@
     bindOptions(sleep, sleepOptions, (option) => setSleepTimer(option.dataset.value));
     document.addEventListener("visibilitychange", refreshSleepClock);
     window.addEventListener("pageshow", refreshSleepClock);
-    document.addEventListener("pointerdown", (event) => {
-      if (activeOptions && !activeOptions.group.contains(event.target)) activeOptions.close();
-    });
+    // Pointer focus can dismiss a menu before the click reaches the player.
+    document.addEventListener("pointerdown", () => { optionsBeforePointerFocus = activeOptions; }, true);
+    document.addEventListener("pointercancel", () => { optionsBeforePointerFocus = null; }, true);
     document.addEventListener("click", (event) => {
-      if (!panel.hidden && !panel.contains(event.target) && !toggles.some((toggle) => toggle.contains(event.target))) closePlayer(false);
+      const options = activeOptions ?? (event.detail > 0 ? optionsBeforePointerFocus : null);
+      optionsBeforePointerFocus = null;
+      if (panel.hidden) return;
+
+      const insidePlayer = panel.contains(event.target);
+      if (options && !options.group.contains(event.target)) {
+        const dismissesPlayer = !insidePlayer || closeButton.contains(event.target);
+        options.close(dismissesPlayer);
+        if (dismissesPlayer) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        return;
+      }
+      if (!insidePlayer && !toggles.some((toggle) => toggle.contains(event.target))) closePlayer(false);
     }, true);
     seek.addEventListener("input", () => { previewTime = Number(seek.value); render(); });
     seek.addEventListener("change", () => seekTo(Number(seek.value), true));

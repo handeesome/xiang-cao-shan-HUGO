@@ -1,6 +1,7 @@
 .chapter-player[hidden],
 .chapter-player-entry,
 .chapter-player-entry [hidden],
+.chapter-player-initializing .book-article .chapter-audio,
 .has-chapter-player .book-article :is(.chapter-audio, .chapter-audio-label, .audio-playlist-controls),
 .chapter-player [hidden] {
   display: none;
@@ -223,7 +224,10 @@
   margin: 0;
   background: transparent;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
+
+.chapter-player-seek:focus:not(:focus-visible) { outline: none; }
 
 .chapter-player-seek::-webkit-slider-runnable-track {
   height: 4px;
@@ -250,6 +254,7 @@
 
 @media (max-width: $mobile-breakpoint) {
   .chapter-player-entry--mobile:not([hidden]) { display: block; }
+  .chapter-player-initializing .chapter-player-entry--mobile[hidden] { display: block; visibility: hidden; }
 
   .chapter-player-open .reading-preferences {
     bottom: calc(var(--chapter-player-height, 11rem) + 1rem);
@@ -262,6 +267,7 @@
 
 @media (min-width: $mobile-breakpoint + 1px) {
   .chapter-player-entry--desktop:not([hidden]) { display: block; }
+  .chapter-player-initializing .chapter-player-entry--desktop[hidden] { display: block; visibility: hidden; }
 
   .chapter-player:not([hidden]) {
     box-sizing: border-box;
