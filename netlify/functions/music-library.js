@@ -15,14 +15,18 @@ function getLeadingNum(name) {
   return m ? parseInt(m[0], 10) : null;
 }
 
-function getTitleFromName(videoName) {
-  return String(videoName).split("/").pop().replace(/\.mp4$/i, "");
+function getTitleSortKey(videoName) {
+  const title = String(videoName).split("/").pop().replace(/\.mp4$/i, "").trim();
+  // Catalog numbers appear as "90-" or as a collection prefix like "羔羊090".
+  return title.replace(/^(?:羔羊\s*)?[0-9０-９]+[\s._、．–—-]*/, "");
 }
 
-function sortFilesNumeric(list, sortMode) {
+const titleCollator = new Intl.Collator("zh-u-co-pinyin", { ignorePunctuation: true });
+
+function sortFiles(list, sortMode) {
   if (sortMode === "title") {
     return [...list].sort((a, b) =>
-      getTitleFromName(a.name).localeCompare(getTitleFromName(b.name), "zh")
+      titleCollator.compare(getTitleSortKey(a.name), getTitleSortKey(b.name))
     );
   }
 
@@ -108,7 +112,7 @@ exports.handler = async (event) => {
       }
     }
 
-    const sortedFiles = sortFilesNumeric(files, sortMode);
+    const sortedFiles = sortFiles(files, sortMode);
     const totalItems = sortedFiles.length;
     const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
 

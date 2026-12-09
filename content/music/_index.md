@@ -6,61 +6,72 @@ booktoc: false
 # 诗歌
 
 
-<div class="music-filters">
-  <label>
-    排序:
-    <div class="select-wrap">
-      <select id="musicSort">
-        <option value="numeric">默认（编号）</option>
-        <option value="title">按标题</option>
-      </select>
-    </div>
-  </label>
+<div class="music-toolbar">
+  <a class="music-back" aria-label="返回上级目录" title="返回上级目录" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m12 6-6 6 6 6M6 12h13" />
+    </svg>
+  </a>
+  <div class="music-filters" role="group" aria-label="诗歌排序">
+    <button type="button" data-music-sort="numeric" aria-pressed="true" aria-label="按编号排序" title="按编号排序">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 6 4 18m6-12-2 12M3 10h9M2 14h9m4-8h7m-7 6h7m-7 6h7" />
+      </svg>
+    </button>
+    <button type="button" data-music-sort="title" aria-pressed="false" aria-label="按标题排序" title="按标题排序">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m2 18 5-12 5 12m-8.5-4h7M15 6h7m-7 6h7m-7 6h7" />
+      </svg>
+    </button>
+  </div>
 </div>
 <div id="music-app"></div>
 
 <style>
-.music-filters {
+.music-toolbar {
   display: flex;
-  flex-wrap: wrap;
   gap: 0.75rem;
   align-items: center;
   margin: 1rem 0;
 }
 
-.music-filters label {
-  font-size: 0.9rem;
-  opacity: 0.9;
+.music-filters {
+  display: flex;
+  gap: 0.375rem;
 }
 
-.music-filters select {
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  padding: 0.45rem 0.9rem;
-  padding-right: 2rem;
-  font-size: 0.9rem;
+.music-toolbar :where(.music-back:not([hidden]), button) {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  box-sizing: border-box;
+  padding: 0;
   border-radius: 10px;
   border: 1px solid var(--gray-200);
-  background: var(--body-background, #fff);
+  background: var(--body-background);
   color: inherit;
   cursor: pointer;
-  transition: border 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
-.music-filters .select-wrap {
-  position: relative;
+.music-toolbar svg {
+  width: 1.375rem;
+  height: 1.375rem;
 }
 
-.music-filters .select-wrap::after {
-  content: "▾";
-  position: absolute;
-  right: 0.6rem;
-  top: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-  font-size: 0.8rem;
-  opacity: 0.7;
+.music-toolbar :is(.music-back, button):hover {
+  border-color: var(--color-link);
+}
+
+.music-filters button[aria-pressed="true"] {
+  border-color: var(--color-link);
+  background: color-mix(in srgb, var(--color-link) 10%, var(--body-background));
+  color: var(--color-link);
+}
+
+.music-toolbar :is(.music-back, button):focus-visible {
+  outline: 2px solid var(--color-link) !important;
+  outline-offset: 2px;
 }
 
 .music-grid {
@@ -232,24 +243,8 @@ booktoc: false
 }
 
 @media screen and (max-width: 560px) {
-  .music-filters {
+  .music-toolbar {
     margin: 0.75rem 0 1rem;
-  }
-
-  .music-filters label {
-    display: grid;
-    width: 100%;
-    gap: 0.375rem;
-  }
-
-  .music-filters .select-wrap,
-  .music-filters select {
-    width: 100%;
-  }
-
-  .music-filters select {
-    min-height: 2.75rem;
-    padding-block: 0.625rem;
   }
 
   .music-grid {

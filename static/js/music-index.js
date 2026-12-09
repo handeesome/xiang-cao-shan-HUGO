@@ -10,7 +10,6 @@
   if (!app) return;
 
   const placeholderImg = '/img/video-placeholder.jpg';
-  const musicSort = document.getElementById('musicSort');
 
   const params = new URLSearchParams(location.search);
   const currentVideo = params.get('v');
@@ -56,8 +55,7 @@
   }
 
   function renderVideoPage() {
-    // Remove filter UI to avoid confusion on the detail view.
-    document.querySelector('.music-filters')?.remove();
+    document.querySelector('.music-toolbar')?.remove();
 
     const title = getTitleFromVideoName(currentVideo);
     const videoUrl = encodeURI(`${VIDEO_BASE}${currentVideo}`);
@@ -133,32 +131,6 @@
   let thumbnailObserver = null;
   let renderSequence = 0;
 
-  function createBreadcrumb() {
-    if (!currentFolder) return null;
-
-    const seg = currentFolder.split('/').filter(Boolean);
-    const parent = seg.slice(0, -1).join('/');
-    const parentFolder = parent ? `${parent}/` : '';
-
-    const crumb = document.createElement('p');
-
-    const totalLink = document.createElement('a');
-    totalLink.href = '/music/';
-    totalLink.textContent = '总目录';
-
-    const sep = document.createTextNode(' / ');
-
-    const parentLink = document.createElement('a');
-    parentLink.href = `/music/?folder=${encodeURIComponent(parentFolder)}`;
-    parentLink.textContent = '返回上级';
-
-    crumb.appendChild(totalLink);
-    crumb.appendChild(sep);
-    crumb.appendChild(parentLink);
-
-    return crumb;
-  }
-
   function renderPagination({ hasMore, page: pageToRender }) {
     const nav = document.createElement('div');
     nav.className = 'music-pagination';
@@ -220,10 +192,6 @@
 
   function renderMusicData(data, statusMessage = '') {
     app.innerHTML = '';
-
-    // Breadcrumb
-    const crumb = createBreadcrumb();
-    if (crumb) app.appendChild(crumb);
 
     if (statusMessage) {
       app.appendChild(createMusicStatus(statusMessage, 'cached'));
@@ -408,20 +376,38 @@
     return;
   }
 
-  if (musicSort) {
-    musicSort.value = sortMode;
-    musicSort.addEventListener('change', async () => {
-      sortMode = musicSort.value || 'numeric';
+  const parentLink = document.querySelector('.music-back');
+  if (currentFolder && parentLink) {
+    const parent = currentFolder.split('/').filter(Boolean).slice(0, -1).join('/');
+    parentLink.href = parent ? `/music/?folder=${encodeURIComponent(parent + '/')}` : '/music/';
+    parentLink.hidden = false;
+  }
+
+  const sortButtons = document.querySelectorAll('.music-filters [data-music-sort]');
+
+  function updateSortButtons() {
+    sortButtons.forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.musicSort === sortMode));
+    });
+  }
+
+  updateSortButtons();
+  sortButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const nextSort = button.dataset.musicSort;
+      if (nextSort === sortMode) return;
+      sortMode = nextSort;
+      page = 1;
+      updateSortButtons();
 
       const url = new URL(location.href);
       url.searchParams.set('sort', sortMode);
-      url.searchParams.set('page', '1');
+      url.searchParams.set('page', String(page));
       history.replaceState({}, '', url);
 
-      page = 1;
-      await renderFolderPage();
+      renderFolderPage();
     });
-  }
+  });
 
   await renderFolderPage();
 })();
