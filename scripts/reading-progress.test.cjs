@@ -27,6 +27,7 @@ function harness(options = {}) {
     }
     getBoundingClientRect() { return { top: this.top - window.scrollY, bottom: this.top - window.scrollY + this.height, height: this.height }; }
     setAttribute() {}
+    toggleAttribute(name, enabled) { if (enabled) this[name] = true; else delete this[name]; }
     removeAttribute(name) { delete this[name]; }
     append(...children) { this.children.push(...children); }
     remove() { this.removed = true; }
@@ -44,6 +45,7 @@ function harness(options = {}) {
   const article = new Element();
   article.querySelectorAll = selector => selector === 'audio' ? audios : blocks;
   const links = [Object.assign(new Element(), { href: 'https://site.test/' })];
+  const chapters = (options.chapters ?? []).map(href => Object.assign(new Element(), { href }));
   const covers = (options.covers ?? []).map(href => Object.assign(new Element(), {
     href: new URL(href, options.url ?? 'https://site.test/').href, getAttribute: () => href,
   }));
@@ -59,7 +61,11 @@ function harness(options = {}) {
     '[data-resume-reading]': resume, '[data-reading-bookmark]': desk,
     '.chapter-player-book': new Element('渴慕神'), '.chapter-player-title': new Element('第一章 紧紧地跟随')
   }[selector] || article);
-  document.querySelectorAll = selector => selector === '[data-resume-book]' ? covers : links;
+  document.querySelectorAll = selector => {
+    if (selector === '[data-resume-book]') return covers;
+    if (selector === '[data-directory] li > a:first-child') return chapters;
+    return links;
+  };
   document.createElement = () => new Element();
   document.hidden = false;
   const url = new URL(options.url ?? (options.home ? 'https://site.test/' : `https://site.test${PATH}${options.resume ? RESUME : ''}`));
@@ -74,7 +80,7 @@ function harness(options = {}) {
   document.dispatchEvent(new Event('DOMContentLoaded'));
   while (frames.length) frames.shift()();
   const flush = () => { for (const [id, timer] of [...timers]) if (timer.delay === 400) { timers.delete(id); timer.fn(); } };
-  return { window, document, blocks, audios, links, covers, resume, desk, lastBook, lastChapter, flush, replaced, state: () => JSON.parse(storage.get(KEY)), notice: () => document.body.children.find(el => el.className === 'reading-resume-notice') };
+  return { window, document, blocks, audios, links, covers, chapters, resume, desk, lastBook, lastChapter, flush, replaced, state: () => JSON.parse(storage.get(KEY)), notice: () => document.body.children.find(el => el.className === 'reading-resume-notice') };
 }
 
 test('saves one paragraph anchor per book and replaces it on chapter navigation', () => {
@@ -308,4 +314,17 @@ test('old bookmarks use decoded path labels without requiring a migration', () =
   const h = harness({ home: true, saved: record({ path: BOOK + '01_第一章-起初/' }) });
   assert.equal(h.lastBook.textContent, 'book');
   assert.equal(h.lastChapter.textContent, '第一章 起初');
+});
+test('a directory marks only the last chapter and leaves its regular links intact', () => {
+  const next = BOOK + 'next/';
+  const storage = new Map([[KEY, JSON.stringify(record())]]);
+  const h = harness({ storage, readingPath: '', chapters: [PATH, next, OTHER_BOOK, 'https://elsewhere.test' + PATH] });
+  const marked = () => h.chapters.filter(link => link['data-last-read']).map(link => link.href);
+  assert.deepEqual(marked(), [PATH]);
+  storage.set(KEY, JSON.stringify(record({ path: next })));
+  h.window.dispatchEvent(Object.assign(new Event('storage'), { key: KEY }));
+  assert.deepEqual(marked(), [next]);
+  storage.clear();
+  h.window.dispatchEvent(Object.assign(new Event('storage'), { key: null }));
+  assert.deepEqual(marked(), []);
 });

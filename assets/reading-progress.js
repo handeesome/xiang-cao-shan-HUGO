@@ -65,12 +65,18 @@
     const covers = Array.from(document.querySelectorAll("[data-resume-book]"), (link) => ({
       link, href: link.getAttribute("href"), book: bookFor(validPath(link.href))
     }));
-    if (resume || covers.length) {
+    const chapters = document.querySelectorAll("[data-directory] li > a:first-child");
+    if (resume || covers.length || chapters.length) {
       const updateLinks = () => {
         const data = read();
         for (const { link, href, book } of covers) {
           const entry = bookmark(data, book);
           link.href = entry ? entry.path + RESUME_HASH : href;
+        }
+        for (const link of chapters) {
+          const path = validPath(link.href);
+          const entry = path && bookmark(data, bookFor(path));
+          link.toggleAttribute("data-last-read", entry?.path === path);
         }
         if (resume) {
           const entry = bookmark(data, data.lastBook);

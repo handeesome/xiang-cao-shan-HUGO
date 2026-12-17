@@ -10,7 +10,7 @@
   {{ $musicStyles := resources.Get "music.css" | resources.Minify | resources.Fingerprint }}
   <link rel="stylesheet" href="{{ $musicStyles.RelPermalink }}">
 {{ end }}
-{{ $siteStyles := resources.Get "site.css" | resources.Minify | resources.Fingerprint }}
+{{ $siteStyles := slice (resources.Get "tokens.css") (resources.Get "site.css") | resources.Concat "styles.css" | resources.Minify | resources.Fingerprint }}
 <link rel="stylesheet" href="{{ $siteStyles.RelPermalink }}" integrity="{{ $siteStyles.Data.Integrity }}">
 <script defer src="{{ "js/site.js" | relURL }}"></script>
 {{ $script := resources.Get "reading-progress.js" | resources.Minify }}

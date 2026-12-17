@@ -37,9 +37,8 @@
     </button>
   </div>
 </div>
-      {{ $album := (resources.Get "images/children.png").Fill "560x315 Right webp q82" }}
-      {{ $other := (resources.Get "images/mountains.png").Fill "560x315 Center webp q82" }}
-      <div id="music-app" data-cover="{{ $album.RelPermalink }}" data-alternate="{{ $other.RelPermalink }}"></div>
+      <template id="songbook-icon">{{ partial "site-icon" "music" }}</template>
+      <div id="music-app"></div>
       {{ .Content }}
     {{ else if eq .Path "/children" }}
       <section class="scenery section-art">
@@ -55,9 +54,14 @@
       <h1>{{ .Title }}</h1>
       {{ end }}
       {{ .Content }}
-      <ul class="children-list">
+      <ul class="children-list" data-directory>
         {{ range .Pages.ByWeight }}
-          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+          <li>
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+            {{ if .HasShortcode "audio" }}
+              <a href="{{ .RelPermalink }}#listen" class="site-icon" aria-label="听{{ .Title }}">{{ partial "site-icon" "listen" }}</a>
+            {{ end }}
+          </li>
         {{ end }}
       </ul>
     {{ else }}

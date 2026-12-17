@@ -29,7 +29,7 @@
     </aside>
     {{ end }}
 
-    <div class="book-page">
+    <div class="book-page" id="content" tabindex="-1">
       {{ if not $hub }}
       <header class="book-header">
         {{ template "header" . }} <!-- Mobile layout header -->

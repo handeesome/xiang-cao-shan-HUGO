@@ -10,8 +10,6 @@
   const app = document.getElementById('music-app');
   if (!app) return;
 
-  const placeholderImg = app.dataset.cover || '/img/video-placeholder.jpg';
-
   const params = new URLSearchParams(location.search);
   const currentVideo = params.get('v');
   const currentFolder = params.get('folder') || '';
@@ -24,11 +22,12 @@
 
   const formatDuration = s => {
     if (!s) return '--:--';
-    const m = Math.floor(s / 60);
+    const h = Math.floor(s / 3600);
+    const m = Math.floor(s / 60) % 60;
     const sec = Math.floor(s % 60)
       .toString()
       .padStart(2, '0');
-    return `${m}:${sec}`;
+    return h ? `${h}:${String(m).padStart(2, "0")}:${sec}` : `${m}:${sec}`;
   };
 
   const getTitleFromVideoName = videoName =>
@@ -93,7 +92,24 @@
 
     document.querySelector('.section-art')?.remove();
     app.classList.add('music-viewer');
-    app.append(backWrap, heading, videoEl);
+    const error = createMusicStatus('视频暂时无法播放，请检查网络。', 'warning');
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'music-retry';
+    retry.textContent = '重试';
+    retry.addEventListener('click', () => {
+      error.hidden = true;
+      videoEl.focus();
+      videoEl.load();
+    });
+    error.append(' ', retry);
+    error.hidden = true;
+    const reportError = () => { error.hidden = false; };
+    source.addEventListener('error', reportError);
+    videoEl.addEventListener('error', reportError);
+    videoEl.addEventListener('canplay', () => { error.hidden = true; });
+    videoEl.setAttribute('aria-label', title);
+    app.append(backWrap, heading, videoEl, error);
   }
 
   const MUSIC_CACHE_NAME = 'music-index-v1';
@@ -129,7 +145,6 @@
     return await res.json();
   }
 
-  let thumbnailObserver = null;
   let renderSequence = 0;
 
   function renderPagination({ hasMore, page: pageToRender }) {
@@ -211,8 +226,8 @@
       a.href = `/music/?folder=${encodeURIComponent(currentFolder + folder + '/')}`;
 
       card.classList.add('music-collection');
-      const art = fragment.childElementCount % 2 ? app.dataset.alternate : app.dataset.cover;
-      card.style.setProperty('--album', `url("${art}")`);
+      const icon = document.querySelector('#songbook-icon');
+      a.appendChild(icon.content.cloneNode(true));
 
       const titleEl = document.createElement('div');
       titleEl.className = 'music-title';
@@ -241,14 +256,13 @@
       thumbWrap.className = 'music-thumb';
 
       const img = document.createElement('img');
-      img.src = placeholderImg;
-      img.dataset.src = thumb || placeholderImg;
-      img.className = 'music-thumb-img is-loading';
-      img.alt = title;
+      img.alt = '';
+      img.addEventListener('error', () => img.remove(), { once: true });
       img.width = 320;
       img.height = 180;
       img.loading = 'lazy';
       img.decoding = 'async';
+      img.src = thumb;
 
       thumbWrap.appendChild(img);
 
@@ -269,6 +283,9 @@
       fragment.appendChild(card);
     });
 
+    if (!fragment.childElementCount) {
+      grid.appendChild(createMusicStatus('这里还没有诗歌。', 'empty'));
+    }
     grid.appendChild(fragment);
     app.appendChild(grid);
 
@@ -278,40 +295,6 @@
         page: data.pageInfo?.page || page,
       })
     );
-
-    // Lazy load thumbnails (blur until loaded).
-    if (thumbnailObserver) thumbnailObserver.disconnect();
-
-    thumbnailObserver = new IntersectionObserver(
-      entries => {
-        entries.forEach(e => {
-          if (!e.isIntersecting) return;
-
-          const img = e.target;
-          const realSrc = img.dataset.src;
-          if (!realSrc) return;
-
-          img.onload = () => {
-            img.classList.remove('is-loading');
-            thumbnailObserver?.unobserve(img);
-          };
-
-          img.onerror = () => {
-            img.onerror = null;
-            img.src = placeholderImg;
-            img.classList.remove('is-loading');
-            thumbnailObserver?.unobserve(img);
-          };
-
-          img.src = realSrc;
-        });
-      },
-      { rootMargin: '200px' }
-    );
-
-    grid.querySelectorAll('img[data-src]').forEach(img => {
-      thumbnailObserver.observe(img);
-    });
   }
 
   async function renderFolderPage() {
@@ -374,8 +357,6 @@
   }
 
   // Main
-  app.innerHTML = renderSkeleton();
-
   if (currentVideo) {
     renderVideoPage();
     return;

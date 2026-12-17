@@ -16,7 +16,7 @@
 {{/* Reuse the shelf's exact cover and display title in every chapter. */}}
 {{ if and $img $canResume }}
   {{ with .Page.GetPage (.Get "url") }}
-    {{ $.Page.Store.SetInMap "shelf" .RelPermalink (dict "title" $title "cover" ($img.Resize "160x webp q80")) }}
+    {{ $.Page.Store.SetInMap "shelf" .RelPermalink (dict "title" $title "author" $author "cover" ($img.Resize "160x webp q80")) }}
   {{ end }}
 {{ end }}
 
@@ -40,7 +40,7 @@
     </div>
     <div class="family-list">
       <h3>章节目录</h3>
-      <ol>{{ range $chapters }}
+      <ol data-directory>{{ range $chapters }}
         <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>
         {{ if .HasShortcode "audio" }}<a href="{{ .RelPermalink }}#listen" class="site-icon" aria-label="听{{ .Title }}">{{ partial "site-icon" "listen" }}</a>{{ end }}</li>
       {{ end }}</ol>

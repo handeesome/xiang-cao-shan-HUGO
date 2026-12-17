@@ -11,7 +11,7 @@
     overflow-x: auto;
     overflow-y: hidden;
     overscroll-behavior-inline: contain;
-    touch-action: pan-x pinch-zoom;
+    touch-action: auto;
     scroll-behavior: smooth;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
@@ -35,7 +35,7 @@
     height: 100%;
     padding: 0.7rem;
     border: 1px solid var(--gray-200);
-    border-radius: 0.75rem;
+    border-radius: var(--radius);
     background: var(--gray-100);
     color: var(--body-font-color);
     text-decoration: none;
@@ -112,8 +112,8 @@
   .home-update-pages button {
     display: grid;
     place-items: center;
-    width: 2.75rem;
-    height: 2rem;
+    width: var(--target);
+    height: var(--target);
     padding: 0;
     border: 0;
     background: transparent;

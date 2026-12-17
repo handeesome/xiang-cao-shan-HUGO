@@ -81,6 +81,7 @@
     const sleep = find("sleep");
     const sleepOptions = find("sleep-options");
     const sleepRemaining = find("sleep-remaining");
+    const compact = find("compact");
     const message = find("message");
     const status = message.querySelector('[role="status"]');
     const retry = find("retry");
@@ -141,11 +142,15 @@
       pauseIcon.hidden = !wanted;
       panel.classList.toggle("is-playing", wanted);
 
-      const feedback = playbackFailed ? "播放遇到问题，请重试。" :
+      const error = playbackFailed ? "播放遇到问题，请重试。" :
         metadataFailed && !knownTotal ? "暂时无法获取整章时长。" : "";
+      const loading = wanted && media.readyState < 3 ? "正在缓冲…" :
+        metadataLoading && !knownTotal ? "正在获取时长…" : "";
+      const feedback = error || loading;
+      panel.classList.toggle("is-waiting", !error && !!loading);
       if (status.textContent !== feedback) status.textContent = feedback;
       message.hidden = !feedback;
-      retry.hidden = !feedback;
+      retry.hidden = !error;
     };
 
     const pausePlayback = () => {
@@ -360,6 +365,7 @@
       tracks[index].duration = media.duration;
       render();
     };
+    ["waiting", "playing", "canplay"].forEach((event) => media.addEventListener(event, render));
     media.addEventListener("durationchange", recordDuration);
     media.addEventListener("loadedmetadata", () => {
       recordDuration();
@@ -412,9 +418,27 @@
     });
 
     toggles.forEach((toggle) => toggle.addEventListener("click", () => open ? closePlayer() : openPlayer()));
+    compact.addEventListener("click", () => {
+      const enabled = panel.classList.toggle("is-compact");
+      compact.setAttribute("aria-expanded", String(!enabled));
+      compact.title = enabled ? "展开播放器" : "精简播放器";
+      compact.querySelector("span").textContent = enabled ? "展开" : "精简";
+      compact.setAttribute("aria-label", compact.title);
+    });
+    // Keyboard navigation should never land behind the floating controls.
+    document.addEventListener("focusin", ({ target }) => {
+      if (panel.hidden || !target.closest(".book-article,.book-footer")) return;
+      if (target.getBoundingClientRect().bottom >= panel.getBoundingClientRect().top) {
+        target.scrollIntoView({ block: "center", behavior: "instant" });
+      }
+    });
     closeButton.addEventListener("click", () => closePlayer());
     play.addEventListener("click", playOrPause);
-    retry.addEventListener("click", () => playbackFailed ? playOrPause() : loadDurations());
+    retry.addEventListener("click", () => {
+      play.focus({ preventScroll: true });
+      if (playbackFailed) playOrPause();
+      else loadDurations();
+    });
     back.addEventListener("click", () => seekTo(chapterTime() - 15));
     forward.addEventListener("click", () => seekTo(chapterTime() + 30));
     bindOptions(speed, speedOptions, (option) => {
@@ -482,7 +506,7 @@
 
     if ("ResizeObserver" in window) {
       new ResizeObserver(() => {
-        if (!panel.hidden) document.body.style.setProperty("--chapter-player-height", `${panel.offsetHeight}px`);
+        if (!panel.hidden) document.documentElement.style.setProperty("--chapter-player-height", `${panel.offsetHeight}px`);
       }).observe(panel);
     }
 

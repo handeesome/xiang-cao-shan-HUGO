@@ -1,4 +1,9 @@
 {{ define "main" }}
+  {{ if eq hugo.Environment "development" }}
+    {{/* Resource only, never a content page, feed entry or sitemap URL. */}}
+    {{ $review := resources.FromString "design-system/index.html" (string (partial "design-showroom.html" .)) }}
+    {{ $publish := $review.RelPermalink }}
+  {{ end }}
   <article class="markdown book-article">
     <h1 class="visually-hidden">{{ .Title }}</h1>
     {{ partial "reading-desk" . }}

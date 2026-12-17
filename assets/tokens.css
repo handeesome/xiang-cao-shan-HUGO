@@ -1,0 +1,37 @@
+/* Shared by Hugo, the reader and the shelf island. Layout thresholds in site.css
+   use literal px because CSS custom properties cannot drive media queries. */
+:root {
+  --surface:#faf9f5; --panel:#fffefa; --soft:#e8efe9;
+  --ink:#202e29; --secondary:#45544c; --muted:#5e6b63;
+  --accent:#225644; --on-accent:white; --focus:#176047; --selection:#cbe4d5;
+  --line-subtle:#e8e8e1; --line:#d8ddd6; --line-strong:#78877d;
+  --danger:#993a2d; --warning:#855318; --success:#236148;
+  --reading-highlight:#e1eee4;
+  --sans:"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --serif:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;
+  --caption:13px; --small:14px; --body:16px; --reading:18px; --heading:24px;
+  --medium:500; --strong:600; --leading:1.55; --prose-leading:1.92; --tracking:.035em;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
+  --space-5:20px; --space-6:24px; --space-8:32px; --space-10:40px;
+  --radius-sm:4px; --radius:8px; --radius-panel:12px; --stroke:1px;
+  --shadow-book:0 1px 3px #1b2d211a,0 5px 12px -6px #18261c40;
+  --shadow-panel:0 4px 12px #132c210a,0 12px 36px #132c211c;
+  --icon:19px; --target:44px; --container:1160px; --measure:38em;
+  --z-player:950; --z-header:1000; --z-toast:1100;
+  --fast:140ms; --ease:cubic-bezier(.2,.7,.3,1);
+  --paper-bg:#fbf9f3; --paper-text:#403428; --night-bg:#111a17; --night-text:#f4f7f6;
+}
+:root[data-reading-theme=paper] {
+  --surface:var(--paper-bg); --ink:var(--paper-text); --muted:#675c4c;
+  --line:#ded6c8; --line-subtle:#eae4da; --soft:#f3eee4; --reading-highlight:#eee8cf;
+}
+:root[data-reading-theme=night] {
+  color-scheme:dark; --icon-filter:brightness(0) invert(1);
+  --surface:var(--night-bg); --panel:#1c2924; --ink:var(--night-text);
+  --muted:#b1beb7; --secondary:#ced8d3; --line-subtle:#2a3d35;
+  --accent:#a2debd; --on-accent:#11261b; --soft:#244035; --line:#394d44;
+  --line-strong:#839b90; --focus:#aceacc; --selection:#345f4d;
+  --danger:#ffb8a7; --warning:#f0c48d; --success:#ace5be; --reading-highlight:#233f32;
+  --shadow-panel:0 6px 24px #0004;
+}
+::selection {color:var(--ink);background:var(--selection)}

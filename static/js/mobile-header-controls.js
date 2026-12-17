@@ -12,8 +12,17 @@
     const menuToggle = document.getElementById("menu-control");
     const menuPanel = document.getElementById("book-menu-panel");
     const menuContent = menuPanel?.querySelector(".book-menu-content");
+    // Show the chapter in the toolbar only after its full heading leaves the page.
+    const headerTitle = document.querySelector(".book-header-title:has(.book-header-context)");
+    const chapterTitle = document.querySelector(".book-article h1");
+    if (headerTitle && chapterTitle && "IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        headerTitle.classList.toggle("at-title", entry.isIntersecting);
+      }, { rootMargin: "-64px 0px 0px" }).observe(chapterTitle);
+    }
+    menuContent?.querySelector(".book-menu-close")?.addEventListener("click", () => menuToggle.click());
     const menuBackground = Array.from(
-      document.querySelectorAll(".book-page, .book-toc, .reading-preferences")
+      document.querySelectorAll(".skip-link, .book-page, .book-toc, .reading-preferences")
     );
     let menuScrollPosition = 0;
     let menuWasOpen = false;

@@ -170,9 +170,9 @@ audio {
 }
 
 .book-article .audio-sync-active {
-  background-color: var(--reading-highlight, rgba(255, 193, 7, 0.18));
+  background-color: var(--reading-highlight);
   border-radius: 0.25rem;
-  box-shadow: 0 0 0 0.35rem var(--reading-highlight, rgba(255, 193, 7, 0.18));
+  box-shadow: 0 0 0 5px var(--reading-highlight), -8px 0 var(--accent);
   transition: background-color 0.18s ease, box-shadow 0.18s ease;
 }
 
@@ -241,7 +241,7 @@ a.anchor {
   .book-header {
     position: sticky;
     top: 0;
-    z-index: 1000;
+    z-index: var(--z-header);
     background-color: var(--body-background);
     border-bottom: 1px solid var(--gray-200);
     padding-top: calc(0.5rem + env(safe-area-inset-top));
@@ -514,55 +514,6 @@ label[for] {
   font-weight: 700;
   font-size: 1.05rem;
   margin-bottom: 0.3rem;
-  color: var(--color-link);
-}
-
-.children-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  list-style: none;
-  padding: 0 !important;
-  margin: 0;
-  justify-content: center;
-}
-
-.children-list li {
-  box-sizing: border-box;
-  flex: 0 0 20%;
-  max-width: 20%;
-}
-
-@media (max-width: 768px) {
-  .children-list li {
-    flex: 0 0 50%;
-    max-width: 48%;
-  }
-}
-
-.children-list li a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  text-decoration: none;
-  color: inherit;
-  padding: 0.5rem 1rem;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  transition: background-color 0.3s ease, color 0.3s ease;
-  text-align: center;
-}
-
-.children-list li a:hover,
-.children-list li a:active,
-.children-list li a:visited {
-  text-decoration: none;
-  color: inherit;
-}
-
-.children-list li a:hover {
-  background-color: var(--gray-100);
   color: var(--color-link);
 }
 

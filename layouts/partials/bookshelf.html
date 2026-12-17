@@ -1,7 +1,8 @@
 <section class="home-books" aria-labelledby="home-books-title" id="bookshelf">
   <div class="home-books-heading">
     {{ if .IsHome }}<h2 id="home-books-title">{{ else }}<h1 id="home-books-title">{{ end }}<span>全部书籍</span><small role="status"></small>{{ if .IsHome }}</h2>{{ else }}</h1>{{ end }}
-    <div id="shelf-controls"></div>
+    <div id="shelf-reset"></div>
+    <div id="shelf-controls" role="group" aria-label="书架筛选与视图"></div>
   </div>
   {{ with .Site.GetPage "/books" }}{{ .Content }}{{ end }}
   <div id="shelf-feedback"></div>

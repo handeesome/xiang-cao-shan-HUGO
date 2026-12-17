@@ -1,57 +1,4 @@
-$reading-paper-background: #fbf9f3;
-$reading-paper-text: #403428;
-$reading-night-background: #1b222c;
-$reading-night-text: #e8edf3;
-
-// Shared palette for the homepage and content pages.
-.home-library,
 .book-content-layout {
-  --body-font-color: #26333f;
-  --color-link: #1f4e78;
-  --color-link-hover: #193f62;
-  --color-on-link: #fff;
-  --color-visited-link: #1f4e78;
-  --gray-100: #f4f6f8;
-  --gray-200: #dfe5eb;
-  --gray-500: #667085;
-  --readable-muted-color: #667085;
-}
-
-html[data-reading-theme="paper"] {
-  --body-background: #{$reading-paper-background};
-
-  body {
-    --body-font-color: #{$reading-paper-text};
-    --gray-100: #f3eee4;
-    --gray-200: #ded6c8;
-    --gray-500: #62564a;
-    --readable-muted-color: var(--gray-500);
-    --reading-highlight: #f3e5bc;
-  }
-}
-
-html[data-reading-theme="night"] {
-  color-scheme: dark;
-  --body-background: #{$reading-night-background};
-
-  body {
-    --body-font-color: #{$reading-night-text};
-    --color-link: #a5cafe;
-    --color-link-hover: #c7ddff;
-    --color-on-link: #{$reading-night-background};
-    --color-visited-link: var(--color-link);
-    --gray-100: #28333f;
-    --gray-200: #4d6072;
-    --gray-500: #afbcca;
-    --readable-muted-color: var(--gray-500);
-    --icon-filter: brightness(0) invert(1);
-    --reading-highlight: #4b3d25;
-  }
-}
-
-.book-content-layout {
-  --reading-control-radius: 0.5rem;
-  --reading-panel-radius: 0.75rem;
 
   .book-page strong {
     color: inherit;
@@ -59,21 +6,6 @@ html[data-reading-theme="night"] {
 
   .book-page h2 {
     border-bottom-color: var(--gray-200);
-  }
-
-  .book-cover img,
-  .book-pagination a,
-  .children-list li a {
-    border-radius: var(--reading-control-radius);
-  }
-
-  .book-cover a,
-  .audio-playlist-controls {
-    border-radius: var(--reading-panel-radius);
-  }
-
-  .book-cover a {
-    padding-bottom: 1rem;
   }
 
   .audio-playlist-controls {
@@ -100,35 +32,11 @@ html[data-reading-theme="night"] {
   }
 }
 
-@media (max-width: $mobile-breakpoint) {
-  .book-content-layout .book-header {
-    margin-bottom: 1.25rem;
-  }
-}
 
-@media (min-width: 769px) and (max-width: $mobile-breakpoint) {
-  .book-content-layout .book-article {
-    max-width: 42rem;
-    margin-inline: auto;
-  }
-}
-
-// Wider reading views keep their font size, with more room between text lines.
-@media (min-width: 769px) {
-  body[data-reading-path] .book-article {
-    p,
-    li {
-      line-height: 1.8;
-    }
-
-    > p {
-      margin-block: 1.1em;
-    }
-  }
-}
-
-@media (max-width: 560px) {
-  .book-content-layout .book-cover a {
-    padding-bottom: 0.75rem;
-  }
+body[data-reading-path] .book-article {
+  p, li { line-height: var(--prose-leading); }
+  > p { margin-block: 1em; }
+  > h2 { margin-block: 1.8em .65em; }
+  > h3 { margin-block: 1.5em .55em; }
+  a { text-underline-offset: .18em; }
 }

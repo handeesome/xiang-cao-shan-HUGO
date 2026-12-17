@@ -5,6 +5,9 @@
         {{ partialCached "player-identity.html" . .Book.RelPermalink }}
       {{ end }}
       <strong class="chapter-player-title" title="{{ partial "docs/title" . }}">{{ partial "docs/title" . }}</strong>
+      <button type="button" class="chapter-player-compact" aria-label="精简播放器" aria-expanded="true" title="精简播放器">
+        <span>精简</span>
+      </button>
       <button type="button" class="chapter-player-close" aria-label="收起章节播放器">{{ partial "chapter-player-icon.html" "close" }}</button>
     </div>
     <div class="chapter-player-timeline">

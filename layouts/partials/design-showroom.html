@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>香草山 · 设计评审</title>
+  {{ $theme := resources.Get "book.scss" | resources.ExecuteAsTemplate "book.scss" . | css.Sass | resources.Minify | resources.Fingerprint }}
+  <link rel="stylesheet" href="{{ $theme.RelPermalink }}">
+  {{ partial "site-head" . }}
+  <style>
+    .review {padding-block:var(--space-8);overflow-wrap:anywhere}
+    .review h1,.review h2 {font-family:var(--serif);color:var(--ink);text-align:left}
+    .review h2 {font-size:var(--heading);padding-top:24px;border-top:1px solid var(--line);margin-top:40px}
+    .review p,.review figcaption {color:var(--muted);line-height:1.8}
+    .review-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:var(--space-4)}
+    .review figure {margin:0}
+    .review i {display:block;height:56px;border:1px solid var(--line);margin-bottom:6px;background:var(--panel)}
+    .review figcaption {font:var(--caption)/1.6 monospace}
+    .review nav {display:flex;gap:var(--space-4);flex-wrap:wrap}
+    .review nav a {min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:5px}
+    .review iframe {border:1px solid var(--line);width:100%;height:650px;background:var(--surface)}
+    .review .samples {display:flex;flex-wrap:wrap;gap:24px;align-items:baseline}
+  </style>
+</head>
+<body class="site-hub home-library">
+  {{ partial "site-bar" . }}
+  <main class="site-width review" id="content" tabindex="-1">
+    <h1>香草山 · 设计评审</h1>
+    <p>仅在开发环境显示。用右上角的明暗开关查看配色，按 Tab 检查焦点，按 / 搜索下方书架。</p>
+    <nav aria-label="评审项目"><a href="#palette">颜色</a><a href="#type">字与间距</a><a href="#bookshelf">书架</a><a href="#reader">目录与听读</a></nav>
+    <h2 id="palette">界面与语义色</h2>
+    <div class="review-grid">
+      {{ range slice "surface" "panel" "soft" "ink" "secondary" "muted" "line-subtle" "line" "line-strong" "accent" "focus" "selection" "reading-highlight" "success" "warning" "danger" }}
+        <figure><i style="background:var(--{{ . }})"></i><figcaption>--{{ . }}</figcaption></figure>
+      {{ end }}
+    </div>
+    <h2 id="type">字号与图标</h2>
+    <div class="samples">
+      {{ range slice "caption" "small" "body" "reading" "heading" }}
+        <span style="font-size:var(--{{ . }})">香草山 08 · {{ . }}</span>
+      {{ end }}
+    </div>
+    <p class="samples">{{ range slice "search" "bookmark" "listen" "book" "sprout" "prev" "next" "history" "music" }}{{ partial "site-icon" . }}{{ end }}</p>
+    <h2>间距、圆角与阴影</h2>
+    <div class="review-grid">
+      {{ range slice 1 2 3 4 5 6 8 10 }}
+        <figure><i style="background:var(--accent);width:var(--space-{{ . }})"></i><figcaption>--space-{{ . }}</figcaption></figure>
+      {{ end }}
+      {{ range slice "radius-sm" "radius" "radius-panel" }}
+        <figure><i style="border-radius:var(--{{ . }})"></i><figcaption>--{{ . }}</figcaption></figure>
+      {{ end }}
+      {{ range slice "shadow-book" "shadow-panel" }}
+        <figure><i style="box-shadow:var(--{{ . }})"></i><figcaption>--{{ . }}</figcaption></figure>
+      {{ end }}
+    </div>
+    <h2>书籍与筛选</h2>
+    <p>试试切换列表、按作者分组、收藏与重置。这里和本地网站共享浏览器的阅读记录和偏好。</p>
+    <nav aria-label="书架状态"><a href="?q=没有这本书#bookshelf">无结果</a><a href="?saved=1#bookshelf">我的收藏</a><a href="?#bookshelf">全部书籍</a></nav>
+    <div class="markdown"><div style="max-height:640px;overflow:auto;padding:6px" tabindex="0" role="region" aria-label="真实书架">{{ partial "bookshelf" . }}</div></div>
+    <h2 id="reader">中文正文、章节与播放器</h2>
+    <p>下方直接打开本地页面。可以切换字号、听读面板、精简模式、倍速和定时。纯 Hugo 环境缺少音频代理时会出现重试入口。</p>
+    {{ $chapter := .Site.GetPage "/books/渴慕神/01_第一章 紧紧地跟随" }}
+    <nav aria-label="内容示例">
+      <a target="sample" href="{{ $chapter.RelPermalink }}#listen">听读与进度</a>
+      <a target="sample" href="{{ (.Site.GetPage "/books/倪柝声全集").RelPermalink }}">分卷目录</a>
+      <a target="sample" href="{{ (.Site.GetPage "/children").RelPermalink }}">儿童章节</a>
+      <a target="sample" href="{{ (.Site.GetPage "/music").RelPermalink }}">诗歌排序</a>
+    </nav>
+    <iframe loading="lazy" name="sample" title="真实内容与控件" src="{{ $chapter.RelPermalink }}#listen"></iframe>
+  </main>
+</body>
+</html>

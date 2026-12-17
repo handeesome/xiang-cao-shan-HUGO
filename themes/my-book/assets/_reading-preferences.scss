@@ -2,8 +2,8 @@ $reading-preferences-button-size: 44px;
 $reading-preferences-border-width: 1px;
 
 body[data-reading-path] {
-  --reading-serif-font: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
-  --reading-sans-font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "WenQuanYi Micro Hei", sans-serif;
+  --reading-serif-font: var(--serif);
+  --reading-sans-font: var(--sans);
 }
 
 body[data-reading-path] .book-article {
@@ -29,7 +29,7 @@ html[data-reading-font="serif"] body[data-reading-path] .book-article {
   display: flex;
   align-items: center;
   border: $reading-preferences-border-width solid var(--gray-200);
-  border-radius: 999px;
+  border-radius: var(--radius);
   background: var(--body-background);
   color: var(--body-font-color);
   box-shadow: 0 3px 14px rgba(38, 51, 63, 0.1);
@@ -51,7 +51,7 @@ html[data-reading-font="serif"] body[data-reading-path] .book-article {
     color: inherit;
     font: inherit;
     cursor: pointer;
-    border-radius: 999px;
+    border-radius: var(--radius);
 
     &:hover { background: var(--gray-100); }
     &:disabled { opacity: 0.3; cursor: default; }
@@ -175,17 +175,17 @@ html[data-reading-font="serif"] body[data-reading-path] .book-article {
   border: 1px solid var(--gray-200);
   border-radius: 0.25rem;
   background: #fff;
-  color: #26333f;
+  color: #202e29;
 }
 
 button[data-reading-theme="paper"] .reading-theme-swatch {
-  background: $reading-paper-background;
-  color: $reading-paper-text;
+  background: var(--paper-bg);
+  color: var(--paper-text);
 }
 
 button[data-reading-theme="night"] .reading-theme-swatch {
-  background: $reading-night-background;
-  color: $reading-night-text;
+  background: var(--night-bg);
+  color: var(--night-text);
 }
 
 .book-menu-open .reading-preferences,
