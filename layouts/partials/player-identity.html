@@ -1,0 +1,9 @@
+{{/* Rendering the shelf first populates its per-book metadata. */}}
+{{ $content := .Hub.Content }}
+{{ $item := index (default (dict) (.Hub.Store.Get "shelf")) .Book.RelPermalink }}
+{{ with $item }}
+  <img class="chapter-player-cover" width="44" height="62" loading="lazy" src="{{ .cover.RelPermalink }}" alt="">
+{{ else }}
+  <span class="chapter-player-cover">{{ partial "site-icon" "book" }}</span>
+{{ end }}
+<span class="chapter-player-book">{{ with $item }}{{ .title }}{{ else }}{{ .BookTitle }}{{ end }}</span>

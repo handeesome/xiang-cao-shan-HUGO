@@ -23,9 +23,11 @@ function harness(options = {}) {
   toggle.setAttribute('aria-expanded', 'false');
   panel.inert = true;
   const fonts = ['sans', 'serif'].map(readingFont => new Element({ readingFont }));
+  const fontOptions = new Element();
   const steps = [-1, 1].map(readingSize => new Element({ readingSize: String(readingSize) }));
   const themes = ['light', 'paper', 'night'].map(readingTheme => new Element({ readingTheme }));
   const nodes = { '.reading-preferences-toggle': toggle, '.reading-preferences-panel': panel, '.reading-size-value': output };
+  nodes['.reading-font-options'] = fontOptions;
   nodes['.reading-theme-options'] = { querySelectorAll: () => themes };
   control.querySelector = selector => nodes[selector];
   control.querySelectorAll = selector => selector === '[data-reading-font]' ? fonts : steps;
@@ -44,16 +46,29 @@ function harness(options = {}) {
   } };
   const article = { querySelectorAll: () => [block] };
   const document = new EventTarget();
+  document.createElement = () => ({
+    getContext: () => options.noCanvas ? null : {
+      measureText(char) {
+        if (options.noBounds) return { width: 48 };
+        const serif = this.font === '48px serif' && !options.sameChinese;
+        const extra = serif && '山永'.includes(char) ? 2 : 0;
+        return { width: 48, actualBoundingBoxLeft: 0, actualBoundingBoxRight: 43 + extra,
+          actualBoundingBoxAscent: 40, actualBoundingBoxDescent: 4 };
+      },
+    },
+  });
   const homeTheme = new Element();
   const themeColor = new Element();
   const backgrounds = { light: 'white', paper: '#fbf9f3', night: '#1b222c' };
   const toolbar = { append: node => { node.parentElement = toolbar; } };
+  const header = { append: node => { node.parentElement = header; } };
   document.body = { append: node => { node.parentElement = document.body; } };
   document.documentElement = root;
   document.querySelector = selector => {
     if (selector === 'meta[name="theme-color"]') return themeColor;
     if (selector === '.reading-preferences') return options.nonReading ? null : control;
     if (selector === '.book-reading-toolbar') return toolbar;
+    if (selector === '.book-header > .flex') return options.noHeader ? null : header;
     if (selector.includes('.book-article')) return article;
     return { getBoundingClientRect: () => ({ bottom: 60 }) };
   };
@@ -66,12 +81,15 @@ function harness(options = {}) {
     document, window, localStorage: { getItem: read, setItem: write },
     getComputedStyle: () => ({
       fontSize: `${options.baseSize ?? 17}px`,
-      getPropertyValue: key => key === '--body-background' ? backgrounds[root.dataset.readingTheme] : '',
+      getPropertyValue: key => ({
+        '--body-background': backgrounds[root.dataset.readingTheme],
+        '--reading-sans-font': 'sans-serif', '--reading-serif-font': 'serif',
+      }[key] || ''),
     }),
   });
   document.dispatchEvent(new Event('DOMContentLoaded'));
   const click = element => element.dispatchEvent(new Event('click'));
-  return { root, control, toggle, panel, output, fonts, steps, themes, homeTheme, themeColor, window, block, click, properties, toolbar, body: document.body,
+  return { root, control, toggle, panel, output, fonts, fontOptions, steps, themes, homeTheme, themeColor, window, block, click, properties, toolbar, header, body: document.body,
     setDesktop: matches => { desktop.matches = matches; desktop.dispatchEvent(new Event('change')); window.dispatchEvent(new Event('resize')); },
     hideControls: () => document.dispatchEvent(new Event('reading-controls-hidden')),
     outside: () => { const event = new Event('pointerdown'); document.dispatchEvent(event); },
@@ -81,11 +99,26 @@ function harness(options = {}) {
 
 test('defaults to sans body, and the two font choices are mutually exclusive', () => {
   const h = harness();
+  assert.equal(h.fontOptions.hidden, false);
   assert.equal(h.root.dataset.readingFont, 'sans');
   assert.equal(h.output.value, '17');
   h.click(h.fonts[1]);
   assert.deepEqual(h.fonts.map(button => button.getAttribute('aria-pressed')), ['false', 'true']);
   assert.equal(h.saved().font, 'serif');
+});
+
+test('matching Chinese glyphs or unavailable bounds hide only the font selector', () => {
+  for (const option of ['sameChinese', 'noCanvas', 'noBounds']) {
+    for (const desktop of [false, true]) {
+      const h = harness({ [option]: true, desktop, saved: { font: 'serif', size: 18 } });
+      assert.equal(h.fontOptions.hidden, true);
+      assert.equal(h.control.hidden, false);
+      if (!desktop) h.click(h.toggle);
+      h.click(h.steps[1]);
+      h.click(h.themes[2]);
+      assert.deepEqual(h.saved(), { font: 'serif', size: 19, theme: 'night' });
+    }
+  }
 });
 
 test('restores the saved font and size, including before UI initialization', () => {
@@ -210,15 +243,20 @@ test('desktop controls stay available in the toolbar without focusing the hidden
   assert.equal(h.saved().font, 'serif');
 });
 
+test('mobile settings retain their fallback when no header is present', () => {
+  const h = harness({ noHeader: true });
+  assert.equal(h.control.parentElement, h.body);
+});
+
 test('crossing the desktop breakpoint moves the same control and collapses mobile settings', () => {
   const h = harness();
-  assert.equal(h.control.parentElement, h.body);
+  assert.equal(h.control.parentElement, h.header);
   h.click(h.toggle); h.click(h.fonts[1]); h.click(h.steps[1]);
   h.setDesktop(true);
   assert.equal(h.control.parentElement, h.toolbar);
   assert.equal(h.panel.inert, false);
   h.setDesktop(false);
-  assert.equal(h.control.parentElement, h.body);
+  assert.equal(h.control.parentElement, h.header);
   assert.equal(h.panel.inert, true);
   assert.equal(h.toggle.getAttribute('aria-expanded'), 'false');
   assert.equal(h.saved().font, 'serif');

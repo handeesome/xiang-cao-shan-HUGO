@@ -1,0 +1,19 @@
+<section class="scenery reading-desk" aria-label="阅读书签">
+  {{ partialCached "landscape" "spice-hills" "spice-hills" }}
+  <div class="desk-content">
+    <div class="desk-bookmark" data-reading-bookmark hidden>
+      <div class="kicker">{{ partial "site-icon" "history" }}上次读到</div>
+      <h2 data-last-book></h2>
+      <p data-last-chapter></p>
+      <div class="book-actions">
+        <a data-resume-reading hidden>{{ partial "site-icon" "book" }}继续阅读{{ partial "site-icon" "next" }}</a>
+      </div>
+    </div>
+    <div class="desk-verse">
+      <p>我的良人哪，求你快来，<br>如羚羊或小鹿在香草山上。</p>
+      {{ with .Site.GetPage "/books/隐藏的泉源雅歌书注/第六部曲_（七章十节至八章十四节）/二十三_与良人亲密共用" }}
+        <a class="desk-source" href="{{ .RelPermalink }}" aria-label="阅读《隐藏的泉源》对雅歌八章十四节的注解">雅歌 · 八章十四节 {{ partial "site-icon" "next" }}</a>
+      {{ end }}
+    </div>
+  </div>
+</section>

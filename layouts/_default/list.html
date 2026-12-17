@@ -3,12 +3,54 @@
 
   <article class="markdown book-article">
     {{ if eq .Path "/books" }}
-      <div class="book-shelf-heading">
-        <h1>香草山书架</h1>
-        {{ partial "book-shelf-controls.html" . }}
-      </div>
-    {{ end }}
-    {{ if .Params.showChildrenList }}
+      {{ partial "bookshelf" . }}
+    {{ else if eq .Path "/music" }}
+      <section class="scenery section-art">
+        {{ partialCached "landscape" "hymns" "hymns" }}
+        <div>
+          <div class="kicker">{{ partial "site-icon" "music" }}香草山</div>
+          <h1>诗歌</h1>
+        </div>
+      </section>
+      {{ if hugo.IsServer }}
+        {{ with resources.Get "music-preview.json" }}<link rel="alternate" id="music-preview" type="application/json" href="{{ .RelPermalink }}">{{ end }}
+      {{ end }}
+      <div class="music-toolbar">
+  <a class="music-back" aria-label="返回上级目录" title="返回上级目录" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="m12 6-6 6 6 6M6 12h13" />
+    </svg>
+  </a>
+  <h2 id="music-folder">全部诗歌</h2>
+  <div class="music-filters" role="group" aria-label="诗歌排序">
+    <button type="button" data-music-sort="numeric" aria-pressed="true" aria-label="按编号排序" title="按编号排序">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 6 4 18m6-12-2 12M3 10h9M2 14h9m4-8h7m-7 6h7m-7 6h7" />
+      </svg>
+      <span>按编号</span>
+    </button>
+    <button type="button" data-music-sort="title" aria-pressed="false" aria-label="按标题排序" title="按标题排序">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m2 18 5-12 5 12m-8.5-4h7M15 6h7m-7 6h7m-7 6h7" />
+      </svg>
+      <span>按标题</span>
+    </button>
+  </div>
+</div>
+      {{ $album := (resources.Get "images/children.png").Fill "560x315 Right webp q82" }}
+      {{ $other := (resources.Get "images/mountains.png").Fill "560x315 Center webp q82" }}
+      <div id="music-app" data-cover="{{ $album.RelPermalink }}" data-alternate="{{ $other.RelPermalink }}"></div>
+      {{ .Content }}
+    {{ else if eq .Path "/children" }}
+      <section class="scenery section-art">
+        {{ partialCached "landscape" "children" "children" }}
+        <div>
+          <div class="kicker">{{ partial "site-icon" "sprout" }}亲子共读</div>
+          <h1>儿童书架</h1>
+        </div>
+      </section>
+      {{ .Content }}
+    {{ else if .Params.showChildrenList }}
       {{ if not (findRE "(?i)<h1(?:\\s|>)" .Content 1) }}
       <h1>{{ .Title }}</h1>
       {{ end }}

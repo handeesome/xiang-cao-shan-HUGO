@@ -6,6 +6,13 @@
   {{ $chapterStyles := resources.Get "_mobile-chapter.scss" | css.Sass (dict "targetPath" "mobile-chapter.css") | resources.Minify | resources.Fingerprint }}
   <link rel="stylesheet" href="{{ $chapterStyles.RelPermalink }}" integrity="{{ $chapterStyles.Data.Integrity }}">
 {{ end }}
+{{ if eq .Path "/music" }}
+  {{ $musicStyles := resources.Get "music.css" | resources.Minify | resources.Fingerprint }}
+  <link rel="stylesheet" href="{{ $musicStyles.RelPermalink }}">
+{{ end }}
+{{ $siteStyles := resources.Get "site.css" | resources.Minify | resources.Fingerprint }}
+<link rel="stylesheet" href="{{ $siteStyles.RelPermalink }}" integrity="{{ $siteStyles.Data.Integrity }}">
+<script defer src="{{ "js/site.js" | relURL }}"></script>
 {{ $script := resources.Get "reading-progress.js" | resources.Minify }}
 <script data-home-path="{{ .Site.Home.RelPermalink }}" data-is-home="{{ .IsHome }}">
   {{ $script.Content | safeJS }}

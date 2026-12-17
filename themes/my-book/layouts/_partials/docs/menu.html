@@ -8,6 +8,9 @@
     {{ partial "docs/menu-hugo" . }}
   </div>
   {{ end }}
+  {{ with partial "book-context" . }}
+    <div class="chapter-heading">{{ partial "site-icon" "book" }}<a href="{{ .Book.RelPermalink }}">{{ .BookTitle }}</a></div>
+  {{ end }}
   {{ partial "docs/menu-filetree" . }}
   {{ partial "docs/menu-hugo" .Site.Menus.after }}
   {{ partial "docs/inject/menu-after" . }}

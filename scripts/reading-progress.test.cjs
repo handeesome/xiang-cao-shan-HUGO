@@ -47,12 +47,18 @@ function harness(options = {}) {
   const covers = (options.covers ?? []).map(href => Object.assign(new Element(), {
     href: new URL(href, options.url ?? 'https://site.test/').href, getAttribute: () => href,
   }));
+  const lastBook = new Element(), lastChapter = new Element();
+  const desk = new Element();
+  desk.querySelector = selector => selector === '[data-last-book]' ? lastBook : lastChapter;
   const resume = Object.assign(new Element(), { hidden: true });
   const document = new EventTarget();
   document.currentScript = { dataset: { homePath: options.homePath ?? '/', isHome: String(Boolean(options.home)) } };
   document.referrer = options.referrer ?? '';
   document.body = new Element(); document.body.dataset.readingPath = options.home ? undefined : (options.readingPath ?? PATH);
-  document.querySelector = selector => selector === '[data-resume-reading]' ? resume : article;
+  document.querySelector = selector => ({
+    '[data-resume-reading]': resume, '[data-reading-bookmark]': desk,
+    '.chapter-player-book': new Element('渴慕神'), '.chapter-player-title': new Element('第一章 紧紧地跟随')
+  }[selector] || article);
   document.querySelectorAll = selector => selector === '[data-resume-book]' ? covers : links;
   document.createElement = () => new Element();
   document.hidden = false;
@@ -68,7 +74,7 @@ function harness(options = {}) {
   document.dispatchEvent(new Event('DOMContentLoaded'));
   while (frames.length) frames.shift()();
   const flush = () => { for (const [id, timer] of [...timers]) if (timer.delay === 400) { timers.delete(id); timer.fn(); } };
-  return { window, document, blocks, audios, links, covers, resume, flush, replaced, state: () => JSON.parse(storage.get(KEY)), notice: () => document.body.children.find(el => el.className === 'reading-resume-notice') };
+  return { window, document, blocks, audios, links, covers, resume, desk, lastBook, lastChapter, flush, replaced, state: () => JSON.parse(storage.get(KEY)), notice: () => document.body.children.find(el => el.className === 'reading-resume-notice') };
 }
 
 test('saves one paragraph anchor per book and replaces it on chapter navigation', () => {
@@ -287,4 +293,19 @@ test('a hidden chapter cannot replace the current chapter in another tab', () =>
   old.window.dispatchEvent(new Event('pagehide'));
   assert.equal(current.state().books[BOOK].path, path);
   assert.equal(current.state().books[BOOK].scrollY, 100);
+});
+test('the landscape shows the last book and chapter, with a verse for a new visitor', () => {
+  const storage = new Map();
+  assert.equal(harness({ home: true, storage }).desk.hidden, true);
+  harness({ storage });
+  const home = harness({ home: true, storage });
+  assert.equal(home.desk.hidden, false);
+  assert.equal(home.lastBook.textContent, '渴慕神');
+  assert.equal(home.lastChapter.textContent, '第一章 紧紧地跟随');
+  assert.equal(home.resume.href, PATH + RESUME);
+});
+test('old bookmarks use decoded path labels without requiring a migration', () => {
+  const h = harness({ home: true, saved: record({ path: BOOK + '01_第一章-起初/' }) });
+  assert.equal(h.lastBook.textContent, 'book');
+  assert.equal(h.lastChapter.textContent, '第一章 起初');
 });

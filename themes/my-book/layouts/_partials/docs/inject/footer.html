@@ -179,7 +179,7 @@
   {{ end }}
 
   <div class="book-footer-info">
-    <p>{{ $bookRoot.Title }}</p>
+    {{ with partial "book-context.html" . }}<p class="book-footer-title">{{ .BookTitle }}</p>{{ end }}
     <p>&copy; {{ now.Format "2006" }} 香草山. All rights reserved.</p>
     {{ with .Site.Params.BookMaintenanceDate }}
       {{ $maintenanceDate := time.AsTime . }}

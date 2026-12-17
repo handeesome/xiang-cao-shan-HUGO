@@ -7,6 +7,7 @@ body[data-reading-path] {
 }
 
 body[data-reading-path] .book-article {
+  font-family: var(--reading-sans-font);
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--reading-serif-font);
   }
@@ -92,7 +93,7 @@ html[data-reading-font="serif"] body[data-reading-path] .book-article {
 }
 
 .reading-font-options {
-  display: flex;
+  &:not([hidden]) { display: flex; }
   button {
     display: flex;
     flex-direction: column;
@@ -127,6 +128,18 @@ html[data-reading-font="serif"] body[data-reading-path] .book-article {
 }
 
 .reading-size-value { width: 24px; text-align: center; font-variant-numeric: tabular-nums; }
+
+.reading-font-options[hidden] + .reading-size-options {
+  flex: 1;
+  justify-content: space-around;
+  border: 0;
+  margin: 0;
+  button { width: 48px; }
+}
+
+@media (min-width: $mobile-breakpoint + 1px) {
+  .reading-preferences-inner:has(.reading-font-options[hidden]) { width: 146px; }
+}
 
 .reading-theme-options {
   display: grid;

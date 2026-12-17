@@ -77,6 +77,21 @@
           if (entry) resume.href = entry.path + RESUME_HASH;
           else resume.removeAttribute("href");
           resume.hidden = !entry;
+          const desk = document.querySelector("[data-reading-bookmark]");
+          if (desk) {
+            desk.hidden = !entry;
+            if (!entry) return;
+            // Older bookmarks only stored a path, so recover a readable label.
+            const label = (part) => {
+              try { return decodeURIComponent(part).replace(/^\d+[_-]+/, "").replace(/[-_]+/g, " "); }
+              catch { return ""; }
+            };
+            const parts = entry.path.slice(home.pathname.length).split("/").filter(Boolean);
+            const title = entry.bookTitle || label(parts[1]) || "最近阅读";
+            const chapter = entry.chapterTitle || (parts.length > 2 ? label(parts.at(-1)) : "");
+            desk.querySelector("[data-last-book]").textContent = title;
+            desk.querySelector("[data-last-chapter]").textContent = chapter === title ? "" : chapter;
+          }
         }
       };
       updateLinks();
@@ -118,6 +133,8 @@
     let restoreObserver;
     const restoreUntil = Date.now() + 5000;
 
+    const bookTitle = document.querySelector(".chapter-player-book")?.textContent.trim();
+    const chapterTitle = document.querySelector(".chapter-player-title")?.textContent.trim();
     const save = () => {
       clearTimeout(saveTimer);
       saveTimer = null;
@@ -136,7 +153,7 @@
       }
       const data = read();
       if (document.hidden && data.books[book] && data.books[book].path !== path) return;
-      data.books[book] = { path, scrollY: y, width: innerWidth, anchor, audio: audioProgress, updatedAt: Date.now() };
+      data.books[book] = { path, bookTitle, chapterTitle, scrollY: y, width: innerWidth, anchor, audio: audioProgress, updatedAt: Date.now() };
       if (!document.hidden) data.lastBook = book;
       write(data);
     };

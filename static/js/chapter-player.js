@@ -139,6 +139,7 @@
       play.setAttribute("aria-label", playLabel);
       playIcon.hidden = wanted;
       pauseIcon.hidden = !wanted;
+      panel.classList.toggle("is-playing", wanted);
 
       const feedback = playbackFailed ? "播放遇到问题，请重试。" :
         metadataFailed && !knownTotal ? "暂时无法获取整章时长。" : "";
@@ -180,7 +181,11 @@
         activeOptions = popup;
         options.hidden = false;
         button.setAttribute("aria-expanded", "true");
-        options.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+        const selected = options.querySelector('[aria-pressed="true"]');
+        selected.focus({ preventScroll: true });
+        if (options.scrollHeight > options.clientHeight) {
+          options.scrollTop = selected.offsetTop - (options.clientHeight - selected.offsetHeight) / 2;
+        }
       });
       options.addEventListener("click", (event) => {
         const option = event.target.closest("button[data-value]");
@@ -415,7 +420,7 @@
     bindOptions(speed, speedOptions, (option) => {
       playbackRate = Number(option.dataset.value);
       media.playbackRate = playbackRate;
-      speed.textContent = option.textContent;
+      find("rate").textContent = option.textContent;
       speed.setAttribute("aria-label", `播放速度，当前 ${playbackRate} 倍`);
       markChoice(speedOptions, option.dataset.value);
     });
@@ -483,6 +488,7 @@
 
     document.body.classList.add("has-chapter-player");
     entries.forEach((entry) => { entry.hidden = false; });
-    showPanel();
+    if (location.hash === "#listen") openPlayer();
+    else showPanel();
   });
 })();

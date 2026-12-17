@@ -6,12 +6,12 @@ The project emphasizes long-form reading: books are organized by author and titl
 
 ## Current Features
 
-- Bookshelf with title, author, grouped-author, and author-filter views
+- Searchable bookshelf with local bookmarks, grid/list views, sorting, and author filters
 - Chapter-based reading pages with explicit previous/next navigation
 - Responsive layouts tested at narrow mobile, tablet, and desktop widths
 - Mobile navigation and table of contents that preserve the reader’s scroll position
 - Local reading history that restores the last chapter, paragraph position, and paused audio progress
-- Persistent reading preferences with sans-serif (黑体) and serif (宋体) previews and 14–26 px body text sizing
+- Persistent reading preferences with 14–26 px text sizing and Chinese font previews when the browser can distinguish the two styles
 - Accessible navigation dialogs, focus handling, keyboard controls, and larger touch targets
 - Mobile reading controls that progressively return on upward scroll and hide on downward scroll, with keyboard support
 - Book/chapter context and a mobile table of contents that reveals the current section
@@ -26,7 +26,8 @@ The project emphasizes long-form reading: books are organized by author and titl
 ## Technology and Architecture
 
 - **Hugo Extended** builds the site from Markdown and the local `my-book` theme.
-- **Vanilla JavaScript and SCSS** provide the bookshelf, music library, reading controls, audio playback, and text synchronization.
+- **React and Base UI** enhance the Hugo-rendered bookshelf with filters, search, and bookmarks. Hugo bundles `assets/bookshelf.jsx` only on pages with the shelf. The homepage landscape links to the last chapter read in this browser. Without reading history, it displays Song of Songs 8:14.
+- **Vanilla JavaScript, CSS and SCSS** provide the music library, reading controls, audio playback, and text synchronization.
 - **Netlify Functions** expose lightweight endpoints for audio redirects and paginated music metadata.
 - **Alibaba Cloud OSS** stores the published audio and video assets; large media files are not committed to this repository.
 - **faster-whisper** can generate paragraph-level audio timing data locally. It does not require a hosted AI API.
@@ -39,9 +40,9 @@ content/books/               Book directories, indexes, and chapters
 content/music/               Music section entry page
 content/children/            Children’s section
 layouts/                     Hugo overrides and shortcodes
-assets/                      Reading progress/preferences scripts and source images
+assets/                      Bookshelf, styles, reading scripts, and source images
 themes/my-book/              Local Hugo theme, SCSS, PWA manifest, and service worker
-static/js/                   Browser-side reading, audio, bookshelf, and music code
+static/js/                   Browser-side navigation, reading, audio, and music code
 static/audio-sync/           Published paragraph-level audio timing JSON
 netlify/functions/           Audio redirect and music-library functions
 scripts/                     Audio-sync tooling and Python/Node regression tests
@@ -49,7 +50,7 @@ scripts/                     Audio-sync tooling and Python/Node regression tests
 ├─ requirements-audio-sync.txt
 └─ README-audio-sync.md      Detailed audio-sync and review workflow
 hugo.toml                    Site configuration and feature flags
-package.json                 Node dependencies used by the deployment tooling
+package.json                 Node dependencies for the site and deployment tooling
 ```
 
 ## Local Development
@@ -60,10 +61,10 @@ package.json                 Node dependencies used by the deployment tooling
 - **Node.js** with built-in `node:test` and `fetch` support for regression tests and Netlify functions; **npm** for deployment dependencies
 - **Python 3.11** only when generating audio synchronization data
 
-Install the Node dependencies when needed:
+Install dependencies before starting Hugo or building the site.
 
 ```bash
-npm install
+npm ci
 ```
 
 Start Hugo without writing a local `public/` directory:
@@ -74,6 +75,8 @@ hugo server --renderToMemory --noHTTPCache --port 1313
 
 Then open [http://localhost:1313](http://localhost:1313).
 
+For a local music preview without Netlify Functions, run `node scripts/preview-music.cjs` before starting Hugo. This refreshes an ignored snapshot of the public catalog at `assets/music-preview.json`. Only the development server uses it. Videos and thumbnails still load over the network.
+
 During `hugo server`, chapter audio is loaded through the deployed Netlify audio endpoint configured by `params.integration.audio.previewFunctionBase`. Production builds continue to use the same-origin `/.netlify/functions/audio` endpoint. Local audio playback therefore requires an internet connection, but does not require Netlify Functions to run locally.
 
 Create a production build with:
@@ -82,7 +85,7 @@ Create a production build with:
 hugo --minify
 ```
 
-Reading progress is saved in the current browser with one position per book. Opening a cover from the bookshelf resumes that book. The homepage’s “回到上次位置” link resumes the last book read. Previous and next chapter links open at the start of the chapter. Chapter fragment links keep their normal destinations. Uncached pages show an offline message when loading fails. Audio resumes at the saved time only after the reader presses play. No reading history is sent to a server.
+Reading progress is saved in the current browser with one position per book, including the book and chapter titles. Opening a cover from the bookshelf resumes that book. The homepage’s “继续阅读” link resumes the last book read. Previous and next chapter links open at the start of the chapter. Chapter fragment links keep their normal destinations. Uncached pages show an offline message when loading fails. Audio resumes at the saved time only after the reader presses play. No reading history is sent to a server.
 
 Font, size, and color preferences are also stored in the current browser. Changing typography keeps the current paragraph in view. The white, paper, and night themes apply throughout the site. Desktop reading settings appear above the article, and mobile settings use the “字” control.
 

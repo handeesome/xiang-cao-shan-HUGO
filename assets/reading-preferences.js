@@ -34,6 +34,34 @@
   apply();
   applyTheme();
 
+  // Full-width Han characters can have equal advances in very different faces.
+  // Compare ink bounds instead, without reading pixels or storing measurements.
+  const hasDistinctChineseFonts = (article) => {
+    try {
+      const context = document.createElement("canvas").getContext("2d");
+      if (!context) return false;
+      const styles = getComputedStyle(article);
+      const sample = (family) => {
+        const stack = styles.getPropertyValue(family).trim();
+        if (!stack) return [];
+        context.font = "48px " + stack;
+        return Array.from("永山书香草阅读", char => {
+          const m = context.measureText(char);
+          return [m.actualBoundingBoxLeft + m.actualBoundingBoxRight,
+                  m.actualBoundingBoxAscent + m.actualBoundingBoxDescent];
+        });
+      };
+      const sans = sample("--reading-sans-font");
+      const serif = sample("--reading-serif-font");
+      if (!sans.length || sans.length !== serif.length) return false;
+      return sans.filter(([width, height], i) =>
+        Math.abs(width - serif[i][0]) >= 1 || Math.abs(height - serif[i][1]) >= 1
+      ).length >= 2;
+    } catch {
+      return false;
+    }
+  };
+
   document.addEventListener("DOMContentLoaded", () => {
     const control = document.querySelector(".reading-preferences");
     const article = document.querySelector("body[data-reading-path] .book-article");
@@ -62,6 +90,8 @@
     });
     syncTheme();
     if (!control || !article) return;
+    const fontOptions = control.querySelector(".reading-font-options");
+    fontOptions.hidden = !hasDistinctChineseFonts(article);
     const toggle = control.querySelector(".reading-preferences-toggle");
     const panel = control.querySelector(".reading-preferences-panel");
     const fonts = Array.from(control.querySelectorAll("[data-reading-font]"));
@@ -134,9 +164,9 @@
       document.getElementById(id)?.addEventListener("change", () => setOpen(false));
     });
     document.addEventListener("reading-controls-hidden", () => setOpen(false));
+    const mobileToolbar = document.querySelector(".book-header > .flex");
     const placeControl = () => {
-      // Keep mobile controls outside the page's animated containing block.
-      const host = desktop.matches && toolbar ? toolbar : document.body;
+      const host = (desktop.matches ? toolbar : mobileToolbar) || document.body;
       if (control.parentElement !== host) host.append(control);
       setOpen(false);
     };

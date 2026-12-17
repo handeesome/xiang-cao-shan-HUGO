@@ -1,6 +1,7 @@
 (async function () {
   'use strict';
 
+  const preview = document.getElementById('music-preview')?.href;
   const MUSIC_API = '/.netlify/functions/music-library';
   const MUSIC_PAGE_SIZE = 40; // must match netlify/functions/music-library.js
   const VIDEO_BASE =
@@ -9,7 +10,7 @@
   const app = document.getElementById('music-app');
   if (!app) return;
 
-  const placeholderImg = '/img/video-placeholder.jpg';
+  const placeholderImg = app.dataset.cover || '/img/video-placeholder.jpg';
 
   const params = new URLSearchParams(location.search);
   const currentVideo = params.get('v');
@@ -63,8 +64,8 @@
 
     app.innerHTML = '';
 
-    const h2 = document.createElement('h2');
-    h2.textContent = title;
+    const heading = document.createElement('h1');
+    heading.textContent = title;
 
     const videoEl = document.createElement('video');
     videoEl.controls = true;
@@ -90,9 +91,9 @@
 
     backWrap.appendChild(backLink);
 
-    app.appendChild(h2);
-    app.appendChild(videoEl);
-    app.appendChild(backWrap);
+    document.querySelector('.section-art')?.remove();
+    app.classList.add('music-viewer');
+    app.append(backWrap, heading, videoEl);
   }
 
   const MUSIC_CACHE_NAME = 'music-index-v1';
@@ -209,19 +210,14 @@
       const a = document.createElement('a');
       a.href = `/music/?folder=${encodeURIComponent(currentFolder + folder + '/')}`;
 
-      const img = document.createElement('img');
-      img.src = '/img/folder-placeholder.jpg';
-      img.width = 320;
-      img.height = 180;
-      img.alt = folder;
-      img.loading = 'lazy';
-      img.decoding = 'async';
+      card.classList.add('music-collection');
+      const art = fragment.childElementCount % 2 ? app.dataset.alternate : app.dataset.cover;
+      card.style.setProperty('--album', `url("${art}")`);
 
       const titleEl = document.createElement('div');
       titleEl.className = 'music-title';
-      titleEl.textContent = `📁 ${folder}`;
+      titleEl.textContent = folder;
 
-      a.appendChild(img);
       a.appendChild(titleEl);
       card.appendChild(a);
       fragment.appendChild(card);
@@ -301,6 +297,7 @@
           };
 
           img.onerror = () => {
+            img.onerror = null;
             img.src = placeholderImg;
             img.classList.remove('is-loading');
             thumbnailObserver?.unobserve(img);
@@ -327,11 +324,19 @@
       MUSIC_PAGE_SIZE
     )}`;
 
-    const refreshPromise = fetchJsonAndUpdateCache(url).then(
+    // A Hugo-only snapshot serves the same public data without Netlify Functions.
+    const fetchPage = async () => {
+      if (!preview) return fetchJsonAndUpdateCache(url);
+      const pages = await fetchJsonAndUpdateCache(preview);
+      const data = pages[JSON.stringify([currentFolder, sortMode, page])];
+      if (!data) throw new Error('Unknown music folder or page');
+      return data;
+    };
+    const refreshPromise = fetchPage().then(
       data => ({ data, error: null }),
       error => ({ data: null, error })
     );
-    const cachedData = await getCachedJson(url);
+    const cachedData = preview ? null : await getCachedJson(url);
     if (sequence !== renderSequence) return;
 
     const cachedSnapshot = cachedData ? JSON.stringify(cachedData) : null;
@@ -378,6 +383,7 @@
 
   const parentLink = document.querySelector('.music-back');
   if (currentFolder && parentLink) {
+    document.getElementById('music-folder').textContent = currentFolder.split('/').filter(Boolean).pop();
     const parent = currentFolder.split('/').filter(Boolean).slice(0, -1).join('/');
     parentLink.href = parent ? `/music/?folder=${encodeURIComponent(parent + '/')}` : '/music/';
     parentLink.hidden = false;
@@ -411,4 +417,3 @@
 
   await renderFolderPage();
 })();
-

@@ -4,7 +4,7 @@
   <ol>
     {{ $hubURL := .Hub.RelPermalink }}
     {{ if eq $page.Section "books" }}
-      {{ $hubURL = printf "%s#bookshelf" $page.Site.Home.RelPermalink }}
+      {{ $hubURL = $page.Site.Home.RelPermalink }}
     {{ end }}
     <li><a href="{{ $hubURL }}">{{ .HubTitle }}</a></li>
     <li>
