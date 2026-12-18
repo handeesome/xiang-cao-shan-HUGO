@@ -1,6 +1,12 @@
 <section id="chapter-player" class="chapter-player" aria-label="章节播放器" hidden>
   <div class="chapter-player-inner">
-    <button type="button" class="chapter-player-close" aria-label="收起章节播放器">{{ partial "chapter-player-icon.html" "close" }}</button>
+    <div class="chapter-player-heading">
+      {{ with partial "book-context.html" . }}
+        {{ partialCached "player-identity.html" . .Book.RelPermalink }}
+      {{ end }}
+      <strong class="chapter-player-title" title="{{ partial "docs/title" . }}">{{ partial "docs/title" . }}</strong>
+      <button type="button" class="chapter-player-close" aria-label="收起章节播放器">{{ partial "chapter-player-icon.html" "close" }}</button>
+    </div>
     <div class="chapter-player-timeline">
       <span class="chapter-player-elapsed" aria-hidden="true">0:00</span>
       <input class="chapter-player-seek" type="range" min="0" max="1" step="any" value="0" aria-label="整章播放进度" disabled>
@@ -8,8 +14,9 @@
     </div>
     <div class="chapter-player-controls">
       <div class="chapter-player-speed-control">
-        <button type="button" class="chapter-player-speed" aria-label="播放速度，当前 1 倍" aria-expanded="false" aria-controls="chapter-player-speeds">1×</button>
+        <button type="button" class="chapter-player-speed" aria-label="播放速度，当前 1 倍" aria-expanded="false" aria-controls="chapter-player-speeds"><span class="chapter-player-rate">1×</span><span class="chapter-player-label">倍速</span></button>
         <div id="chapter-player-speeds" class="chapter-player-speeds chapter-player-options" role="group" aria-label="播放速度" hidden>
+          <span class="chapter-player-options-title">播放速度</span>
           {{ range slice "0.75" "1" "1.25" "1.5" "2" }}
           <button type="button" data-value="{{ . }}" aria-label="{{ . }} 倍" aria-pressed="{{ eq . "1" }}">{{ . }}×</button>
           {{ end }}
@@ -25,11 +32,13 @@
       </div>
       <div class="chapter-player-sleep-control">
         <button type="button" class="chapter-player-sleep" aria-label="睡眠定时器" aria-expanded="false" aria-controls="chapter-player-sleep-options">
-          {{ partial "chapter-player-icon.html" "alarm" }}
+          {{ partial "chapter-player-icon.html" "moon" }}
+          <span class="chapter-player-label">定时</span>
           <span class="chapter-player-sleep-remaining" aria-hidden="true" hidden></span>
         </button>
         <div id="chapter-player-sleep-options" class="chapter-player-sleep-options chapter-player-options" role="group" aria-label="睡眠定时器" hidden>
-          <button type="button" data-value="off" aria-pressed="true">关闭定时器</button>
+          <span class="chapter-player-options-title">定时停止</span>
+          <button type="button" data-value="off" aria-pressed="true">关闭</button>
           {{ range slice 5 10 15 30 45 }}
           <button type="button" data-value="{{ . }}" aria-pressed="false">{{ . }} 分钟</button>
           {{ end }}
@@ -43,5 +52,4 @@
       <button type="button" class="chapter-player-retry" hidden>重试</button>
     </div>
   </div>
-  <audio class="chapter-player-media" preload="none" hidden></audio>
 </section>

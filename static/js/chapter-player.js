@@ -24,7 +24,7 @@
       audio.addEventListener("error", finish, true);
       audio.preload = "metadata";
       audio.dataset.metadataRequested = "true";
-      if (audio.networkState !== HTMLMediaElement.NETWORK_LOADING) audio.load();
+      if (audio.paused && (audio.error || audio.networkState === HTMLMediaElement.NETWORK_EMPTY)) audio.load();
     });
   };
 
@@ -38,7 +38,7 @@
     const tracks = Array.from(article.querySelectorAll("audio.chapter-audio"), (audio) => ({
       audio,
       url: audio.querySelector("source[src]")?.src || audio.src,
-      duration: audio.duration,
+      duration: Number(audio.dataset.seconds) || audio.duration,
     })).filter(({ url }) => url);
     if (!tracks.length) {
       entries.forEach((entry, index) => {
@@ -66,7 +66,11 @@
     const mobile = window.matchMedia("(max-width: 1024px)");
     const navigation = ["menu-control", "toc-control"].map((id) => document.getElementById(id)).filter(Boolean);
     const find = (name) => panel.querySelector(`.chapter-player-${name}`);
-    const media = find("media");
+    // Use the original media element so iOS retains the playback session across tracks.
+    let media = tracks[0].audio;
+    media.classList.add("chapter-player-media");
+    const shared = tracks.length > 1 && tracks.every(track => hasDuration(track.duration));
+    let sourceIndex = 0;
     const closeButton = find("close");
     const play = find("play");
     const playIcon = find("play-icon");
@@ -139,6 +143,7 @@
       play.setAttribute("aria-label", playLabel);
       playIcon.hidden = wanted;
       pauseIcon.hidden = !wanted;
+      panel.classList.toggle("is-playing", wanted);
 
       const feedback = playbackFailed ? "播放遇到问题，请重试。" :
         metadataFailed && !knownTotal ? "暂时无法获取整章时长。" : "";
@@ -180,7 +185,11 @@
         activeOptions = popup;
         options.hidden = false;
         button.setAttribute("aria-expanded", "true");
-        options.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+        const selected = options.querySelector('[aria-pressed="true"]');
+        selected.focus({ preventScroll: true });
+        if (options.scrollHeight > options.clientHeight) {
+          options.scrollTop = selected.offsetTop - (options.clientHeight - selected.offsetHeight) / 2;
+        }
       });
       options.addEventListener("click", (event) => {
         const option = event.target.closest("button[data-value]");
@@ -238,7 +247,7 @@
       metadataLoading = true;
       metadataFailed = false;
       render();
-      const queue = tracks.filter(({ duration }) => !hasDuration(duration));
+      const queue = [tracks[index], ...tracks.filter(track => track.audio !== media)].filter(track => !hasDuration(track.duration));
       const load = async () => {
         let track;
         while ((track = queue.shift())) {
@@ -256,6 +265,7 @@
     const failPlayback = () => {
       wanted = false;
       playbackFailed = true;
+      panel.dispatchEvent(new Event("chapter-playback-failed"));
       render();
     };
 
@@ -272,14 +282,23 @@
     const selectTrack = (nextIndex, time) => {
       ++playAttempt;
       report("clear");
+      const next = shared ? tracks[0].audio : tracks[nextIndex].audio;
+      if (media !== next) {
+        media.pause();
+        media.classList.remove("chapter-player-media");
+        media = next;
+        media.classList.add("chapter-player-media");
+      }
       index = nextIndex;
       pendingTime = time;
       completed = false;
       loaded = true;
       media.preload = "metadata";
-      media.src = tracks[index].url;
-      media.playbackRate = playbackRate;
-      media.currentTime = time;
+      if (shared && sourceIndex !== index) {
+        sourceIndex = index;
+        media.src = tracks[index].url;
+      } else if (media.error) media.load();
+      else if (media.readyState >= 1) applyPosition();
       render();
     };
 
@@ -323,8 +342,11 @@
         pausePlayback();
         return;
       }
-      if (completed) selectTrack(0, 0);
-      else if (media.error) selectTrack(index, localTime());
+      if (completed) {
+        previewTime = null;
+        selectTrack(0, 0);
+        panel.dispatchEvent(new Event('chapter-replay'));
+      } else if (media.error) selectTrack(index, localTime());
       else if (media.ended && index + 1 < tracks.length) selectTrack(index + 1, 0);
       startPlayback();
     };
@@ -351,12 +373,19 @@
     };
 
     const recordDuration = () => {
-      if (!hasDuration(media.duration)) return;
+      if (!hasDuration(media.duration) || media.duration < 1 || media.readyState < 1) return;
       tracks[index].duration = media.duration;
       render();
     };
-    media.addEventListener("durationchange", recordDuration);
-    media.addEventListener("loadedmetadata", () => {
+    const onMedia = (name, handler) => {
+      for (const { audio } of tracks) {
+        audio.addEventListener(name, (event) => {
+          if (audio === media && loaded) handler(event);
+        });
+      }
+    };
+    onMedia("durationchange", recordDuration);
+    function applyPosition() {
       recordDuration();
       media.playbackRate = playbackRate;
       if (pendingTime !== null) {
@@ -369,26 +398,27 @@
         }
       }
       render();
-    });
-    media.addEventListener("play", () => {
+    }
+    onMedia("loadedmetadata", applyPosition);
+    onMedia("play", () => {
       if (media.paused || expiresNow()) return;
       wanted = true;
       hasPosition = true;
       report("position");
       render();
     });
-    media.addEventListener("pause", () => {
+    onMedia("pause", () => {
       if (!media.paused || media.ended || pendingTime !== null) return;
       wanted = false;
       render();
     });
-    ["timeupdate", "seeked"].forEach((event) => media.addEventListener(event, () => {
+    ["timeupdate", "seeked"].forEach((event) => onMedia(event, () => {
       expiresNow();
       if (!hasPosition || media.readyState < 1 || pendingTime !== null || completed) return;
       report("position");
       render();
     }));
-    media.addEventListener("ended", () => {
+    onMedia("ended", () => {
       if (!media.ended || completed) return;
       expiresNow();
       if (index + 1 < tracks.length && wanted) {
@@ -402,7 +432,7 @@
         render();
       }
     });
-    media.addEventListener("error", () => {
+    onMedia("error", () => {
       if (media.error) failPlayback();
     });
 
@@ -415,7 +445,7 @@
     bindOptions(speed, speedOptions, (option) => {
       playbackRate = Number(option.dataset.value);
       media.playbackRate = playbackRate;
-      speed.textContent = option.textContent;
+      find("rate").textContent = option.textContent;
       speed.setAttribute("aria-label", `播放速度，当前 ${playbackRate} 倍`);
       markChoice(speedOptions, option.dataset.value);
     });
@@ -440,7 +470,7 @@
         }
         return;
       }
-      if (!insidePlayer && !toggles.some((toggle) => toggle.contains(event.target))) closePlayer(false);
+      if (!insidePlayer && !panel.hasAttribute("data-following") && !toggles.some((toggle) => toggle.contains(event.target))) closePlayer(false);
     }, true);
     seek.addEventListener("input", () => { previewTime = Number(seek.value); render(); });
     seek.addEventListener("change", () => seekTo(Number(seek.value), true));
@@ -483,6 +513,7 @@
 
     document.body.classList.add("has-chapter-player");
     entries.forEach((entry) => { entry.hidden = false; });
-    showPanel();
+    if (location.hash === "#listen") openPlayer();
+    else showPanel();
   });
 })();

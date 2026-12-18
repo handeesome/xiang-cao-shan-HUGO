@@ -28,6 +28,15 @@
 {{ if $cacheVersion }}
   {{ $url = printf "%s&v=%s" $url ($cacheVersion | urlquery) }}
 {{ end }}
-<audio class="chapter-audio" controls preload="none" aria-label="章节音频"{{ with $sync }} data-sync-src="{{ . | relURL }}"{{ end }}>
+{{/* Reuse known lengths so a multi-part chapter does not load a second media element. */}}
+{{ $seconds := 0 }}
+{{ with $sync }}
+  {{ $file := path.Join "static" . }}
+  {{ if os.FileExists $file }}
+    {{ $data := transform.Unmarshal (os.ReadFile $file) }}
+    {{ with $data.audioDuration }}{{ $seconds = . }}{{ end }}
+  {{ end }}
+{{ end }}
+<audio class="chapter-audio"{{ if gt $seconds 0 }} data-seconds="{{ $seconds }}" data-metadata-requested="true"{{ end }} controls preload="none" aria-label="章节音频"{{ with $sync }} data-sync-src="{{ . | relURL }}"{{ end }}>
   <source src="{{ $url }}" type="audio/mpeg">
 </audio>
