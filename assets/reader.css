@@ -1,0 +1,67 @@
+.book-menu .chapter-heading a {display:flex;align-items:center;gap:12px;min-width:0;overflow-wrap:anywhere}
+.chapter-heading img {flex:none;width:38px;height:auto;box-shadow:0 2px 6px #0002}
+.chapter-heading small {display:block;font:13px/1.6 sans-serif;color:var(--muted)}
+.book-menu .book-chapter-tree a.active {position:relative;border-radius:12px;background:var(--soft)}
+.book-menu .book-chapter-tree a.active::before {
+  content:"";position:absolute;left:0;top:6px;bottom:6px;width:4px;background:var(--accent);border-radius:8px
+}
+.book-content-layout .book-article h1:after {
+  width:72px;height:7px;margin:22px auto 0;
+  background:linear-gradient(var(--accent),var(--accent)) center/100% 1px no-repeat,
+    radial-gradient(circle,var(--accent) 3px,transparent 4px)
+}
+.book-content-layout .book-article .children-list {
+  display:grid;grid-template-columns:1fr;gap:0 32px;list-style:none;margin:24px 0 0
+}
+.book-content-layout .children-list li {max-width:none;margin:0;border-top:1px solid var(--line)}
+.book-content-layout .children-list li a {
+  justify-content:space-between;border:0;border-radius:10px;padding:14px 8px;
+  font:500 18px/1.7 var(--serif);color:var(--ink);text-decoration:none!important
+}
+.children-list li a:after {content:'›';color:var(--muted);font:20px sans-serif}
+.book-content-layout .children-list li a:hover {background:var(--soft);color:var(--accent)}
+.book-content-layout .book-footer .book-pagination a {border-radius:999px;padding:12px 23px;text-decoration:none}
+@media(min-width:1100px){
+  .book-content-layout .book-article .children-list {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* One continuous reading surface. Keep the paper and night palettes. */
+html:root[data-reading-theme="light"] { --surface: #fff; }
+.book-content-layout .book-article {
+  width: 100%;
+  max-width: 34em;
+  margin-inline: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 19px;
+  padding: 20px 0;
+}
+html body.book-content-layout[data-reading-path] .book-article p {
+  line-height: 1.92;
+  letter-spacing: .025em;
+  margin-block: 1.25em;
+}
+@media (min-width: 1100px) {
+  .book-content-layout .book-article:has(.children-list) { max-width: 43em; }
+}
+@media (max-width: 1024px) {
+  .book-content-layout .book-article { font-size: 17px; padding: 0 4px; }
+}
+@media (max-width: 620px) {
+  html body.book-content-layout[data-reading-path] .book-article p { letter-spacing: .01em; }
+}
+.book-content-layout .children-list li,
+.book-content-layout .book-pagination a { min-width: 0; overflow-wrap: anywhere; }
+.book-content-layout .children-list li a { text-align: left; gap: 12px; }
+.book-content-layout .book-article img { max-width: 100%; }
+
+
+/* Let the page paint one continuous paper surface down to the footer.
+   Avoid a separate composited white rectangle ending on a fractional pixel. */
+html[data-reading-theme="light"] .book-content-layout .book-article {
+  background: transparent;
+}
+.book-content-layout .book-article {
+  will-change: auto;
+}

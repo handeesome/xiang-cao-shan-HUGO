@@ -1,0 +1,12 @@
+{{ $content := .Hub.Content }}
+{{ $item := index (default (dict) (.Hub.Store.Get "shelf")) .Book.RelPermalink }}
+<div class="chapter-heading">
+  <a href="{{ .Book.RelPermalink }}">
+    {{ with $item }}
+      <img src="{{ .cover.RelPermalink }}" width="38" height="{{ div (mul .cover.Height 38) .cover.Width }}" alt="" loading="lazy">
+      <span>{{ .title }}<small>{{ .author }}</small></span>
+    {{ else }}
+      {{ partial "site-icon" "book" }}{{ .BookTitle }}
+    {{ end }}
+  </a>
+</div>

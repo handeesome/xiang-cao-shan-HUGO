@@ -29,4 +29,8 @@
     <link rel="stylesheet" href="{{ .RelPermalink }}">
   {{ end }}
   <script defer src="{{ "js/resource-search.js" | relURL }}"></script>
+{{ else }}
+  {{ with resources.Get "reader.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{ end }}
 {{ end }}

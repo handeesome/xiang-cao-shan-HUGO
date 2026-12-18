@@ -15,9 +15,49 @@
     const menuBackground = Array.from(
       document.querySelectorAll(".book-page, .book-toc, .reading-preferences")
     );
+    // Preserve a visible line if the viewport rotates while the drawer locks scrolling.
+    const article = document.querySelector('.book-article');
+    let marker;
+    function remember() {
+      marker = null
+      if (!article || scrollY < 32) return
+      const y = Math.min(116, innerHeight / 3)
+      const element = [...article.querySelectorAll('p,li,h2,h3,blockquote')].find(el => el.getBoundingClientRect().bottom > y)
+      if (!element) return
+      const rect = element.getBoundingClientRect()
+      const x = Math.max(rect.left + 10, Math.min(innerWidth / 3, rect.right - 10))
+      const range = document.caretRangeFromPoint?.(x,y)
+      let line
+      if (range && element.contains(range.startContainer) && range.startContainer.nodeType===3) {
+        const end = Math.min(range.startOffset+1,range.startContainer.length)
+        if(end>0){
+          range.setStart(range.startContainer,end-1)
+          range.setEnd(range.startContainer,end)
+          if (range.getBoundingClientRect().height) line = range
+        }
+      }
+      marker = {element,line,top:(line||element).getBoundingClientRect().top,width:innerWidth,initial:innerWidth,scroll:scrollY}
+    }
+    function restore() {
+      if (!marker || menuToggle.checked || marker.width === innerWidth) return;
+      marker.width=innerWidth
+      const target=innerWidth===marker.initial?marker.scroll:scrollY+(marker.line||marker.element).getBoundingClientRect().top-marker.top
+      window.scrollTo({top:Math.max(0,target),behavior:'instant'})
+    }
+    if (menuToggle && article) {
+      menuToggle.addEventListener('change', () => {
+        if (menuToggle.checked) remember();
+        else queueMicrotask(restore);
+      },true)
+      window.addEventListener('resize',()=>requestAnimationFrame(restore))
+      for(const name of ['touchmove','wheel','keydown','pointerdown']){
+        document.addEventListener(name, () => {
+          if (!menuToggle.checked) marker = null;
+        }, { capture: true, passive: true });
+      }
+    }
     let menuScrollPosition = 0;
     let menuWasOpen = false;
-    let menuHasOpened = false;
 
     const isVisibleMenuElement = (element) => {
       if (!element.getClientRects().length) return false;
@@ -67,28 +107,25 @@
         requestAnimationFrame(() => {
           if (!menuToggle?.checked || !mobileView.matches) return;
 
-          let focusTarget = getMenuFocusableElements()[0];
-          if (!menuHasOpened) {
-            const currentChapter = menuContent?.querySelector(
-              '.book-chapter-tree a[aria-current="page"]'
-            );
-            if (currentChapter && isVisibleMenuElement(currentChapter)) {
-              const menuBounds = menuContent.getBoundingClientRect();
-              const chapterBounds = currentChapter.getBoundingClientRect();
-              if (
-                chapterBounds.top < menuBounds.top + 16 ||
-                chapterBounds.bottom > menuBounds.bottom - 16
-              ) {
-                // Scroll only the drawer; the reading page stays in place.
-                menuContent.scrollTop +=
-                  chapterBounds.top - menuBounds.top -
-                  (menuContent.clientHeight - chapterBounds.height) / 2;
-              }
-              focusTarget = currentChapter;
+          const current = menuContent?.querySelector('.book-chapter-tree a[aria-current="page"]')
+          let focusTarget = current
+          if (current) {
+            // A reader may have collapsed the current volume while browsing.
+            for (let node = current.parentElement; node && node !== menuContent; node = node.parentElement) {
+              if (node.tagName === 'DETAILS') node.open = true
             }
-            menuHasOpened = true;
+            const chapter = current.getBoundingClientRect()
+            const panel = menuContent.getBoundingClientRect()
+            menuContent.scrollTop += chapter.top - panel.top - (menuContent.clientHeight - chapter.height) / 2
+          } else {
+            if (menuContent) menuContent.scrollTop = 0
+            focusTarget = getMenuFocusableElements()[0]
           }
-          focusTarget?.focus({ preventScroll: true });
+
+          // Wait for the drawer to become visible before restoring keyboard focus.
+          requestAnimationFrame(() => {
+            if (menuToggle?.checked && mobileView.matches) focusTarget?.focus({preventScroll: true})
+          })
         });
       } else {
         document.body.classList.remove("book-menu-open");
@@ -99,9 +136,9 @@
         menuContent?.removeAttribute("aria-label");
 
         if (menuWasOpen) {
-          window.scrollTo(0, menuScrollPosition);
+          window.scrollTo({ left: 0, top: menuScrollPosition, behavior: 'instant' });
           if (mobileView.matches) {
-            requestAnimationFrame(() => menuControl?.focus());
+            requestAnimationFrame(() => menuControl?.focus({ preventScroll: true }));
           }
         }
       }
