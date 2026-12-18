@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "model": "faster-whisper-base",
+  "alignmentMethod": "boundary-first-v10-local-edges-context-on-ambiguity",
+  "highlightHeadings": false,
+  "alignmentWarnings": [
+    "incomplete start (11 leading chars, coverage 0.300): target 1: 答：全人类由于堕落，丧失了与上帝的交通，落在上帝的忿怒和咒诅之下，所以应受今生一切的愁苦、死亡，",
+    "unverified start anchor: target 1: 答：全人类由于堕落，丧失了与上帝的交通，落在上帝的忿怒和咒诅之下，所以应受今生一切的愁苦、死亡，",
+    "incomplete start (4 leading chars, coverage 0.778): target 4: 以赛亚书59:2 但你们的罪孽使你们与神隔绝。你们的罪恶使祂掩面不听你们。",
+    "unverified start anchor: target 4: 以赛亚书59:2 但你们的罪孽使你们与神隔绝。你们的罪恶使祂掩面不听你们。"
+  ],
+  "source": {
+    "page": "更新心意学教理/019_第十九问 人堕落的状态中其悲惨是什么.md",
+    "audio": "19-0.mp3",
+    "sha256": "4155ae9fa1b315d0bdeb6bf03856db4470d00ca4c60113c26bb7c26864de018a"
+  },
+  "audioDuration": 37.848,
+  "cues": [
+    {
+      "start": 8.9,
+      "end": 24.56,
+      "kind": "paragraph",
+      "targetIndex": 1,
+      "targetText": "答全人类由于堕落丧失了与上帝的交通落在上帝的忿怒和咒诅之下所以应受今生一切的愁苦死亡以及地狱永远",
+      "confidence": 0.733,
+      "quality": {
+        "coverage": 0.647,
+        "coherentCoverage": 0.471,
+        "extraSpeechContext": false,
+        "prefixCoverage": 0.3,
+        "suffixCoverage": 0.9,
+        "unmatchedLeadingChars": 11,
+        "unmatchedTrailingChars": 0,
+        "reviewRequired": true,
+        "verificationBasis": "local-boundaries",
+        "boundaryAdjusted": [
+          "discarded detached start matches"
+        ],
+        "startVerified": false,
+        "endVerified": false
+      },
+      "paragraphTimingReview": {
+        "transcriptSource": "transcripts/更新心意学教理/19-0.mp3.json",
+        "transcriptSha256": "f8d158d9f0f6ca3c038ae9ed5ca4b4d320d03640b22eaa02309729f661738589",
+        "listenedByAgent": false,
+        "previousStart": 11.04,
+        "previousEnd": 24.6,
+        "start": 8.9,
+        "end": 24.56,
+        "reason": "回答改述为因人犯罪与上帝隔绝，读到地狱永远的痛苦。下一段另报经文出处。",
+        "candidateQuality": {
+          "coverage": 0.647,
+          "coherentCoverage": 0.471,
+          "extraSpeechContext": false,
+          "prefixCoverage": 0.3,
+          "suffixCoverage": 0.9,
+          "unmatchedLeadingChars": 11,
+          "unmatchedTrailingChars": 0,
+          "reviewRequired": true,
+          "verificationBasis": "local-boundaries",
+          "boundaryAdjusted": [
+            "discarded detached start matches"
+          ],
+          "startVerified": false,
+          "endVerified": true,
+          "startEvidence": {
+            "verified": false,
+            "coverage": 0.167,
+            "continuousAnchor": false,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": false,
+            "localCoverage": 0.375,
+            "localSimilarity": 0.5,
+            "localText": "答全人类由于堕落丧失了与上帝的交通落在上帝的忿怒",
+            "anchorOccurrences": 0,
+            "paragraphSupported": true,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          },
+          "endEvidence": {
+            "verified": true,
+            "coverage": 1.0,
+            "continuousAnchor": true,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": true,
+            "localCoverage": 0.917,
+            "localSimilarity": 0.917,
+            "localText": "之下所以应受今生1切的愁苦死亡以及地狱永远的痛苦",
+            "anchorOccurrences": 1,
+            "paragraphSupported": true,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          }
+        }
+      }
+    },
+    {
+      "start": 25.65,
+      "end": 36.56,
+      "kind": "paragraph",
+      "targetIndex": 4,
+      "targetText": "以赛亚书592但你们的罪孽使你们与上帝隔绝你们的罪恶使祂掩面不听你们",
+      "confidence": 0.861,
+      "quality": {
+        "coverage": 0.861,
+        "coherentCoverage": 0.861,
+        "extraSpeechContext": false,
+        "prefixCoverage": 0.778,
+        "suffixCoverage": 0.944,
+        "unmatchedLeadingChars": 4,
+        "unmatchedTrailingChars": 0,
+        "reviewRequired": true,
+        "verificationBasis": "local-boundaries",
+        "boundaryAdjusted": [
+          "start substitution"
+        ],
+        "startVerified": false,
+        "endVerified": true,
+        "endEvidence": {
+          "verified": true,
+          "coverage": 0.917,
+          "continuousAnchor": true,
+          "substitutionAnchor": false,
+          "timingPrecision": "word",
+          "insideSegment": false,
+          "detachedContext": false,
+          "detachedNumericLabel": false,
+          "localSupported": true,
+          "localCoverage": 0.958,
+          "localSimilarity": 0.958,
+          "localText": "的罪孽使你们与上帝隔绝你们的罪恶使他掩面不听你们",
+          "anchorOccurrences": 1,
+          "paragraphSupported": true,
+          "contextUsed": false,
+          "identityAmbiguous": false
+        }
+      },
+      "paragraphTimingReview": {
+        "transcriptSource": "transcripts/更新心意学教理/19-0.mp3.json",
+        "transcriptSha256": "f8d158d9f0f6ca3c038ae9ed5ca4b4d320d03640b22eaa02309729f661738589",
+        "listenedByAgent": false,
+        "previousStart": 25.24,
+        "previousEnd": 36.56,
+        "start": 25.65,
+        "end": 36.56,
+        "reason": "紧接回答后的经文，以赛亚书59章2节，从罪孽使你们与神隔绝至掩面不听你们。",
+        "candidateQuality": {
+          "coverage": 0.861,
+          "coherentCoverage": 0.861,
+          "extraSpeechContext": false,
+          "prefixCoverage": 0.778,
+          "suffixCoverage": 0.944,
+          "unmatchedLeadingChars": 4,
+          "unmatchedTrailingChars": 0,
+          "reviewRequired": true,
+          "verificationBasis": "local-boundaries",
+          "boundaryAdjusted": [
+            "start substitution"
+          ],
+          "startVerified": false,
+          "endVerified": true,
+          "startEvidence": {
+            "verified": false,
+            "coverage": 0.667,
+            "continuousAnchor": false,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": true,
+            "localCoverage": 0.833,
+            "localSimilarity": 0.909,
+            "localText": "以赛亚书59章2节但你们的罪孽使你们与上帝隔绝你",
+            "anchorOccurrences": 1,
+            "paragraphSupported": true,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          },
+          "endEvidence": {
+            "verified": true,
+            "coverage": 0.917,
+            "continuousAnchor": true,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": true,
+            "localCoverage": 0.958,
+            "localSimilarity": 0.958,
+            "localText": "的罪孽使你们与上帝隔绝你们的罪恶使他掩面不听你们",
+            "anchorOccurrences": 1,
+            "paragraphSupported": true,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          }
+        }
+      }
+    }
+  ],
+  "candidateSource": {
+    "sha256": "f15c1f4588f15da80d824284c57ec1c737793334111637a977d4fa7833922fe4",
+    "type": "existing-proposal"
+  }
+}

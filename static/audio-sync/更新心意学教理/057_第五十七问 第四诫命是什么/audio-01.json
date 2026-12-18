@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "model": "faster-whisper-base",
+  "alignmentMethod": "boundary-first-v10-local-edges-context-on-ambiguity",
+  "highlightHeadings": false,
+  "alignmentWarnings": [
+    "incomplete end (99 trailing chars, coverage 0.000): target 1: 答：第四诫命是：“当记念安息日，守为圣日。六日要劳碌作你一切的工，但第七日是向耶和华你神当守的安",
+    "low confidence (0.214, coverage 0.122): target 1: 答：第四诫命是：“当记念安息日，守为圣日。六日要劳碌作你一切的工，但第七日是向耶和华你神当守的安",
+    "unverified start anchor: target 1: 答：第四诫命是：“当记念安息日，守为圣日。六日要劳碌作你一切的工，但第七日是向耶和华你神当守的安",
+    "unverified end anchor: target 1: 答：第四诫命是：“当记念安息日，守为圣日。六日要劳碌作你一切的工，但第七日是向耶和华你神当守的安",
+    "unmatched (fragment only): target 1: 答：第四诫命是：“当记念安息日，守为圣日。六日要劳碌作你一切的工，但第七日是向耶和华你神当守的安",
+    "unverified start anchor: target 13: 马太福音12:8 因为人子是安息日的主。"
+  ],
+  "source": {
+    "page": "更新心意学教理/057_第五十七问 第四诫命是什么.md",
+    "audio": "57-0.mp3",
+    "sha256": "a2d57ffafa514fe8c8dae75adedbba43ab63a0bacefa26b5471dc5deac75b9c0"
+  },
+  "audioDuration": 25.848,
+  "cues": [
+    {
+      "kind": "paragraph",
+      "targetIndex": 1,
+      "targetText": "答第四诫命是当记念安息日守为圣日六日要劳碌作你一切的工但第七日是向耶和华你上帝当守的安息日这一日",
+      "confidence": null,
+      "quality": {
+        "reviewRequired": true,
+        "verificationBasis": "missing-from-first-candidate",
+        "startVerified": false,
+        "endVerified": false
+      },
+      "start": 9.21,
+      "end": 15.13,
+      "paragraphTimingReview": {
+        "transcriptSource": "transcripts/更新心意学教理/57-0.mp3.json",
+        "transcriptSha256": "b63a899c8b721175044ae7b0455372c32da4691bd70954441ec819fff04ae597",
+        "listenedByAgent": false,
+        "previousStart": null,
+        "previousEnd": null,
+        "start": 9.21,
+        "end": 15.13,
+        "reason": "回答只读第四诫命开头，当记念安息日至守为圣日，未读六日要劳碌及下文。下一段另报经文出处。"
+      }
+    },
+    {
+      "start": 15.43,
+      "end": 22,
+      "kind": "paragraph",
+      "targetIndex": 13,
+      "targetText": "马太福音128因为人子是安息日的主",
+      "confidence": 0.895,
+      "quality": {
+        "coverage": 0.895,
+        "coherentCoverage": 0.789,
+        "extraSpeechContext": false,
+        "prefixCoverage": 0.778,
+        "suffixCoverage": 1.0,
+        "unmatchedLeadingChars": 0,
+        "unmatchedTrailingChars": 0,
+        "reviewRequired": true,
+        "verificationBasis": "local-boundaries",
+        "boundaryAdjusted": [],
+        "startVerified": false,
+        "endVerified": false
+      },
+      "paragraphTimingReview": {
+        "transcriptSource": "transcripts/更新心意学教理/57-0.mp3.json",
+        "transcriptSha256": "b63a899c8b721175044ae7b0455372c32da4691bd70954441ec819fff04ae597",
+        "listenedByAgent": false,
+        "previousStart": 15.9,
+        "previousEnd": 21.98,
+        "start": 15.43,
+        "end": 22,
+        "reason": "紧接回答后的经文，马太福音12章8节，因人子是安息日的主。",
+        "candidateQuality": {
+          "coverage": 0.895,
+          "coherentCoverage": 0.789,
+          "extraSpeechContext": false,
+          "prefixCoverage": 0.778,
+          "suffixCoverage": 1.0,
+          "unmatchedLeadingChars": 0,
+          "unmatchedTrailingChars": 0,
+          "reviewRequired": true,
+          "verificationBasis": "local-boundaries",
+          "boundaryAdjusted": [],
+          "startVerified": false,
+          "endVerified": true,
+          "startEvidence": {
+            "verified": false,
+            "coverage": 0.833,
+            "continuousAnchor": false,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": true,
+            "localCoverage": 0.895,
+            "localSimilarity": 0.895,
+            "localText": "马太福音12章8节因为人子是安息日的主",
+            "anchorOccurrences": 1,
+            "paragraphSupported": true,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          },
+          "endEvidence": {
+            "verified": true,
+            "coverage": 1.0,
+            "continuousAnchor": true,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": true,
+            "localCoverage": 0.895,
+            "localSimilarity": 0.895,
+            "localText": "马太福音12章8节因为人子是安息日的主",
+            "anchorOccurrences": 1,
+            "paragraphSupported": true,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          }
+        }
+      }
+    }
+  ],
+  "candidateSource": {
+    "sha256": "a73fc6d478eeaf731eee195eec485a5525057fa554ae4e77be81dbe38fc899e8",
+    "type": "existing-proposal"
+  }
+}

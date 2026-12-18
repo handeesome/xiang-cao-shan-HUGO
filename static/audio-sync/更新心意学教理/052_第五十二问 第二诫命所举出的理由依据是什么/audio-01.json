@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "model": "faster-whisper-base",
+  "alignmentMethod": "boundary-first-v10-local-edges-context-on-ambiguity",
+  "highlightHeadings": false,
+  "alignmentWarnings": [
+    "unverified start anchor (detached boundary context): target 1: 答：第二诫命所举出的理由依据是：神在我们身上拥有主权，我们属于祂，祂热切要我们以正确方法敬拜祂。",
+    "incomplete start (1 leading chars, coverage 0.400): target 10: 出埃及记34:13-14 却要拆毁他们的祭坛，打碎他们的柱像，砍下他们的木偶。不可敬拜别神，因为",
+    "low confidence (0.609, coverage 0.475): target 10: 出埃及记34:13-14 却要拆毁他们的祭坛，打碎他们的柱像，砍下他们的木偶。不可敬拜别神，因为",
+    "unverified start anchor: target 10: 出埃及记34:13-14 却要拆毁他们的祭坛，打碎他们的柱像，砍下他们的木偶。不可敬拜别神，因为"
+  ],
+  "source": {
+    "page": "更新心意学教理/052_第五十二问 第二诫命所举出的理由依据是什么.md",
+    "audio": "52-0.mp3",
+    "sha256": "c31cf6430cb3423f890e0c258aa57471775bcabbf432fc032dab51cabeaa9802"
+  },
+  "audioDuration": 40.248,
+  "cues": [
+    {
+      "start": 8.7,
+      "end": 23.42,
+      "kind": "paragraph",
+      "targetIndex": 1,
+      "targetText": "答第二诫命所举出的理由依据是上帝在我们身上拥有主权我们属于祂祂热切要我们以正确方法敬拜祂",
+      "confidence": 0.792,
+      "quality": {
+        "coverage": 0.909,
+        "coherentCoverage": 0.864,
+        "extraSpeechContext": true,
+        "prefixCoverage": 0.8,
+        "suffixCoverage": 1.0,
+        "unmatchedLeadingChars": 1,
+        "unmatchedTrailingChars": 0,
+        "reviewRequired": true,
+        "verificationBasis": "local-boundaries",
+        "boundaryAdjusted": [],
+        "startVerified": false,
+        "endVerified": false
+      },
+      "paragraphTimingReview": {
+        "transcriptSource": "transcripts/更新心意学教理/52-0.mp3.json",
+        "transcriptSha256": "f8f75896299d185a05edef007720b5d735c5364c546f8ce630d9d876d6514b77",
+        "listenedByAgent": false,
+        "previousStart": 4.35,
+        "previousEnd": 23.45,
+        "start": 8.7,
+        "end": 23.42,
+        "reason": "问题说完才读答第二诫命所举出的理由，至正确方法敬拜祂。下一段另报经文出处。",
+        "candidateQuality": {
+          "coverage": 0.909,
+          "coherentCoverage": 0.864,
+          "extraSpeechContext": true,
+          "prefixCoverage": 0.8,
+          "suffixCoverage": 1.0,
+          "unmatchedLeadingChars": 1,
+          "unmatchedTrailingChars": 0,
+          "reviewRequired": true,
+          "verificationBasis": "local-boundaries",
+          "boundaryAdjusted": [],
+          "startVerified": false,
+          "endVerified": true,
+          "startEvidence": {
+            "verified": false,
+            "coverage": 0.833,
+            "continuousAnchor": false,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": true,
+            "detachedNumericLabel": false,
+            "localSupported": false,
+            "localCoverage": 0.833,
+            "localSimilarity": 0.656,
+            "localText": "答第2诫命所举出的理由依据是上帝在我们身上拥有主",
+            "anchorOccurrences": 2,
+            "paragraphSupported": true,
+            "contextUsed": true,
+            "identityAmbiguous": false
+          },
+          "endEvidence": {
+            "verified": true,
+            "coverage": 1.0,
+            "continuousAnchor": true,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": true,
+            "localCoverage": 1.0,
+            "localSimilarity": 1.0,
+            "localText": "上拥有主权我们属于他他热切要我们以正确方法敬拜他",
+            "anchorOccurrences": 1,
+            "paragraphSupported": true,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          }
+        }
+      }
+    },
+    {
+      "start": 25.1,
+      "end": 37.65,
+      "kind": "paragraph",
+      "targetIndex": 10,
+      "targetText": "出埃及记341314却要拆毁他们的祭坛打碎他们的柱像砍下他们的木偶不可敬拜别上帝因为耶和华是忌邪",
+      "confidence": 0.609,
+      "quality": {
+        "coverage": 0.475,
+        "coherentCoverage": 0.322,
+        "extraSpeechContext": false,
+        "prefixCoverage": 0.4,
+        "suffixCoverage": 0.85,
+        "unmatchedLeadingChars": 1,
+        "unmatchedTrailingChars": 0,
+        "reviewRequired": true,
+        "verificationBasis": "local-boundaries",
+        "boundaryAdjusted": [
+          "start substitution"
+        ],
+        "startVerified": false,
+        "endVerified": false
+      },
+      "paragraphTimingReview": {
+        "transcriptSource": "transcripts/更新心意学教理/52-0.mp3.json",
+        "transcriptSha256": "f8f75896299d185a05edef007720b5d735c5364c546f8ce630d9d876d6514b77",
+        "listenedByAgent": false,
+        "previousStart": 24.77,
+        "previousEnd": 37.61,
+        "start": 25.1,
+        "end": 37.65,
+        "reason": "紧接回答后的经文，摘读出埃及记34章14节，不可敬拜别神至名为忌邪者。",
+        "candidateQuality": {
+          "coverage": 0.475,
+          "coherentCoverage": 0.322,
+          "extraSpeechContext": false,
+          "prefixCoverage": 0.4,
+          "suffixCoverage": 0.85,
+          "unmatchedLeadingChars": 1,
+          "unmatchedTrailingChars": 0,
+          "reviewRequired": true,
+          "verificationBasis": "local-boundaries",
+          "boundaryAdjusted": [
+            "start substitution"
+          ],
+          "startVerified": false,
+          "endVerified": true,
+          "startEvidence": {
+            "verified": false,
+            "coverage": 0.583,
+            "continuousAnchor": false,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": false,
+            "localCoverage": 0.417,
+            "localSimilarity": 0.37,
+            "localText": "出埃及记34章13到14节却要拆毁他们的祭坛打碎",
+            "anchorOccurrences": 0,
+            "paragraphSupported": false,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          },
+          "endEvidence": {
+            "verified": true,
+            "coverage": 0.833,
+            "continuousAnchor": true,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": true,
+            "localCoverage": 0.833,
+            "localSimilarity": 0.851,
+            "localText": "偶不可敬拜别上帝因为耶和华是忌邪的上帝名为忌邪者",
+            "anchorOccurrences": 1,
+            "paragraphSupported": false,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          }
+        }
+      }
+    }
+  ],
+  "candidateSource": {
+    "sha256": "f5ab52201b1e48e5ffcba1967200d831a7440fef0b540f63ec8fc12255c993b6",
+    "type": "existing-proposal"
+  }
+}

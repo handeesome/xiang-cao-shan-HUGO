@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "model": "faster-whisper-base",
+  "alignmentMethod": "boundary-first-v10-local-edges-context-on-ambiguity",
+  "highlightHeadings": false,
+  "alignmentWarnings": [
+    "unverified start anchor: target 1: 答：第一诫命禁止我们否认神，或不敬拜、不荣耀祂这位真神、我们的神；也禁止我们将当归给祂的敬拜和荣",
+    "incomplete start (0 leading chars, coverage 0.450): target 15: 历代志上16:23-29 全地都要向耶和华歌唱！天天传扬祂的救恩。在列邦中述说祂的荣耀，在万民中",
+    "incomplete end (100 trailing chars, coverage 0.000): target 15: 历代志上16:23-29 全地都要向耶和华歌唱！天天传扬祂的救恩。在列邦中述说祂的荣耀，在万民中",
+    "low confidence (0.278, coverage 0.166): target 15: 历代志上16:23-29 全地都要向耶和华歌唱！天天传扬祂的救恩。在列邦中述说祂的荣耀，在万民中",
+    "unverified start anchor: target 15: 历代志上16:23-29 全地都要向耶和华歌唱！天天传扬祂的救恩。在列邦中述说祂的荣耀，在万民中",
+    "unverified end anchor: target 15: 历代志上16:23-29 全地都要向耶和华歌唱！天天传扬祂的救恩。在列邦中述说祂的荣耀，在万民中",
+    "unmatched (fragment only): target 15: 历代志上16:23-29 全地都要向耶和华歌唱！天天传扬祂的救恩。在列邦中述说祂的荣耀，在万民中"
+  ],
+  "source": {
+    "page": "更新心意学教理/047_第四十七问 第一诫命禁止我们做什么.md",
+    "audio": "47-0.mp3",
+    "sha256": "ed4805bce3fe67ad22d04d5d33e185cd61fd069f5d9584ae536e1bf811f1df17"
+  },
+  "audioDuration": 48.456,
+  "cues": [
+    {
+      "start": 8.37,
+      "end": 30.18,
+      "kind": "paragraph",
+      "targetIndex": 1,
+      "targetText": "答第一诫命禁止我们否认上帝或不敬拜不荣耀祂这位真上帝我们的上帝也禁止我们将当归给祂的敬拜和荣耀归",
+      "confidence": 0.787,
+      "quality": {
+        "coverage": 0.727,
+        "coherentCoverage": 0.591,
+        "extraSpeechContext": false,
+        "prefixCoverage": 0.8,
+        "suffixCoverage": 0.95,
+        "unmatchedLeadingChars": 0,
+        "unmatchedTrailingChars": 0,
+        "reviewRequired": true,
+        "verificationBasis": "local-boundaries",
+        "boundaryAdjusted": [],
+        "startVerified": false,
+        "endVerified": true,
+        "endEvidence": {
+          "verified": true,
+          "coverage": 1.0,
+          "continuousAnchor": true,
+          "substitutionAnchor": false,
+          "timingPrecision": "word",
+          "insideSegment": false,
+          "detachedContext": false,
+          "detachedNumericLabel": false,
+          "localSupported": true,
+          "localCoverage": 0.958,
+          "localSimilarity": 0.958,
+          "localText": "敬拜和荣耀归给任何受造之物因为这是唯独归属于他的",
+          "anchorOccurrences": 1,
+          "paragraphSupported": true,
+          "contextUsed": false,
+          "identityAmbiguous": false
+        }
+      },
+      "paragraphTimingReview": {
+        "transcriptSource": "transcripts/更新心意学教理/47-0.mp3.json",
+        "transcriptSha256": "c593bf578072aed089f801ff0cb50e0f4f35e67bbc584a23927a8f43eea3a013",
+        "listenedByAgent": false,
+        "previousStart": 7.68,
+        "previousEnd": 30.18,
+        "start": 8.37,
+        "end": 30.18,
+        "reason": "从答第一诫命禁止我们至唯独归属于祂的。下一段另报经文出处。",
+        "candidateQuality": {
+          "coverage": 0.727,
+          "coherentCoverage": 0.591,
+          "extraSpeechContext": false,
+          "prefixCoverage": 0.8,
+          "suffixCoverage": 0.95,
+          "unmatchedLeadingChars": 0,
+          "unmatchedTrailingChars": 0,
+          "reviewRequired": true,
+          "verificationBasis": "local-boundaries",
+          "boundaryAdjusted": [],
+          "startVerified": false,
+          "endVerified": true,
+          "startEvidence": {
+            "verified": false,
+            "coverage": 0.917,
+            "continuousAnchor": false,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": false,
+            "localCoverage": 0.75,
+            "localSimilarity": 0.5,
+            "localText": "答第1诫命禁止我们否认上帝或不敬拜不荣耀他这位真",
+            "anchorOccurrences": 0,
+            "paragraphSupported": true,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          },
+          "endEvidence": {
+            "verified": true,
+            "coverage": 1.0,
+            "continuousAnchor": true,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": true,
+            "localCoverage": 0.958,
+            "localSimilarity": 0.958,
+            "localText": "敬拜和荣耀归给任何受造之物因为这是唯独归属于他的",
+            "anchorOccurrences": 1,
+            "paragraphSupported": true,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "paragraph",
+      "targetIndex": 15,
+      "targetText": "历代志上162329全地都要向耶和华歌唱天天传扬祂的救恩在列邦中述说祂的荣耀在万民中述说祂的奇事",
+      "confidence": null,
+      "quality": {
+        "reviewRequired": true,
+        "verificationBasis": "missing-from-first-candidate",
+        "startVerified": false,
+        "endVerified": false
+      },
+      "start": 31.66,
+      "end": 45.02,
+      "paragraphTimingReview": {
+        "transcriptSource": "transcripts/更新心意学教理/47-0.mp3.json",
+        "transcriptSha256": "c593bf578072aed089f801ff0cb50e0f4f35e67bbc584a23927a8f43eea3a013",
+        "listenedByAgent": false,
+        "previousStart": null,
+        "previousEnd": null,
+        "start": 31.66,
+        "end": 45.02,
+        "reason": "紧接回答后的经文，摘读历代志上16章25节，因耶和华为大至当受敬畏。"
+      }
+    }
+  ],
+  "candidateSource": {
+    "sha256": "07520389a4598dce2882664a13d533b6f0d17e531573bb43272845b0de1167bf",
+    "type": "existing-proposal"
+  }
+}

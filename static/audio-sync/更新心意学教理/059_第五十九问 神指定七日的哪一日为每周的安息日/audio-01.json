@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "model": "faster-whisper-base",
+  "alignmentMethod": "boundary-first-v10-local-edges-context-on-ambiguity",
+  "highlightHeadings": false,
+  "alignmentWarnings": [
+    "incomplete end (23 trailing chars, coverage 0.000): target 22: 使徒行传20:7 七日的第一日，我们聚会掰饼的时候，保罗因为要次日起行，就与他们讲论，直讲到半夜",
+    "low confidence (0.554, coverage 0.409): target 22: 使徒行传20:7 七日的第一日，我们聚会掰饼的时候，保罗因为要次日起行，就与他们讲论，直讲到半夜",
+    "unverified start anchor: target 22: 使徒行传20:7 七日的第一日，我们聚会掰饼的时候，保罗因为要次日起行，就与他们讲论，直讲到半夜",
+    "unverified end anchor: target 22: 使徒行传20:7 七日的第一日，我们聚会掰饼的时候，保罗因为要次日起行，就与他们讲论，直讲到半夜"
+  ],
+  "source": {
+    "page": "更新心意学教理/059_第五十九问 神指定七日的哪一日为每周的安息日.md",
+    "audio": "59-0.mp3",
+    "sha256": "8cdf6b5208091c05dea3dbfd21502d58bc985d0a6f8c7bf0c28d4fed3575dba0"
+  },
+  "audioDuration": 41.856,
+  "cues": [
+    {
+      "start": 10.12,
+      "end": 30.16,
+      "kind": "paragraph",
+      "targetIndex": 1,
+      "targetText": "答从世界起始至基督复活上帝指定一周的第七日为每周的安息日从基督复活起至世界的末了则是七日的第一日",
+      "confidence": 0.93,
+      "quality": {
+        "coverage": 0.93,
+        "coherentCoverage": 0.93,
+        "extraSpeechContext": false,
+        "prefixCoverage": 0.95,
+        "suffixCoverage": 0.95,
+        "unmatchedLeadingChars": 0,
+        "unmatchedTrailingChars": 0,
+        "reviewRequired": false,
+        "verificationBasis": "local-boundaries",
+        "boundaryAdjusted": [],
+        "startVerified": true,
+        "endVerified": true,
+        "startEvidence": {
+          "verified": true,
+          "coverage": 0.917,
+          "continuousAnchor": true,
+          "substitutionAnchor": false,
+          "timingPrecision": "word",
+          "insideSegment": false,
+          "detachedContext": false,
+          "detachedNumericLabel": false,
+          "localSupported": true,
+          "localCoverage": 0.875,
+          "localSimilarity": 0.913,
+          "localText": "答从世界起始至基督复活上帝指定1周的第7日为每周",
+          "anchorOccurrences": 1,
+          "paragraphSupported": true,
+          "contextUsed": false,
+          "identityAmbiguous": false
+        },
+        "endEvidence": {
+          "verified": true,
+          "coverage": 1.0,
+          "continuousAnchor": true,
+          "substitutionAnchor": false,
+          "timingPrecision": "word",
+          "insideSegment": false,
+          "detachedContext": false,
+          "detachedNumericLabel": false,
+          "localSupported": true,
+          "localCoverage": 0.958,
+          "localSimilarity": 0.958,
+          "localText": "起至世界的末了则是7日的第1日就是基督徒的安息日",
+          "anchorOccurrences": 1,
+          "paragraphSupported": true,
+          "contextUsed": false,
+          "identityAmbiguous": false
+        }
+      },
+      "paragraphTimingReview": {
+        "transcriptSource": "transcripts/更新心意学教理/59-0.mp3.json",
+        "transcriptSha256": "65b199cd9d29365bc2639666234562c5fea55520395ac5a924a1311c6f467c21",
+        "listenedByAgent": true,
+        "previousStart": 10.12,
+        "previousEnd": 30.16,
+        "start": 10.12,
+        "end": 30.16,
+        "reason": "局部复识确认问句后答从世界起始至基督徒的安息日，试听核对末句。下一段另报经文出处。",
+        "additionalEvidence": [
+          {
+            "model": "faster-whisper-small",
+            "windowStart": 27,
+            "windowEnd": 40,
+            "sha256": "c4aae6b77f2296f97ced3ac7d0eee6c4474b4860eb4dd969aa2653ab22d2e723"
+          },
+          {
+            "model": "faster-whisper-small",
+            "windowStart": 4,
+            "windowEnd": 32,
+            "sha256": "e208c2780e2de43dfbcb54c03d53d859830150884c074aa83f1c5580697cea58"
+          }
+        ]
+      }
+    },
+    {
+      "start": 31.42,
+      "end": 38.48,
+      "kind": "paragraph",
+      "targetIndex": 22,
+      "targetText": "使徒行传207七日的第一日我们聚会掰饼的时候保罗因为要次日起行就与他们讲论直讲到半夜",
+      "confidence": 0.554,
+      "quality": {
+        "coverage": 0.409,
+        "coherentCoverage": 0.386,
+        "extraSpeechContext": false,
+        "prefixCoverage": 0.85,
+        "suffixCoverage": 0.0,
+        "unmatchedLeadingChars": 2,
+        "unmatchedTrailingChars": 23,
+        "reviewRequired": true,
+        "verificationBasis": "local-boundaries",
+        "boundaryAdjusted": [
+          "start substitution"
+        ],
+        "startVerified": false,
+        "endVerified": false,
+        "startEvidence": {
+          "verified": false,
+          "coverage": 0.75,
+          "continuousAnchor": false,
+          "substitutionAnchor": false,
+          "timingPrecision": "word",
+          "insideSegment": false,
+          "detachedContext": false,
+          "detachedNumericLabel": false,
+          "localSupported": true,
+          "localCoverage": 0.75,
+          "localSimilarity": 0.837,
+          "localText": "使徒行传20章7节7日的第1日我们聚会掰饼的时候",
+          "anchorOccurrences": 1,
+          "paragraphSupported": false,
+          "contextUsed": false,
+          "identityAmbiguous": false
+        },
+        "endEvidence": {
+          "verified": false,
+          "coverage": 0.167,
+          "continuousAnchor": false,
+          "substitutionAnchor": false,
+          "timingPrecision": "word",
+          "insideSegment": false,
+          "detachedContext": false,
+          "detachedNumericLabel": false,
+          "localSupported": false,
+          "localCoverage": 0.042,
+          "localSimilarity": 0.08,
+          "localText": "饼的时候保罗因为要次日起行就与他们讲论直讲到半夜",
+          "anchorOccurrences": 0,
+          "paragraphSupported": false,
+          "contextUsed": false,
+          "identityAmbiguous": false
+        }
+      },
+      "paragraphTimingReview": {
+        "transcriptSource": "transcripts/更新心意学教理/59-0.mp3.json",
+        "transcriptSha256": "65b199cd9d29365bc2639666234562c5fea55520395ac5a924a1311c6f467c21",
+        "listenedByAgent": true,
+        "previousStart": 31.42,
+        "previousEnd": 38.48,
+        "start": 31.42,
+        "end": 38.48,
+        "reason": "紧接回答后的经文，试听确认使徒行传20章7节，摘读七日的第一日至我们聚会掰饼。",
+        "additionalEvidence": [
+          {
+            "model": "faster-whisper-small",
+            "windowStart": 27,
+            "windowEnd": 40,
+            "sha256": "c4aae6b77f2296f97ced3ac7d0eee6c4474b4860eb4dd969aa2653ab22d2e723"
+          },
+          {
+            "model": "faster-whisper-small",
+            "windowStart": 4,
+            "windowEnd": 32,
+            "sha256": "e208c2780e2de43dfbcb54c03d53d859830150884c074aa83f1c5580697cea58"
+          }
+        ]
+      }
+    }
+  ],
+  "candidateSource": {
+    "sha256": "8e514789711911aeea7b49f4bf3a14a402ede6bcc3543651fed9b27f4c06b4cc",
+    "type": "existing-proposal"
+  }
+}

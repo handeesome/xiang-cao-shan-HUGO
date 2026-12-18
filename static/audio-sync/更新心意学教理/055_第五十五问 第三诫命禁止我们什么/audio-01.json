@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "model": "faster-whisper-base",
+  "alignmentMethod": "boundary-first-v10-local-edges-context-on-ambiguity",
+  "highlightHeadings": false,
+  "alignmentWarnings": [
+    "unverified start anchor (detached boundary context): target 1: 答：第三诫命禁止我们亵渎与误用凡神藉以彰显自己的任何事物。",
+    "unverified end anchor: target 1: 答：第三诫命禁止我们亵渎与误用凡神藉以彰显自己的任何事物。",
+    "incomplete end (72 trailing chars, coverage 0.000): target 27: 马太福音7:21-23 凡称呼我“主啊，主啊”的人，不能都进天国；惟独遵行我天父旨意的人，才能进",
+    "low confidence (0.452, coverage 0.304): target 27: 马太福音7:21-23 凡称呼我“主啊，主啊”的人，不能都进天国；惟独遵行我天父旨意的人，才能进",
+    "unverified start anchor: target 27: 马太福音7:21-23 凡称呼我“主啊，主啊”的人，不能都进天国；惟独遵行我天父旨意的人，才能进",
+    "unverified end anchor: target 27: 马太福音7:21-23 凡称呼我“主啊，主啊”的人，不能都进天国；惟独遵行我天父旨意的人，才能进",
+    "unmatched (fragment only): target 27: 马太福音7:21-23 凡称呼我“主啊，主啊”的人，不能都进天国；惟独遵行我天父旨意的人，才能进"
+  ],
+  "source": {
+    "page": "更新心意学教理/055_第五十五问 第三诫命禁止我们什么.md",
+    "audio": "55-0.mp3",
+    "sha256": "56fc38055b77727134a194f09af4100dd444d08c02e13b1e613b55a63dca2edb"
+  },
+  "audioDuration": 33.456,
+  "cues": [
+    {
+      "start": 8.06,
+      "end": 17.03,
+      "kind": "paragraph",
+      "targetIndex": 1,
+      "targetText": "答第三诫命禁止我们亵渎与误用凡上帝藉以彰显自己的任何事物",
+      "confidence": 0.677,
+      "quality": {
+        "coverage": 0.786,
+        "coherentCoverage": 0.643,
+        "extraSpeechContext": false,
+        "prefixCoverage": 0.643,
+        "suffixCoverage": 0.929,
+        "unmatchedLeadingChars": 1,
+        "unmatchedTrailingChars": 0,
+        "reviewRequired": true,
+        "verificationBasis": "local-boundaries",
+        "boundaryAdjusted": [],
+        "startVerified": false,
+        "endVerified": false
+      },
+      "paragraphTimingReview": {
+        "transcriptSource": "transcripts/更新心意学教理/55-0.mp3.json",
+        "transcriptSha256": "f099a3c412940dd6d9ff27c5af0ca7e44948c8febcbfffd12614d8b285b272e7",
+        "listenedByAgent": false,
+        "previousStart": 4.88,
+        "previousEnd": 17.14,
+        "start": 8.06,
+        "end": 17.03,
+        "reason": "从答第三诫命禁止我们至自己的任何事物。下一段另报经文出处。",
+        "candidateQuality": {
+          "coverage": 0.786,
+          "coherentCoverage": 0.643,
+          "extraSpeechContext": false,
+          "prefixCoverage": 0.643,
+          "suffixCoverage": 0.929,
+          "unmatchedLeadingChars": 1,
+          "unmatchedTrailingChars": 0,
+          "reviewRequired": true,
+          "verificationBasis": "local-boundaries",
+          "boundaryAdjusted": [],
+          "startVerified": false,
+          "endVerified": false,
+          "startEvidence": {
+            "verified": false,
+            "coverage": 0.667,
+            "continuousAnchor": false,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": true,
+            "detachedNumericLabel": false,
+            "localSupported": false,
+            "localCoverage": 0.75,
+            "localSimilarity": 0.632,
+            "localText": "答第3诫命禁止我们亵渎与误用凡上帝借以彰显自己的",
+            "anchorOccurrences": 1,
+            "paragraphSupported": true,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          },
+          "endEvidence": {
+            "verified": false,
+            "coverage": 1.0,
+            "continuousAnchor": true,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": false,
+            "localCoverage": 0.833,
+            "localSimilarity": 0.69,
+            "localText": "命禁止我们亵渎与误用凡上帝借以彰显自己的任何事物",
+            "anchorOccurrences": 1,
+            "paragraphSupported": true,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "paragraph",
+      "targetIndex": 27,
+      "targetText": "马太福音72123凡称呼我主啊主啊的人不能都进天国惟独遵行我天父旨意的人才能进去当那日必有许多人",
+      "confidence": null,
+      "quality": {
+        "reviewRequired": true,
+        "verificationBasis": "missing-from-first-candidate",
+        "startVerified": false,
+        "endVerified": false
+      },
+      "start": 18.12,
+      "end": 31.15,
+      "paragraphTimingReview": {
+        "transcriptSource": "transcripts/更新心意学教理/55-0.mp3.json",
+        "transcriptSha256": "f099a3c412940dd6d9ff27c5af0ca7e44948c8febcbfffd12614d8b285b272e7",
+        "listenedByAgent": false,
+        "previousStart": null,
+        "previousEnd": null,
+        "start": 18.12,
+        "end": 31.15,
+        "reason": "紧接回答后的经文，摘读马太福音7章21节，凡称呼我主啊主啊至才能进去。"
+      }
+    }
+  ],
+  "candidateSource": {
+    "sha256": "c275ee42ee03033e820d8de7f29a1ce41c891aa37dba1da1bae72057c80e9484",
+    "type": "existing-proposal"
+  }
+}

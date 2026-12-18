@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "model": "faster-whisper-base",
+  "alignmentMethod": "boundary-first-v10-local-edges-context-on-ambiguity",
+  "highlightHeadings": false,
+  "alignmentWarnings": [
+    "unverified start anchor (detached boundary context): target 1: 答：第一诫命的“除了我以外”（原文：“在我面前”），这话教导我们，鉴察万物的神，留心注意并且十分",
+    "incomplete start (4 leading chars, coverage 0.750): target 13: 以赛亚书42:8 我是耶和华，这是我的名。我必不将我的荣耀归给假神，也不将我的称赞归给雕刻的偶像",
+    "unverified start anchor: target 13: 以赛亚书42:8 我是耶和华，这是我的名。我必不将我的荣耀归给假神，也不将我的称赞归给雕刻的偶像"
+  ],
+  "source": {
+    "page": "更新心意学教理/048_第四十八问 第一诫命的“除了我以外”此话特别教导我们什么.md",
+    "audio": "48-0.mp3",
+    "sha256": "b557759c4c0abf79b94bda37b83b1a8000b189bc351a60b1ca255a72f140fecc"
+  },
+  "audioDuration": 47.448,
+  "cues": [
+    {
+      "start": 13.18,
+      "end": 27.38,
+      "kind": "paragraph",
+      "targetIndex": 1,
+      "targetText": "答第一诫命的除了我以外原文在我面前这话教导我们鉴察万物的上帝留心注意并且十分憎恶另有别上帝的罪",
+      "confidence": 0.655,
+      "quality": {
+        "coverage": 0.75,
+        "coherentCoverage": 0.583,
+        "extraSpeechContext": false,
+        "prefixCoverage": 0.65,
+        "suffixCoverage": 0.85,
+        "unmatchedLeadingChars": 1,
+        "unmatchedTrailingChars": 0,
+        "reviewRequired": true,
+        "verificationBasis": "local-boundaries",
+        "boundaryAdjusted": [],
+        "startVerified": false,
+        "endVerified": false
+      },
+      "paragraphTimingReview": {
+        "transcriptSource": "transcripts/更新心意学教理/48-0.mp3.json",
+        "transcriptSha256": "8708704579430fc9352f175363be3be8dc5b9c649a89575a5097ec4998b91786",
+        "listenedByAgent": true,
+        "previousStart": 6.82,
+        "previousEnd": 27.52,
+        "start": 13.18,
+        "end": 27.38,
+        "reason": "试听确认问句末尾我们什么之后才说答，第二次除了我以外至另有别神的罪。下一段另报经文出处。",
+        "additionalEvidence": [
+          {
+            "model": "faster-whisper-small",
+            "windowStart": 10,
+            "windowEnd": 21,
+            "sha256": "9bd04a705842922f8554971e158bbf3353134e9e07f81d2753cfd8146b83814f"
+          }
+        ],
+        "candidateQuality": {
+          "coverage": 0.75,
+          "coherentCoverage": 0.583,
+          "extraSpeechContext": false,
+          "prefixCoverage": 0.65,
+          "suffixCoverage": 0.85,
+          "unmatchedLeadingChars": 1,
+          "unmatchedTrailingChars": 0,
+          "reviewRequired": true,
+          "verificationBasis": "local-boundaries",
+          "boundaryAdjusted": [],
+          "startVerified": false,
+          "endVerified": true,
+          "startEvidence": {
+            "verified": false,
+            "coverage": 0.75,
+            "continuousAnchor": false,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": true,
+            "detachedNumericLabel": false,
+            "localSupported": false,
+            "localCoverage": 0.625,
+            "localSimilarity": 0.492,
+            "localText": "答第1诫命的除了我以外原文在我面前这话教导我们鉴",
+            "anchorOccurrences": 0,
+            "paragraphSupported": true,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          },
+          "endEvidence": {
+            "verified": true,
+            "coverage": 0.833,
+            "continuousAnchor": true,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": true,
+            "localCoverage": 0.875,
+            "localSimilarity": 0.875,
+            "localText": "察万物的上帝留心注意并且10分憎恶另有别上帝的罪",
+            "anchorOccurrences": 1,
+            "paragraphSupported": true,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          }
+        }
+      }
+    },
+    {
+      "start": 28.92,
+      "end": 44.75,
+      "kind": "paragraph",
+      "targetIndex": 13,
+      "targetText": "以赛亚书428我是耶和华这是我的名我必不将我的荣耀归给假上帝也不将我的称赞归给雕刻的偶像",
+      "confidence": 0.901,
+      "quality": {
+        "coverage": 0.891,
+        "coherentCoverage": 0.891,
+        "extraSpeechContext": false,
+        "prefixCoverage": 0.75,
+        "suffixCoverage": 1.0,
+        "unmatchedLeadingChars": 4,
+        "unmatchedTrailingChars": 0,
+        "reviewRequired": true,
+        "verificationBasis": "local-boundaries",
+        "boundaryAdjusted": [
+          "start substitution"
+        ],
+        "startVerified": false,
+        "endVerified": false
+      },
+      "paragraphTimingReview": {
+        "transcriptSource": "transcripts/更新心意学教理/48-0.mp3.json",
+        "transcriptSha256": "8708704579430fc9352f175363be3be8dc5b9c649a89575a5097ec4998b91786",
+        "listenedByAgent": false,
+        "previousStart": 28.56,
+        "previousEnd": 44.74,
+        "start": 28.92,
+        "end": 44.75,
+        "reason": "紧接回答后的经文，以赛亚书42章8节，从我是耶和华至雕刻的偶像。",
+        "additionalEvidence": [
+          {
+            "model": "faster-whisper-small",
+            "windowStart": 10,
+            "windowEnd": 21,
+            "sha256": "9bd04a705842922f8554971e158bbf3353134e9e07f81d2753cfd8146b83814f"
+          }
+        ],
+        "candidateQuality": {
+          "coverage": 0.891,
+          "coherentCoverage": 0.891,
+          "extraSpeechContext": false,
+          "prefixCoverage": 0.75,
+          "suffixCoverage": 1.0,
+          "unmatchedLeadingChars": 4,
+          "unmatchedTrailingChars": 0,
+          "reviewRequired": true,
+          "verificationBasis": "local-boundaries",
+          "boundaryAdjusted": [
+            "start substitution"
+          ],
+          "startVerified": false,
+          "endVerified": true,
+          "startEvidence": {
+            "verified": false,
+            "coverage": 0.583,
+            "continuousAnchor": false,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": true,
+            "localCoverage": 0.792,
+            "localSimilarity": 0.864,
+            "localText": "以赛亚书42章8节我是耶和华这是我的名我必不将我",
+            "anchorOccurrences": 1,
+            "paragraphSupported": true,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          },
+          "endEvidence": {
+            "verified": true,
+            "coverage": 1.0,
+            "continuousAnchor": true,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": true,
+            "localCoverage": 1.0,
+            "localSimilarity": 1.0,
+            "localText": "将我的荣耀归给假上帝也不将我的称赞归给雕刻的偶像",
+            "anchorOccurrences": 1,
+            "paragraphSupported": true,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          }
+        }
+      }
+    }
+  ],
+  "candidateSource": {
+    "sha256": "db590d3a92611d2f195a7afbff8f7f9bf08d703f9b4c2957f652457bb7ed4b3e",
+    "type": "existing-proposal"
+  }
+}

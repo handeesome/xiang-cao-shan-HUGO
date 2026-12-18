@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "model": "faster-whisper-base",
+  "alignmentMethod": "boundary-first-v10-local-edges-context-on-ambiguity",
+  "highlightHeadings": false,
+  "alignmentWarnings": [
+    "incomplete end (14 trailing chars, coverage 0.200): target 1: 答：遵守安息日为圣，当天整日有圣洁的安息，连其他六日中合乎神律法的世务、工作和娱乐，也要停止；除",
+    "low confidence (0.509, coverage 0.373): target 1: 答：遵守安息日为圣，当天整日有圣洁的安息，连其他六日中合乎神律法的世务、工作和娱乐，也要停止；除",
+    "unverified start anchor: target 1: 答：遵守安息日为圣，当天整日有圣洁的安息，连其他六日中合乎神律法的世务、工作和娱乐，也要停止；除",
+    "unverified end anchor: target 1: 答：遵守安息日为圣，当天整日有圣洁的安息，连其他六日中合乎神律法的世务、工作和娱乐，也要停止；除",
+    "unmatched (fragment only): target 1: 答：遵守安息日为圣，当天整日有圣洁的安息，连其他六日中合乎神律法的世务、工作和娱乐，也要停止；除",
+    "incomplete end (283 trailing chars, coverage 0.000): target 21: 诗篇92:1-15 称谢耶和华，歌颂祢至高者的名！用十弦的乐器和瑟，用琴弹幽雅的声音。早晨传扬祢",
+    "low confidence (0.098, coverage 0.052): target 21: 诗篇92:1-15 称谢耶和华，歌颂祢至高者的名！用十弦的乐器和瑟，用琴弹幽雅的声音。早晨传扬祢",
+    "unverified start anchor: target 21: 诗篇92:1-15 称谢耶和华，歌颂祢至高者的名！用十弦的乐器和瑟，用琴弹幽雅的声音。早晨传扬祢",
+    "unverified end anchor: target 21: 诗篇92:1-15 称谢耶和华，歌颂祢至高者的名！用十弦的乐器和瑟，用琴弹幽雅的声音。早晨传扬祢",
+    "unmatched (fragment only): target 21: 诗篇92:1-15 称谢耶和华，歌颂祢至高者的名！用十弦的乐器和瑟，用琴弹幽雅的声音。早晨传扬祢"
+  ],
+  "source": {
+    "page": "更新心意学教理/060_第六十问 应当如何遵守安息日为圣.md",
+    "audio": "60-0.mp3",
+    "sha256": "0429af4c17529af79dfc22a8243bbb70878f0fc3454fba685c674eabba7c05d9"
+  },
+  "audioDuration": 31.248,
+  "cues": [
+    {
+      "kind": "paragraph",
+      "targetIndex": 1,
+      "targetText": "答遵守安息日为圣当天整日有圣洁的安息连其他六日中合乎上帝律法的世务工作和娱乐也要停止除了用全部时",
+      "confidence": null,
+      "quality": {
+        "reviewRequired": true,
+        "verificationBasis": "missing-from-first-candidate",
+        "startVerified": false,
+        "endVerified": false
+      },
+      "start": 7.95,
+      "end": 20.12,
+      "paragraphTimingReview": {
+        "transcriptSource": "transcripts/更新心意学教理/60-0.mp3.json",
+        "transcriptSha256": "d6daf997d1edddf83336835b884e388415cdfdd8133b0e8c4422ac3f5c4688c9",
+        "listenedByAgent": true,
+        "previousStart": null,
+        "previousEnd": null,
+        "start": 7.95,
+        "end": 20.12,
+        "reason": "从答遵守安息日为圣至公众与私下敬拜神，回答有节略。下一段另报经文出处。"
+      }
+    },
+    {
+      "kind": "paragraph",
+      "targetIndex": 21,
+      "targetText": "诗篇92115称谢耶和华歌颂祢至高者的名用十弦的乐器和瑟用琴弹幽雅的声音早晨传扬祢的慈爱每夜传扬",
+      "confidence": null,
+      "quality": {
+        "reviewRequired": true,
+        "verificationBasis": "missing-from-first-candidate",
+        "startVerified": false,
+        "endVerified": false
+      },
+      "start": 21.28,
+      "end": 28.62,
+      "paragraphTimingReview": {
+        "transcriptSource": "transcripts/更新心意学教理/60-0.mp3.json",
+        "transcriptSha256": "d6daf997d1edddf83336835b884e388415cdfdd8133b0e8c4422ac3f5c4688c9",
+        "listenedByAgent": true,
+        "previousStart": null,
+        "previousEnd": null,
+        "start": 21.28,
+        "end": 28.62,
+        "reason": "紧接回答后的经文，试听确认只读诗篇92篇1节，称谢耶和华至至高者的名。"
+      }
+    }
+  ],
+  "candidateSource": {
+    "sha256": "b64b6b8ab2c279d9a9e681b2ed7f48632de56791fe6e946cf27f840697beba0f",
+    "type": "existing-proposal"
+  }
+}

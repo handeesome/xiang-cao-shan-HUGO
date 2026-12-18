@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "model": "faster-whisper-base",
+  "alignmentMethod": "boundary-first-v10-local-edges-context-on-ambiguity",
+  "highlightHeadings": false,
+  "alignmentWarnings": [
+    "incomplete end (0 trailing chars, coverage 0.500): target 1: 答：道德律是总括在十诫里面。",
+    "unverified start anchor: target 1: 答：道德律是总括在十诫里面。",
+    "unverified end anchor: target 1: 答：道德律是总括在十诫里面。",
+    "incomplete start (2 leading chars, coverage 0.364): target 28: 约翰福音14:15 你们若爱我，就必遵守我的命令。",
+    "unverified start anchor: target 28: 约翰福音14:15 你们若爱我，就必遵守我的命令。",
+    "unverified end anchor: target 28: 约翰福音14:15 你们若爱我，就必遵守我的命令。"
+  ],
+  "source": {
+    "page": "更新心意学教理/041_第四十一问 道德律是总括在什么里面.md",
+    "audio": "41-0.mp3",
+    "sha256": "cc4d2583efa71bd7da7e25c73c0270fd7ae8ec6a265076ab7c5959f602b42d96"
+  },
+  "audioDuration": 24.264,
+  "cues": [
+    {
+      "start": 9.19,
+      "end": 13.77,
+      "kind": "paragraph",
+      "targetIndex": 1,
+      "targetText": "答道德律是总括在十诫里面",
+      "confidence": 0.64,
+      "quality": {
+        "coverage": 0.615,
+        "coherentCoverage": 0.385,
+        "extraSpeechContext": false,
+        "prefixCoverage": 0.833,
+        "suffixCoverage": 0.5,
+        "unmatchedLeadingChars": 0,
+        "unmatchedTrailingChars": 0,
+        "reviewRequired": true,
+        "verificationBasis": "local-boundaries",
+        "boundaryAdjusted": [],
+        "startVerified": false,
+        "endVerified": false
+      },
+      "paragraphTimingReview": {
+        "transcriptSource": "transcripts/更新心意学教理/41-0.mp3.json",
+        "transcriptSha256": "ae07a3dc9df19ab4e42f0280743228b13e074257aba7485f2ae7d3116706b9c5",
+        "listenedByAgent": false,
+        "previousStart": 9.37,
+        "previousEnd": 14.47,
+        "start": 9.19,
+        "end": 13.77,
+        "reason": "从答道德律总括至十诫里面。下一段另报经文出处。",
+        "candidateQuality": {
+          "coverage": 0.615,
+          "coherentCoverage": 0.385,
+          "extraSpeechContext": false,
+          "prefixCoverage": 0.833,
+          "suffixCoverage": 0.5,
+          "unmatchedLeadingChars": 0,
+          "unmatchedTrailingChars": 0,
+          "reviewRequired": true,
+          "verificationBasis": "local-boundaries",
+          "boundaryAdjusted": [],
+          "startVerified": false,
+          "endVerified": false,
+          "startEvidence": {
+            "verified": false,
+            "coverage": 0.583,
+            "continuousAnchor": true,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": false,
+            "localCoverage": 0.615,
+            "localSimilarity": 0.64,
+            "localText": "答道德律是总括在10诫里面",
+            "anchorOccurrences": 0,
+            "paragraphSupported": true,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          },
+          "endEvidence": {
+            "verified": false,
+            "coverage": 0.583,
+            "continuousAnchor": false,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": false,
+            "localCoverage": 0.615,
+            "localSimilarity": 0.64,
+            "localText": "答道德律是总括在10诫里面",
+            "anchorOccurrences": 0,
+            "paragraphSupported": true,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          }
+        }
+      }
+    },
+    {
+      "start": 14.77,
+      "end": 21.13,
+      "kind": "paragraph",
+      "targetIndex": 28,
+      "targetText": "约翰福音1415你们若爱我就必遵守我的命令",
+      "confidence": 0.727,
+      "quality": {
+        "coverage": 0.696,
+        "coherentCoverage": 0.565,
+        "extraSpeechContext": false,
+        "prefixCoverage": 0.364,
+        "suffixCoverage": 1.0,
+        "unmatchedLeadingChars": 2,
+        "unmatchedTrailingChars": 0,
+        "reviewRequired": true,
+        "verificationBasis": "local-boundaries",
+        "boundaryAdjusted": [
+          "start substitution"
+        ],
+        "startVerified": false,
+        "endVerified": false,
+        "endEvidence": {
+          "verified": false,
+          "coverage": 1.0,
+          "continuousAnchor": true,
+          "substitutionAnchor": false,
+          "timingPrecision": "word",
+          "insideSegment": false,
+          "detachedContext": false,
+          "detachedNumericLabel": false,
+          "localSupported": false,
+          "localCoverage": 0.696,
+          "localSimilarity": 0.744,
+          "localText": "约翰福音14章15节你们若爱我就必遵守我的命令",
+          "anchorOccurrences": 1,
+          "paragraphSupported": true,
+          "contextUsed": false,
+          "identityAmbiguous": false
+        }
+      },
+      "paragraphTimingReview": {
+        "transcriptSource": "transcripts/更新心意学教理/41-0.mp3.json",
+        "transcriptSha256": "ae07a3dc9df19ab4e42f0280743228b13e074257aba7485f2ae7d3116706b9c5",
+        "listenedByAgent": false,
+        "previousStart": 14.71,
+        "previousEnd": 21.13,
+        "start": 14.77,
+        "end": 21.13,
+        "reason": "紧接回答后的经文，约翰福音14章15节，从你们若爱我至遵守我的命令。",
+        "candidateQuality": {
+          "coverage": 0.696,
+          "coherentCoverage": 0.565,
+          "extraSpeechContext": false,
+          "prefixCoverage": 0.364,
+          "suffixCoverage": 1.0,
+          "unmatchedLeadingChars": 2,
+          "unmatchedTrailingChars": 0,
+          "reviewRequired": true,
+          "verificationBasis": "local-boundaries",
+          "boundaryAdjusted": [
+            "start substitution"
+          ],
+          "startVerified": false,
+          "endVerified": false,
+          "startEvidence": {
+            "verified": false,
+            "coverage": 0.417,
+            "continuousAnchor": false,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": false,
+            "localCoverage": 0.696,
+            "localSimilarity": 0.744,
+            "localText": "约翰福音14章15节你们若爱我就必遵守我的命令",
+            "anchorOccurrences": 1,
+            "paragraphSupported": true,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          },
+          "endEvidence": {
+            "verified": false,
+            "coverage": 1.0,
+            "continuousAnchor": true,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": false,
+            "localCoverage": 0.696,
+            "localSimilarity": 0.744,
+            "localText": "约翰福音14章15节你们若爱我就必遵守我的命令",
+            "anchorOccurrences": 1,
+            "paragraphSupported": true,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          }
+        }
+      }
+    }
+  ],
+  "candidateSource": {
+    "sha256": "055211f580c3ef81193b4afb78ba849d9238ac826aadb750e506f147594afe09",
+    "type": "existing-proposal"
+  }
+}

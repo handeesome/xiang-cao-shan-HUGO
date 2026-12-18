@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "model": "faster-whisper-base",
+  "alignmentMethod": "boundary-first-v10-local-edges-context-on-ambiguity",
+  "highlightHeadings": false,
+  "alignmentWarnings": [
+    "unverified start anchor: target 1: 答：十诫的序言教导我们：因为耶和华是主、是我们的神、是我们的救赎主，所以我们应当遵守祂一切的诫命",
+    "incomplete start (84 leading chars, coverage 0.000): target 22: 提多书2:11-14 因为神救众人的恩典已经显明出来，教训我们除去不敬虔的心和世俗的情欲，在今世",
+    "low confidence (0.408, coverage 0.263): target 22: 提多书2:11-14 因为神救众人的恩典已经显明出来，教训我们除去不敬虔的心和世俗的情欲，在今世",
+    "unverified start anchor: target 22: 提多书2:11-14 因为神救众人的恩典已经显明出来，教训我们除去不敬虔的心和世俗的情欲，在今世"
+  ],
+  "source": {
+    "page": "更新心意学教理/044_第四十四问 十诫的序言教导我们什么.md",
+    "audio": "44-0.mp3",
+    "sha256": "97db2249d03a52ca572aeec600139193f4f104efc3275bea5ebfe257fd9fdf3e"
+  },
+  "audioDuration": 42.648,
+  "cues": [
+    {
+      "start": 9.87,
+      "end": 23.9,
+      "kind": "paragraph",
+      "targetIndex": 1,
+      "targetText": "答十诫的序言教导我们因为耶和华是主是我们的上帝是我们的救赎主所以我们应当遵守祂一切的诫命",
+      "confidence": 0.864,
+      "quality": {
+        "coverage": 0.844,
+        "coherentCoverage": 0.778,
+        "extraSpeechContext": false,
+        "prefixCoverage": 0.7,
+        "suffixCoverage": 0.95,
+        "unmatchedLeadingChars": 0,
+        "unmatchedTrailingChars": 0,
+        "reviewRequired": true,
+        "verificationBasis": "local-boundaries",
+        "boundaryAdjusted": [],
+        "startVerified": false,
+        "endVerified": false
+      },
+      "paragraphTimingReview": {
+        "transcriptSource": "transcripts/更新心意学教理/44-0.mp3.json",
+        "transcriptSha256": "b94a51915518f5257fad1b306458095c66bd0748b7260262b39ee71c280faaf9",
+        "listenedByAgent": false,
+        "previousStart": 9.68,
+        "previousEnd": 23.92,
+        "start": 9.87,
+        "end": 23.9,
+        "reason": "从答十诫的序言教导我们至遵守祂一切的诫命。下一段另报经文出处。",
+        "candidateQuality": {
+          "coverage": 0.844,
+          "coherentCoverage": 0.778,
+          "extraSpeechContext": false,
+          "prefixCoverage": 0.7,
+          "suffixCoverage": 0.95,
+          "unmatchedLeadingChars": 0,
+          "unmatchedTrailingChars": 0,
+          "reviewRequired": true,
+          "verificationBasis": "local-boundaries",
+          "boundaryAdjusted": [],
+          "startVerified": false,
+          "endVerified": true,
+          "startEvidence": {
+            "verified": false,
+            "coverage": 0.667,
+            "continuousAnchor": false,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": true,
+            "localCoverage": 0.75,
+            "localSimilarity": 0.783,
+            "localText": "答10诫的序言教导我们因为耶和华是主是我们的上帝",
+            "anchorOccurrences": 1,
+            "paragraphSupported": true,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          },
+          "endEvidence": {
+            "verified": true,
+            "coverage": 0.917,
+            "continuousAnchor": true,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": true,
+            "localCoverage": 0.958,
+            "localSimilarity": 0.958,
+            "localText": "的上帝是我们的救赎主所以我们应当遵守他1切的诫命",
+            "anchorOccurrences": 1,
+            "paragraphSupported": true,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          }
+        }
+      }
+    },
+    {
+      "start": 25.31,
+      "end": 39.8,
+      "kind": "paragraph",
+      "targetIndex": 22,
+      "targetText": "提多书21114因为上帝救众人的恩典已经显明出来教训我们除去不敬虔的心和世俗的情欲在今世自守公义",
+      "confidence": 0.408,
+      "quality": {
+        "coverage": 0.263,
+        "coherentCoverage": 0.263,
+        "extraSpeechContext": false,
+        "prefixCoverage": 0.0,
+        "suffixCoverage": 0.9,
+        "unmatchedLeadingChars": 84,
+        "unmatchedTrailingChars": 0,
+        "reviewRequired": true,
+        "verificationBasis": "local-boundaries",
+        "boundaryAdjusted": [
+          "discarded detached start matches"
+        ],
+        "startVerified": false,
+        "endVerified": true,
+        "endEvidence": {
+          "verified": true,
+          "coverage": 1.0,
+          "continuousAnchor": true,
+          "substitutionAnchor": false,
+          "timingPrecision": "word",
+          "insideSegment": false,
+          "detachedContext": false,
+          "detachedNumericLabel": false,
+          "localSupported": true,
+          "localCoverage": 0.917,
+          "localSimilarity": 0.917,
+          "localText": "我们脱离1切罪恶又洁净我们特作自己的子民热心为善",
+          "anchorOccurrences": 1,
+          "paragraphSupported": false,
+          "contextUsed": false,
+          "identityAmbiguous": false
+        }
+      },
+      "paragraphTimingReview": {
+        "transcriptSource": "transcripts/更新心意学教理/44-0.mp3.json",
+        "transcriptSha256": "b94a51915518f5257fad1b306458095c66bd0748b7260262b39ee71c280faaf9",
+        "listenedByAgent": false,
+        "previousStart": 27.88,
+        "previousEnd": 39.8,
+        "start": 25.31,
+        "end": 39.8,
+        "reason": "紧接回答后的经文，摘读提多书2章14节，从祂为我们舍了自己至热心为善。",
+        "candidateQuality": {
+          "coverage": 0.263,
+          "coherentCoverage": 0.263,
+          "extraSpeechContext": false,
+          "prefixCoverage": 0.0,
+          "suffixCoverage": 0.9,
+          "unmatchedLeadingChars": 84,
+          "unmatchedTrailingChars": 0,
+          "reviewRequired": true,
+          "verificationBasis": "local-boundaries",
+          "boundaryAdjusted": [
+            "discarded detached start matches"
+          ],
+          "startVerified": false,
+          "endVerified": true,
+          "startEvidence": {
+            "verified": false,
+            "coverage": 0.083,
+            "continuousAnchor": false,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": false,
+            "localCoverage": 0.083,
+            "localSimilarity": 0.093,
+            "localText": "提多书2章11到14节因为上帝救众人的恩典已经显",
+            "anchorOccurrences": 0,
+            "paragraphSupported": false,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          },
+          "endEvidence": {
+            "verified": true,
+            "coverage": 1.0,
+            "continuousAnchor": true,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": true,
+            "localCoverage": 0.917,
+            "localSimilarity": 0.917,
+            "localText": "我们脱离1切罪恶又洁净我们特作自己的子民热心为善",
+            "anchorOccurrences": 1,
+            "paragraphSupported": false,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          }
+        }
+      }
+    }
+  ],
+  "candidateSource": {
+    "sha256": "da01a014f3c2c3a966f419a2ebd7d19dc86b860fcc1aa6b3d77c8250b6e3c5c0",
+    "type": "existing-proposal"
+  }
+}

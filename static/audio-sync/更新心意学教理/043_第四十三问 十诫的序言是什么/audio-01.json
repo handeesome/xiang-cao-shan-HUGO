@@ -1,0 +1,194 @@
+{
+  "version": 1,
+  "model": "faster-whisper-base",
+  "alignmentMethod": "boundary-first-v10-local-edges-context-on-ambiguity",
+  "highlightHeadings": false,
+  "alignmentWarnings": [
+    "unverified start anchor: target 1: 答：十诫的序言是：“我是耶和华你的神，曾将你从埃及地为奴之家领出来。”",
+    "incomplete start (53 leading chars, coverage 0.000): target 10: 出埃及记15:1-2 那时，摩西和以色列人向耶和华唱歌说：“我要向耶和华歌唱，因祂大大战胜，将马",
+    "low confidence (0.556, coverage 0.398): target 10: 出埃及记15:1-2 那时，摩西和以色列人向耶和华唱歌说：“我要向耶和华歌唱，因祂大大战胜，将马",
+    "unverified start anchor: target 10: 出埃及记15:1-2 那时，摩西和以色列人向耶和华唱歌说：“我要向耶和华歌唱，因祂大大战胜，将马"
+  ],
+  "source": {
+    "page": "更新心意学教理/043_第四十三问 十诫的序言是什么.md",
+    "audio": "43-0.mp3",
+    "sha256": "ce8fc63dd709dfae3c773e6c2fdafa19ffd51de56f21e40313e52df5e139d32f"
+  },
+  "audioDuration": 34.597,
+  "cues": [
+    {
+      "start": 4.95,
+      "end": 13.85,
+      "kind": "paragraph",
+      "targetIndex": 1,
+      "targetText": "答十诫的序言是我是耶和华你的上帝曾将你从埃及地为奴之家领出来",
+      "confidence": 0.82,
+      "quality": {
+        "coverage": 0.806,
+        "coherentCoverage": 0.774,
+        "extraSpeechContext": false,
+        "prefixCoverage": 0.667,
+        "suffixCoverage": 0.933,
+        "unmatchedLeadingChars": 0,
+        "unmatchedTrailingChars": 0,
+        "reviewRequired": true,
+        "verificationBasis": "local-boundaries",
+        "boundaryAdjusted": [],
+        "startVerified": false,
+        "endVerified": false
+      },
+      "paragraphTimingReview": {
+        "transcriptSource": "transcripts/更新心意学教理/43-0.mp3.json",
+        "transcriptSha256": "2e7b55c85a26f515902c9e5685411c1aab00610949c53a60a19014e439db3980",
+        "listenedByAgent": false,
+        "previousStart": 4.72,
+        "previousEnd": 13.84,
+        "start": 4.95,
+        "end": 13.85,
+        "reason": "从答十诫的序言至为奴之家领出来。下一段另报经文出处。",
+        "candidateQuality": {
+          "coverage": 0.806,
+          "coherentCoverage": 0.774,
+          "extraSpeechContext": false,
+          "prefixCoverage": 0.667,
+          "suffixCoverage": 0.933,
+          "unmatchedLeadingChars": 0,
+          "unmatchedTrailingChars": 0,
+          "reviewRequired": true,
+          "verificationBasis": "local-boundaries",
+          "boundaryAdjusted": [],
+          "startVerified": false,
+          "endVerified": true,
+          "startEvidence": {
+            "verified": false,
+            "coverage": 0.583,
+            "continuousAnchor": false,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": true,
+            "localCoverage": 0.75,
+            "localSimilarity": 0.783,
+            "localText": "答10诫的序言是我是耶和华你的上帝曾将你从埃及地",
+            "anchorOccurrences": 1,
+            "paragraphSupported": true,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          },
+          "endEvidence": {
+            "verified": true,
+            "coverage": 0.917,
+            "continuousAnchor": true,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": true,
+            "localCoverage": 0.875,
+            "localSimilarity": 0.875,
+            "localText": "是我是耶和华你的上帝曾将你从埃及地为奴之家领出来",
+            "anchorOccurrences": 1,
+            "paragraphSupported": true,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          }
+        }
+      }
+    },
+    {
+      "start": 14.87,
+      "end": 30.81,
+      "kind": "paragraph",
+      "targetIndex": 10,
+      "targetText": "出埃及记1512那时摩西和以色列人向耶和华唱歌说我要向耶和华歌唱因祂大大战胜将马和骑马的投在海中",
+      "confidence": 0.556,
+      "quality": {
+        "coverage": 0.398,
+        "coherentCoverage": 0.398,
+        "extraSpeechContext": false,
+        "prefixCoverage": 0.0,
+        "suffixCoverage": 0.95,
+        "unmatchedLeadingChars": 53,
+        "unmatchedTrailingChars": 1,
+        "reviewRequired": true,
+        "verificationBasis": "local-boundaries",
+        "boundaryAdjusted": [
+          "discarded detached start matches",
+          "end substitution"
+        ],
+        "startVerified": false,
+        "endVerified": false
+      },
+      "paragraphTimingReview": {
+        "transcriptSource": "transcripts/更新心意学教理/43-0.mp3.json",
+        "transcriptSha256": "2e7b55c85a26f515902c9e5685411c1aab00610949c53a60a19014e439db3980",
+        "listenedByAgent": false,
+        "previousStart": 18.22,
+        "previousEnd": 30.86,
+        "start": 14.87,
+        "end": 30.81,
+        "reason": "紧接回答后的经文，摘读出埃及记15章2节，从耶和华是我的力量至我要尊崇祂。",
+        "candidateQuality": {
+          "coverage": 0.398,
+          "coherentCoverage": 0.398,
+          "extraSpeechContext": false,
+          "prefixCoverage": 0.0,
+          "suffixCoverage": 0.95,
+          "unmatchedLeadingChars": 53,
+          "unmatchedTrailingChars": 1,
+          "reviewRequired": true,
+          "verificationBasis": "local-boundaries",
+          "boundaryAdjusted": [
+            "discarded detached start matches",
+            "end substitution"
+          ],
+          "startVerified": false,
+          "endVerified": true,
+          "startEvidence": {
+            "verified": false,
+            "coverage": 0.0,
+            "continuousAnchor": false,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": false,
+            "localCoverage": 0.042,
+            "localSimilarity": 0.08,
+            "localText": "出埃及记15章1到2节那时摩西和以色列人向耶和华",
+            "anchorOccurrences": 0,
+            "paragraphSupported": false,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          },
+          "endEvidence": {
+            "verified": true,
+            "coverage": 0.917,
+            "continuousAnchor": true,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": true,
+            "localCoverage": 0.958,
+            "localSimilarity": 0.979,
+            "localText": "救这是我的上帝我要赞美他是我父亲的上帝我要尊崇他",
+            "anchorOccurrences": 1,
+            "paragraphSupported": false,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          }
+        }
+      }
+    }
+  ],
+  "candidateSource": {
+    "sha256": "03319e1f394dba77b7931feef28de1a718988edf840b2917a30de9ee736f3c66",
+    "type": "existing-proposal"
+  }
+}

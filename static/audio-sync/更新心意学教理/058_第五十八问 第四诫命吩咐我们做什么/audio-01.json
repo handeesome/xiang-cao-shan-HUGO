@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "model": "faster-whisper-base",
+  "alignmentMethod": "boundary-first-v10-local-edges-context-on-ambiguity",
+  "highlightHeadings": false,
+  "alignmentWarnings": [
+    "unverified start anchor: target 1: 答：第四诫命吩咐我们：将神在圣道中所分别出来的时间，向祂谨守为圣；特别是七日中的一整日，向祂守为",
+    "incomplete start (0 leading chars, coverage 0.350): target 8: 马太福音11:27-29 一切所有的，都是我父交付我的。除了父，没有人知道子；除了子和子所愿意指",
+    "incomplete end (32 trailing chars, coverage 0.000): target 8: 马太福音11:27-29 一切所有的，都是我父交付我的。除了父，没有人知道子；除了子和子所愿意指",
+    "low confidence (0.348, coverage 0.226): target 8: 马太福音11:27-29 一切所有的，都是我父交付我的。除了父，没有人知道子；除了子和子所愿意指",
+    "unverified start anchor: target 8: 马太福音11:27-29 一切所有的，都是我父交付我的。除了父，没有人知道子；除了子和子所愿意指",
+    "unverified end anchor: target 8: 马太福音11:27-29 一切所有的，都是我父交付我的。除了父，没有人知道子；除了子和子所愿意指",
+    "unmatched (fragment only): target 8: 马太福音11:27-29 一切所有的，都是我父交付我的。除了父，没有人知道子；除了子和子所愿意指"
+  ],
+  "source": {
+    "page": "更新心意学教理/058_第五十八问 第四诫命吩咐我们做什么.md",
+    "audio": "58-0.mp3",
+    "sha256": "96a41ae9a71860c3d521ce5a94842487ba1d45ae19ec143d7942b9c842dd0364"
+  },
+  "audioDuration": 39.048,
+  "cues": [
+    {
+      "start": 7.36,
+      "end": 24.28,
+      "kind": "paragraph",
+      "targetIndex": 1,
+      "targetText": "答第四诫命吩咐我们将上帝在圣道中所分别出来的时间向祂谨守为圣特别是七日中的一整日向祂守为圣安息日",
+      "confidence": 0.896,
+      "quality": {
+        "coverage": 0.896,
+        "coherentCoverage": 0.792,
+        "extraSpeechContext": false,
+        "prefixCoverage": 0.85,
+        "suffixCoverage": 0.95,
+        "unmatchedLeadingChars": 0,
+        "unmatchedTrailingChars": 0,
+        "reviewRequired": true,
+        "verificationBasis": "local-boundaries",
+        "boundaryAdjusted": [],
+        "startVerified": false,
+        "endVerified": false
+      },
+      "paragraphTimingReview": {
+        "transcriptSource": "transcripts/更新心意学教理/58-0.mp3.json",
+        "transcriptSha256": "c8c230a5dbd3185b7cc289fbfc8bb1b342af101026342235b6e467ef7b1e5f41",
+        "listenedByAgent": false,
+        "previousStart": 7.75,
+        "previousEnd": 24.35,
+        "start": 7.36,
+        "end": 24.28,
+        "reason": "从答第四诫命吩咐我们至守为圣安息日。下一段另报经文出处。",
+        "candidateQuality": {
+          "coverage": 0.896,
+          "coherentCoverage": 0.792,
+          "extraSpeechContext": false,
+          "prefixCoverage": 0.85,
+          "suffixCoverage": 0.95,
+          "unmatchedLeadingChars": 0,
+          "unmatchedTrailingChars": 0,
+          "reviewRequired": true,
+          "verificationBasis": "local-boundaries",
+          "boundaryAdjusted": [],
+          "startVerified": false,
+          "endVerified": true,
+          "startEvidence": {
+            "verified": false,
+            "coverage": 0.75,
+            "continuousAnchor": false,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": true,
+            "localCoverage": 0.875,
+            "localSimilarity": 0.875,
+            "localText": "答第4诫命吩咐我们将上帝在圣道中所分别出来的时间",
+            "anchorOccurrences": 1,
+            "paragraphSupported": true,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          },
+          "endEvidence": {
+            "verified": true,
+            "coverage": 0.917,
+            "continuousAnchor": true,
+            "substitutionAnchor": false,
+            "timingPrecision": "word",
+            "insideSegment": false,
+            "detachedContext": false,
+            "detachedNumericLabel": false,
+            "localSupported": true,
+            "localCoverage": 0.917,
+            "localSimilarity": 0.917,
+            "localText": "向他谨守为圣特别是7日中的1整日向他守为圣安息日",
+            "anchorOccurrences": 1,
+            "paragraphSupported": true,
+            "contextUsed": false,
+            "identityAmbiguous": false
+          }
+        }
+      }
+    },
+    {
+      "kind": "paragraph",
+      "targetIndex": 8,
+      "targetText": "马太福音112729一切所有的都是我父交付我的除了父没有人知道子除了子和子所愿意指示的没有人知道",
+      "confidence": null,
+      "quality": {
+        "reviewRequired": true,
+        "verificationBasis": "missing-from-first-candidate",
+        "startVerified": false,
+        "endVerified": false
+      },
+      "start": 24.71,
+      "end": 35.9,
+      "paragraphTimingReview": {
+        "transcriptSource": "transcripts/更新心意学教理/58-0.mp3.json",
+        "transcriptSha256": "c8c230a5dbd3185b7cc289fbfc8bb1b342af101026342235b6e467ef7b1e5f41",
+        "listenedByAgent": false,
+        "previousStart": null,
+        "previousEnd": null,
+        "start": 24.71,
+        "end": 35.9,
+        "reason": "紧接回答后的经文，摘读马太福音11章28节，凡劳苦担重担的人至使你们得安息。"
+      }
+    }
+  ],
+  "candidateSource": {
+    "sha256": "888aea60763cb9d543aa0ac7570217666d61a42cd73ec2c7ee062e24ab9e6cbc",
+    "type": "existing-proposal"
+  }
+}
