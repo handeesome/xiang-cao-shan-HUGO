@@ -7,7 +7,7 @@ weight: "3"
 
 ## 〖 读经：出埃及记十二章 〗
 
-{{<audio src="01/chapter03/1.mp3">}}
+{{<audio src="01/chapter03/1.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter03/audio-01.json">}}
 
 「耶和华在埃及地晓谕摩西、亚伦说，你们要以本月为正月，为一年之首。
 你们吩咐以色列全会众说，本月初十日，各人要按着父家取羊羔，一家一只。
@@ -115,7 +115,7 @@ weight: "3"
 
 ## 〖 一 〗
 
-{{<audio src="01/chapter03/2.mp3">}}
+{{<audio src="01/chapter03/2.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter03/audio-02.json">}}
 
 比方说，我现在和你们一同到一个以色列人家里去(自然这是设想的)，我看见一个父亲和他的儿子，安然坐在家里，我就问他说，「我听见今天半夜神要杀死你的儿子，你为什么安坐这里呢？
 你不怕死么？
@@ -177,7 +177,7 @@ weight: "3"
 
 ## 〖 二 〗
 
-{{<audio src="01/chapter03/3.mp3">}}
+{{<audio src="01/chapter03/3.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter03/audio-03.json">}}
 
 比方说，我们再到第二家去，看见了那家的父母儿女。
 我就问他们说，我听说：「今天晚上神要杀死你的长子，有没有这样事？
@@ -291,7 +291,7 @@ weight: "3"
 
 ## 〖 三 〗
 
-{{<audio src="01/chapter03/4.mp3">}}
+{{<audio src="01/chapter03/4.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter03/audio-04.json">}}
 
 让我们再到一家去看以色列人的光景。
 
@@ -378,7 +378,7 @@ weight: "3"
 
 ## 〖 四 〗
 
-{{<audio src="01/chapter03/5.mp3">}}
+{{<audio src="01/chapter03/5.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter03/audio-05.json">}}
 
 以色列人的得救，不是因为他们自己有什么功绩，乃是因为他们倚靠羔羊的宝血。
 

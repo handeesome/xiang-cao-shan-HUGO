@@ -7,7 +7,7 @@ weight: "16"
 
 ## 〖 一 〗
 
-{{<audio src="01/chapter16/1.mp3">}}
+{{<audio src="01/chapter16/1.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter16/audio-01.json">}}
 
 每次我到一个地方，传扬神恩典的福音，我都用一个问题，查问该地的基督徒。
 我相信：凡能明白的答我以「是」的，也都要欢喜快乐，享受神的恩典。
@@ -66,7 +66,7 @@ weight: "16"
 
 ## 〖 二 〗
 
-{{<audio src="01/chapter16/2.mp3">}}
+{{<audio src="01/chapter16/2.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter16/audio-02.json">}}
 
 有的人，当我问他，得救了没有的问题之后，就要答说：「我不过尽我的力量，作好，服事神，盼望后来能够得救。
 」
@@ -113,7 +113,7 @@ weight: "16"
 
 ## 〖 三 〗
 
-{{<audio src="01/chapter16/3.mp3">}}
+{{<audio src="01/chapter16/3.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter16/audio-03.json">}}
 
 还有的人，当我问他得救问题的时候，他就回答说：「我现在活在世上，真是信靠主耶稣赎罪的功劳；但是，我到底得救了没有，我还不敢说；须等到我死了之后，到天父面前，那时祂要审判看，到底我是绵羊或是山羊；若祂说我是绵羊能够得救，我就喜欢不过；若祂说我是山羊应当沉沦，我就悲哀下地狱去。
 」
@@ -190,7 +190,7 @@ weight: "16"
 
 ## 〖 四 〗
 
-{{<audio src="01/chapter16/4.mp3">}}
+{{<audio src="01/chapter16/4.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter16/audio-04.json">}}
 
 或者你读到这里，就要像许多的信徒一样，以为：「我若说自己已经得救了，岂不太自夸么？
 我的行为又不是比别人有什么强处，我怎敢这样说呢？
@@ -231,7 +231,7 @@ weight: "16"
 
 ## 〖 五 〗
 
-{{<audio src="01/chapter16/5.mp3">}}
+{{<audio src="01/chapter16/5.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter16/audio-05.json">}}
 
 许多人说：「我现在知道了。
 信靠了主耶稣十字架的功劳，就得救了，但是我都不觉得什么。
@@ -285,7 +285,7 @@ weight: "16"
 
 ## 〖 六 〗
 
-{{<audio src="01/chapter16/6.mp3">}}
+{{<audio src="01/chapter16/6.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter16/audio-06.json">}}
 
 有的人或者就要说：「以上所说的，固然不错，但是我恐怕我的信心不完全，就不得救了。
 」
@@ -333,7 +333,7 @@ weight: "16"
 
 ## 〖 七 〗
 
-{{<audio src="01/chapter16/7.mp3">}}
+{{<audio src="01/chapter16/7.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter16/audio-07.json">}}
 
 弟兄们阿，并不光是你们的信心，能够救你们，乃是祂的恩典和诚实。
 神乐意救我们，祂要施恩给我们，我们还不信么？

@@ -5,7 +5,7 @@ weight: "13"
 
 # 十三 与神和好
 
-{{<audio src="01/chapter13/1.mp3">}}
+{{<audio src="01/chapter13/1.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter13/audio-01.json">}}
 
 阅者！
 你已经与神和好了没有？

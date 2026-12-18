@@ -7,7 +7,7 @@ weight: "9"
 
 ## 〖 又有五个下地狱的法子 〗
 
-{{<audio src="01/chapter09/1.mp3">}}
+{{<audio src="01/chapter09/1.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter09/audio-01.json">}}
 
 我们现在要从圣经里，看出五个下地狱的法子。
 我的朋友阿，这个题目真是一个严重的题目。
@@ -26,7 +26,7 @@ weight: "9"
 
 ## 〖 第一个下地狱的法子就是撒谎 〗
 
-{{<audio src="01/chapter09/2.mp3">}}
+{{<audio src="01/chapter09/2.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter09/audio-02.json">}}
 
 我在这里有一节圣经。这一节的话语，是最严重的。
 
@@ -182,7 +182,7 @@ weight: "9"
 
 ## 〖 第二个下地狱的法子就是推辞 〗
 
-{{<audio src="01/chapter09/3.mp3">}}
+{{<audio src="01/chapter09/3.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter09/audio-03.json">}}
 
 推辞有两种：一是无心，一是有心。
 无心的推辞，实在说来就是以一件事为无关紧要，毫不经心，所以就设辞推开。
@@ -282,7 +282,7 @@ weight: "9"
 
 ## 〖 第三个下地狱的法子就是有名无实 〗
 
-{{<audio src="01/chapter09/4.mp3">}}
+{{<audio src="01/chapter09/4.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter09/audio-04.json">}}
 
 坐在这里的人，不少都是基督徒，也有许多是作传道和牧师的。
 我们应当小心，我们切不要以为下地狱的人都是在教会外面的，我恐怕教会里面下地狱的人真是不少阿！
@@ -374,7 +374,7 @@ weight: "9"
 
 ## 〖 第四个下地狱的法子就是不信主耶稣 〗
 
-{{<audio src="01/chapter09/5.mp3">}}
+{{<audio src="01/chapter09/5.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter09/audio-05.json">}}
 
 约翰福音三章十八节及三十六节说：
 
@@ -485,7 +485,7 @@ weight: "9"
 
 ## 〖 第五个下地狱的法子就是迟延等待 〗
 
-{{<audio src="01/chapter09/6.mp3">}}
+{{<audio src="01/chapter09/6.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter09/audio-06.json">}}
 
 圣灵现在在我们中间作工，叫我们心中觉得我们应当相信主耶稣，才能得救。
 但是在这里有一个危险，就是许多的人，要稍微等待。

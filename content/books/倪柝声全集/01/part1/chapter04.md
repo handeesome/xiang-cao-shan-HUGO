@@ -5,7 +5,7 @@ weight: "4"
 
 # 四 十字架的苦难
 
-{{<audio src="01/chapter04/1.mp3">}}
+{{<audio src="01/chapter04/1.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter04/audio-01.json">}}
 
 我每次受着圣灵的感动，想到主耶稣基督代替我(罪人)受死，叫我免去罪的刑罚，能得永生，我就不免流泪感激祂的恩惠。
 
@@ -105,7 +105,7 @@ weight: "4"
 唉！
 实在没有别的，乃是因为你我罪的缘故，祂才到这个地步。
 
-{{<audio src="01/chapter04/2.mp3">}}
+{{<audio src="01/chapter04/2.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter04/audio-02.json">}}
 
 后来人又把爱我们的主耶稣带到公会里面去受审，在那里又受了世人许多顽恶的顶撞。
 
@@ -227,7 +227,7 @@ weight: "4"
 祂爱你，你不要硬心。
 你应当多想祂的苦难，好叫你一方面知道祂的爱；一方面知道，你若不信，后来罪的刑罚是多苦的。
 
-{{<audio src="01/chapter04/3.mp3">}}
+{{<audio src="01/chapter04/3.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter04/audio-03.json">}}
 
 我们已经说过了祂肉身上的苦。
 

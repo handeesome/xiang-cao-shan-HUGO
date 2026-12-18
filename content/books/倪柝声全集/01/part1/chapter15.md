@@ -7,7 +7,7 @@ weight: "15"
 
 ## 〖 读经：希伯来书十章十九至二十二节 〗
 
-{{<audio src="01/chapter15/1.mp3">}}
+{{<audio src="01/chapter15/1.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter15/audio-01.json">}}
 
 「弟兄们，我们既因耶稣的血得以坦然进入至圣所，是藉着祂给我们开了一条又新又活的路，从幔子经过，这幔子就是祂的身体。又有一位大祭司治理神的家，并我们心中天良的亏欠已经洒去，身体用清水洗净了，就当存着诚心和充足的信心来到神面前。」
 
@@ -122,7 +122,7 @@ weight: "15"
 
 ## 〖 二 〗
 
-{{<audio src="01/chapter15/2.mp3">}}
+{{<audio src="01/chapter15/2.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter15/audio-02.json">}}
 
 现在我们要查一件事，就是信徒能否知道自己是有永生？
 是已经得救？
@@ -203,7 +203,7 @@ weight: "15"
 
 ## 〖 三 〗
 
-{{<audio src="01/chapter15/3.mp3">}}
+{{<audio src="01/chapter15/3.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter15/audio-03.json">}}
 
 那么，现在我和你们提起几件事。
 我们如何能知道自己有永生，是得救的呢？
@@ -418,7 +418,7 @@ weight: "15"
 
 ## 〖 四 〗
 
-{{<audio src="01/chapter15/4.mp3">}}
+{{<audio src="01/chapter15/4.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter15/audio-04.json">}}
 
 已信的人不肯说自己是得救，是因为他不明白得救的根据是什么。
 谁都以为我以前的不好归到耶稣身上，信以后再不好就要沉沦。
@@ -464,7 +464,7 @@ weight: "15"
 
 ## 〖 五 〗
 
-{{<audio src="01/chapter15/5.mp3">}}
+{{<audio src="01/chapter15/5.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter15/audio-05.json">}}
 
 有的人说，你说，人信了就有永生，得救了，不会沉沦，这话有危险。
 因为人既然知道自己总是得救的，他就无论什么事都可以作，不知谨慎，也无惧怕的心了。

@@ -5,7 +5,7 @@ weight: "5"
 
 # 五 强盗得救
 
-{{<audio src="01/chapter05/1.mp3">}}
+{{<audio src="01/chapter05/1.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter05/audio-01.json">}}
 
 我们现在要先读两段的经文。这里是说主耶稣被钉十字架的事：
 
@@ -118,7 +118,7 @@ weight: "5"
 
 ## 〖 二、强盗悔改的原因 〗
 
-{{<audio src="01/chapter05/2.mp3">}}
+{{<audio src="01/chapter05/2.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter05/audio-02.json">}}
 
 我们不知道这个强盗，和另外的一个强盗，在起初的时候，同心同声地同笑主耶稣，为何到了后来，忽然改变，竟然信了基督。
 我想大概是因着基督在路加福音二十三章三十四节祷告的话，感动了他的心，「父阿！
@@ -131,7 +131,7 @@ weight: "5"
 
 ### 〖1、责备同伴〗
 
-{{<audio src="01/chapter05/3.mp3">}}
+{{<audio src="01/chapter05/3.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter05/audio-03.json">}}
 
 无论如何，这个强盗在十字架上相信了主耶稣，是一件确定的事。
 他的信心就是从他自己的话语、态度、祷辞现出来。
@@ -195,7 +195,7 @@ weight: "5"
 
 ### 〖 2、认罪 〗
 
-{{<audio src="01/chapter05/4.mp3">}}
+{{<audio src="01/chapter05/4.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter05/audio-04.json">}}
 
 我们已经看见了这个强盗，如何责备他的同伴，表明他自己的信心。
 我们现在还要看，他不只在责备他的同伴上，显明他自己是有信心的；并且在他承认的话语上，他也表明他自己相信了主耶稣。
@@ -265,7 +265,7 @@ weight: "5"
 
 ### 〖 3、认主 〗
 
-{{<audio src="01/chapter05/5.mp3">}}
+{{<audio src="01/chapter05/5.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter05/audio-05.json">}}
 
 这个强盗，不特责备那个强盗，也不特承认他自己是一个罪人，并且承认主耶稣是没有罪的。
 请看第四十一节末了一句：「但这个人(指主耶稣)没有作过一件不好的事。
@@ -315,7 +315,7 @@ weight: "5"
 
 ### 〖 4、祷告 〗
 
-{{<audio src="01/chapter05/6.mp3">}}
+{{<audio src="01/chapter05/6.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter05/audio-06.json">}}
 
 这个强盗不只相信主耶稣的替死，他并且从他信心里，发出最诚实的祷告。
 他祷告说：「耶稣阿，你得国降临的时候，求你记念我。
@@ -371,7 +371,7 @@ weight: "5"
 
 ## 〖 四、他信心的性质 〗
 
-{{<audio src="01/chapter05/7.mp3">}}
+{{<audio src="01/chapter05/7.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter05/audio-07.json">}}
 
 这个强盗藉着他的责备、认罪、认主、祷告，表明他的信心。
 他在这个时候相信主，可以说是一个最难相信的时候。
@@ -401,7 +401,7 @@ weight: "5"
 
 ## 〖 五、他所信的 〗
 
-{{<audio src="01/chapter05/8.mp3">}}
+{{<audio src="01/chapter05/8.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter05/audio-08.json">}}
 
 这个强盗，他所信的就是基督会救他，他并不是像有一种的人以为基督不过是人的榜样，给人家效法效法就是。
 他也不像某些人，以为基督不过是一位大教师来教训人，宣传和平、博爱、自由等主义而已。
@@ -420,7 +420,7 @@ weight: "5"
 
 ## 〖 六、主的答应 ──「今日」就有永生 〗
 
-{{<audio src="01/chapter05/9.mp3">}}
+{{<audio src="01/chapter05/9.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter05/audio-09.json">}}
 
 我们现在要看，主耶稣怎么答应这个强盗。
 请看四十三节：「耶稣对他说：我实在告诉你，今日你要同我在乐园里。
@@ -540,7 +540,7 @@ weight: "5"
 
 ## 〖 七、不是行为的问题 〗
 
-{{<audio src="01/chapter05/10.mp3">}}
+{{<audio src="01/chapter05/10.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter05/audio-10.json">}}
 
 这个强盗，他得救并不是因着他自己作好。
 他不能作好，也没有作好。
@@ -609,7 +609,7 @@ weight: "5"
 
 ## 〖 八、永远的分别 〗
 
-{{<audio src="01/chapter05/11.mp3">}}
+{{<audio src="01/chapter05/11.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter05/audio-11.json">}}
 
 那两个强盗虽然生前是极亲密的，不能分开，但是，他们现在已经永远分开了！
 你和你的妻子是很亲密的；她已经信主了，你若不信，你们俩就要永远分开了！

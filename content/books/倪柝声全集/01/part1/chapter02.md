@@ -5,7 +5,7 @@ weight: "2"
 
 # 二 神愿意
 
-{{<audio src="01/chapter02/1.mp3">}}
+{{<audio src="01/chapter02/1.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter02/audio-01.json">}}
 
 读经：约翰福音三章十六节
 
@@ -132,7 +132,7 @@ weight: "2"
 耶稣在世三十三年之久，都不过是表明神的心。
 耶稣是如何，神也就是如何；耶稣待人如何，也就是神待人如何。
 
-{{<audio src="01/chapter02/2.mp3">}}
+{{<audio src="01/chapter02/2.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter02/audio-02.json">}}
 
 有一次，有一个长大痳疯的来拜耶稣说，「主若肯，必能叫我洁净了。
 
@@ -279,7 +279,7 @@ weight: "2"
 但是，天堂的门闩是在外头的。
 神没有问题，只在乎你肯不肯进去。
 
-{{<audio src="01/chapter02/3.mp3">}}
+{{<audio src="01/chapter02/3.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter02/audio-03.json">}}
 
 顶末了，我说一个故事给你们听。
 

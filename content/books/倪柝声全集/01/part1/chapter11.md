@@ -5,7 +5,7 @@ weight: "11"
 
 # 十一 善人下地狱，恶人上天堂
 
-{{<audio src="01/chapter11/1.mp3">}}
+{{<audio src="01/chapter11/1.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter11/audio-01.json">}}
 
 我们现在读圣经。请大家看路加福音十八章九到十四节：
 
@@ -42,7 +42,7 @@ weight: "11"
 
 ## 〖 善人下地狱 〗
 
-{{<audio src="01/chapter11/2.mp3">}}
+{{<audio src="01/chapter11/2.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter11/audio-02.json">}}
 
 我们现在要先看主耶稣所说那个沉沦的好人，看他到底是好到什么地步；然后再看他既是好人，为什么竟然下地狱。
 
@@ -310,7 +310,7 @@ weight: "11"
 
 ## 〖 恶人上天堂 〗
 
-{{<audio src="01/chapter11/3.mp3">}}
+{{<audio src="01/chapter11/3.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter11/audio-03.json">}}
 
 我们现在要看主耶稣所说，那个得救的坏人，看他到底坏到什么地步；然后再看，他既是坏人，为什么竟然上天堂？
 
@@ -538,7 +538,7 @@ weight: "11"
 
 ## 〖 得救与沉沦 〗
 
-{{<audio src="01/chapter11/4.mp3">}}
+{{<audio src="01/chapter11/4.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter11/audio-04.json">}}
 
 税吏上天堂，并不是因为他自己是出类拔萃的，乃是因为他蒙神的怜悯，得着救主的代赎。
 罪人上天堂并不必有代价，因为主耶稣已经代替我们在十字架上付出所有的代价了。

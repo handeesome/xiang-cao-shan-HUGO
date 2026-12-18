@@ -5,7 +5,7 @@ weight: "8"
 
 # 八 基督作人的生命
 
-{{<audio src="01/chapter08/1.mp3">}}
+{{<audio src="01/chapter08/1.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter08/audio-01.json">}}
 
 每一个宗教，对于人群，都有它的贡献。
 
@@ -22,7 +22,7 @@ weight: "8"
 
 ## 〖 重生是什么？ 〗
 
-{{<audio src="01/chapter08/2.mp3">}}
+{{<audio src="01/chapter08/2.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter08/audio-02.json">}}
 
 若是我们再把圣经好好的读过，你就发现圣经是非常注重生命的，关于生命的事，不知道说了多少次。
 你会看见，世上有许多不同类的生命，因此也有许多不同样的表现。
@@ -77,7 +77,7 @@ weight: "8"
 
 ## 〖 为何要重生？ 〗
 
-{{<audio src="01/chapter08/3.mp3">}}
+{{<audio src="01/chapter08/3.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter08/audio-03.json">}}
 
 有一件事是很一致的，就是我们人类承认我们的生命表现是坏的，不是好的。
 我们一方面承认这个世界不好，环境恶劣；一方面也承认我们人的里面也不好，也不干净。
@@ -125,7 +125,7 @@ weight: "8"
 
 ## 〖 人里面坏了，光在外面修改也是没有用的。 〗
 
-{{<audio src="01/chapter08/4.mp3">}}
+{{<audio src="01/chapter08/4.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter08/audio-04.json">}}
 
 我有一个朋友，从南京回家，车经过无锡的时候，在车站上买了几个泥娃娃，带回来给他的小女儿。
 这些娃娃都是用泥作的，外面涂了粉，再加上彩色，弄得很好看的。
@@ -218,7 +218,7 @@ weight: "8"
 
 ## 〖 基督的救法 〗
 
-{{<audio src="01/chapter08/5.mp3">}}
+{{<audio src="01/chapter08/5.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter08/audio-05.json">}}
 
 神的救法就是要使我们重生，叫我们换一个生命才可以。
 那一个生命就是神自己的生命，叫人来得着神的生命，这就是重生。

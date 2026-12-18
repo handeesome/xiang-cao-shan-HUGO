@@ -5,7 +5,7 @@ weight: "14"
 
 # 十四 你得救了么？
 
-{{<audio src="01/chapter14/1.mp3">}}
+{{<audio src="01/chapter14/1.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter14/audio-01.json">}}
 
 ## 〖 读经： 〗
 
@@ -36,7 +36,7 @@ weight: "14"
 
 ## 〖 什么是普遇人所谓得救而却不是得救呢？ 〗
 
-{{<audio src="01/chapter14/2.mp3">}}
+{{<audio src="01/chapter14/2.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter14/audio-02.json">}}
 
 (一)行善：许多人以为我若是行善，行得完全像主耶稣，那么我就得救了。
 所以当他行得不错的时候，就满心欢喜以为得救有望了，当他行为失败的时候，就忧愁丧志以为应当沉沦了。
@@ -76,7 +76,7 @@ weight: "14"
 
 ## 〖 什么是得救？ 〗
 
-{{<audio src="01/chapter14/3.mp3">}}
+{{<audio src="01/chapter14/3.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter14/audio-03.json">}}
 
 什么是得救呢？
 简单说来，得救(灵的得救)有两方面： (1)罪得着赦免；(2)得着新生命。
@@ -113,7 +113,7 @@ weight: "14"
 
 ## 〖 得救的凭据（如何知道自己得救） 〗
 
-{{<audio src="01/chapter14/4.mp3">}}
+{{<audio src="01/chapter14/4.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter14/audio-04.json">}}
 
 我的罪得着赦免，并且得着新生命，这个从何而知呢？
 有何凭据呢？
@@ -191,7 +191,7 @@ weight: "14"
 
 ## 〖 头脑的相信与心里的相信 〗
 
-{{<audio src="01/chapter14/5.mp3">}}
+{{<audio src="01/chapter14/5.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter14/audio-05.json">}}
 
 圣经说到相信都是心里相信，不是头脑思想中的相信，「你若……心里信神叫祂从死里复活，就必得救。
 」(罗十 9)可怜许多人都是在头脑中的相信，而没有按圣经用心来相信，无怪他信而不得永生了。

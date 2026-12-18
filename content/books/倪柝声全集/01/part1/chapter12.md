@@ -5,7 +5,7 @@ weight: "12"
 
 # 十二 人是因作好得救么？
 
-{{<audio src="01/chapter12/1.mp3">}}
+{{<audio src="01/chapter12/1.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter12/audio-01.json">}}
 
 世人的答应说：「是。
 」但是，神在圣经里答应说：「不是。
@@ -17,7 +17,7 @@ weight: "12"
 
 ## 〖 一 〗
 
-{{<audio src="01/chapter12/2.mp3">}}
+{{<audio src="01/chapter12/2.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter12/audio-02.json">}}
 
 道德能救人么？
 不能。
@@ -101,7 +101,7 @@ weight: "12"
 
 ## 〖 二 〗
 
-{{<audio src="01/chapter12/3.mp3">}}
+{{<audio src="01/chapter12/3.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter12/audio-03.json">}}
 
 现在有许多人以为得救虽然是由着神的恩典，但是，也当有我们的行为，神的恩典，应当加上我们的行为，才能得救；不然的话，也是要沉沦的。
 嗳！
@@ -130,7 +130,7 @@ weight: "12"
 
 ## 〖 三 〗
 
-{{<audio src="01/chapter12/4.mp3">}}
+{{<audio src="01/chapter12/4.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter12/audio-04.json">}}
 
 有两节经言，对于得救的问题，说得极其明白，我们现在可以一看：
 
@@ -228,7 +228,7 @@ weight: "12"
 
 ## 〖 四 〗
 
-{{<audio src="01/chapter12/5.mp3">}}
+{{<audio src="01/chapter12/5.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter12/audio-05.json">}}
 
 我们再看一处的圣经：
 

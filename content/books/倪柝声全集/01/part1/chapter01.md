@@ -9,7 +9,7 @@ weight: "1"
 
 ## 〖 读经： 〗
 
-{{<audio src="01/chapter01/1.mp3">}}
+{{<audio src="01/chapter01/1.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter01/audio-01.json">}}
 
 「愚顽人心里说，没有神。」
 更清楚一点的翻法，就是说，「愚昧人心里说，没有神。
@@ -133,7 +133,7 @@ weight: "1"
 
 ## 〖 你怎样敢说没有神？ 〗
 
-{{<audio src="01/chapter01/2.mp3">}}
+{{<audio src="01/chapter01/2.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter01/audio-02.json">}}
 
 若是今天，有一位无神派的朋友，要来说到神有无的问题 ── 这是我们在谈道之间常常可以碰到的，他们必定说，神是没有的。
 此时，你可以问他们说，为什么没有呢？
@@ -189,7 +189,7 @@ weight: "1"
 
 ## 〖 宇宙间是谁管理呢？ 〗
 
-{{<audio src="01/chapter01/3.mp3">}}
+{{<audio src="01/chapter01/3.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter01/audio-03.json">}}
 
 我真不知道有人还会有这大胆，来说到宇宙之间有没有神的问题。
 我现在不说，暂且把它放在一边。
@@ -208,7 +208,7 @@ weight: "1"
 
 ## 〖 是碰巧的么？ 〗
 
-{{<audio src="01/chapter01/4.mp3">}}
+{{<audio src="01/chapter01/4.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter01/audio-04.json">}}
 
 我们知道，碰巧是不一定的，是忽然间不知道什么缘故而偶然成功的。
 定规呢？
@@ -250,7 +250,7 @@ weight: "1"
 
 ## 〖 良心的见证 〗
 
-{{<audio src="01/chapter01/5.mp3">}}
+{{<audio src="01/chapter01/5.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter01/audio-05.json">}}
 
 以上不过是从外面来证明神是有的。
 现在让我们从另一方面，就是从世界上人的心理来看，到底有没有神？
@@ -299,7 +299,7 @@ weight: "1"
 
 ## 〖 祷告的见证 〗
 
-{{<audio src="01/chapter01/6.mp3">}}
+{{<audio src="01/chapter01/6.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter01/audio-06.json">}}
 
 我们已经看见过宇宙的大小，宇宙的组织和世人的心理，都是证明在宇宙间必定有一位神。
 让我们再看另外一面，就是我们基督徒对于神是如何。
@@ -421,7 +421,7 @@ weight: "1"
 
 ## 〖 人如何能见？ 〗
 
-{{<audio src="01/chapter01/7.mp3">}}
+{{<audio src="01/chapter01/7.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter01/audio-07.json">}}
 
 哦，我们不能随便这样过去。
 我说，若是有神，应该怎么样呢？

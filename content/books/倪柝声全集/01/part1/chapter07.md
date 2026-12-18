@@ -5,7 +5,7 @@ weight: "7"
 
 # 七 地狱捷径
 
-{{<audio src="01/chapter07/1.mp3">}}
+{{<audio src="01/chapter07/1.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter07/audio-01.json">}}
 
 我们现在要先读一节圣经。
 
@@ -51,7 +51,7 @@ weight: "7"
 
 ## 〖 第一个下地狱的方法就是自杀 〗
 
-{{<audio src="01/chapter07/2.mp3">}}
+{{<audio src="01/chapter07/2.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter07/audio-02.json">}}
 
 自杀是到地狱的捷径。
 没有一条引到地狱的路，比自杀更快的。
@@ -179,7 +179,7 @@ weight: "7"
 
 ## 〖 第二个下地狱的法子就是不肯除罪 〗
 
-{{<audio src="01/chapter07/3.mp3">}}
+{{<audio src="01/chapter07/3.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter07/audio-03.json">}}
 
 我们现在要读几节圣经。
 从马可福音第九章四十三节起，到四十八节止。
@@ -333,7 +333,7 @@ weight: "7"
 
 ## 〖 第三个下地狱的法子就是骄傲 〗
 
-{{<audio src="01/chapter07/4.mp3">}}
+{{<audio src="01/chapter07/4.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter07/audio-04.json">}}
 
 我们现在要读数节圣经。
 第一节就是路加福音十八章十四节。
@@ -424,7 +424,7 @@ weight: "7"
 
 ## 〖 第四个下地狱的法子就是奸淫 〗
 
-{{<audio src="01/chapter07/5.mp3">}}
+{{<audio src="01/chapter07/5.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter07/audio-05.json">}}
 
 我们先读一节圣经：
 
@@ -519,7 +519,7 @@ weight: "7"
 
 ## 〖 第五个下地狱的法子就是不听从福音 〗
 
-{{<audio src="01/chapter07/6.mp3">}}
+{{<audio src="01/chapter07/6.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter07/audio-06.json">}}
 
 圣经又告诉我们一个下地狱的法子，这个下地狱的法子，是很清洁的，并不像从前许多法子那样的污秽。
 这个法子就是不听从主耶稣的福音。

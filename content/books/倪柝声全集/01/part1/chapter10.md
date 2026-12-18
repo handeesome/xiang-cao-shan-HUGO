@@ -5,7 +5,7 @@ weight: "10"
 
 # 十 审判
 
-{{<audio src="01/chapter10/1.mp3">}}
+{{<audio src="01/chapter10/1.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter10/audio-01.json">}}
 
 ## 〖 读经：希伯来书九章二十七节 〗
 
@@ -70,7 +70,7 @@ weight: "10"
 
 ## 〖 审判有什么结局呢？ 〗
 
-{{<audio src="01/chapter10/2.mp3">}}
+{{<audio src="01/chapter10/2.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter10/audio-02.json">}}
 
 圣经不只告诉我们有审判，圣经也把审判的结局告诉我们了。
 将来神要审判全世界人的罪，祂要报应那不认识神，和那不听从我主耶稣福音的人。
@@ -82,7 +82,7 @@ weight: "10"
 
 ## 〖 审判时有谁能推诿么？ 〗
 
-{{<audio src="01/chapter10/3.mp3">}}
+{{<audio src="01/chapter10/3.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter10/audio-03.json">}}
 
 也许有人想，将来我站在审判台前，我要对神说：你不能叫我下地狱，因为我听道时没有听明白。
 今天坐在这里的人说，我不明白，我不清楚，审判时，同神讲讲理由，也许讲得通。
@@ -132,7 +132,7 @@ weight: "10"
 
 ## 〖 审判时有谁能设法逃脱么？ 〗
 
-{{<audio src="01/chapter10/4.mp3">}}
+{{<audio src="01/chapter10/4.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter10/audio-04.json">}}
 
 也许有人想，既然有审判，我就想一个法子逃脱。
 也许没有这么笨的人，但是，我恐怕有，所以我就说一说。
@@ -167,7 +167,7 @@ weight: "10"
 
 ## 〖 审判时还有什么光景呢？ 〗
 
-{{<audio src="01/chapter10/5.mp3">}}
+{{<audio src="01/chapter10/5.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter10/audio-05.json">}}
 
 「哥拉汛哪，你有祸了，伯赛大阿，你有祸了，因为在你们中间所行的异能，若行在推罗西顿，他们早已披麻蒙灰悔改了。但我告诉你们，当审判的日子，推罗西顿所受的，比你们还容易受呢。迦百农阿，你已经升到天上，将来必坠落阴间；因为在你那里所行的异能，若行在所多玛，他还可以存到今日；但我告诉你们，所多玛所受的，比你们还容易受呢。」
 (太十一 21-24)朋友们，你们听，福音听的越多越好，将来在审判台前，就越没有话说。
@@ -189,7 +189,7 @@ weight: "10"
 
 ## 〖 人如何能逃脱审判呢？ 〗
 
-{{<audio src="01/chapter10/6.mp3">}}
+{{<audio src="01/chapter10/6.mp3" sync="/audio-sync/倪柝声全集/01/part1/chapter10/audio-06.json">}}
 
 我现在要讲一点人怎样可以逃脱审判。
 我们人要逃脱审判，就要先问将来为什么要受审判。
