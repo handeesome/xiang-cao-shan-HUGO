@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  {{ partial "docs/html-head" . }}
+  {{ partial "site-head" . }}
+</head>
+<body class="site-hub">
+  {{ partial "site-bar" . }}
+  <main class="site-width">
+    <section class="scenery">
+      {{ partialCached "landscape" "mountains" "mountains" }}
+      <div>
+        <div class="kicker">404</div>
+        <h1>找不到这一页</h1>
+        <div class="book-actions"><a href="{{ .Site.Home.RelPermalink }}">{{ partial "site-icon" "book" }}返回书架</a></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

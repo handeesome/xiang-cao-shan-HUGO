@@ -71,12 +71,45 @@
         for (const { link, href, book } of covers) {
           const entry = bookmark(data, book);
           link.href = entry ? entry.path + RESUME_HASH : href;
+          const caption = link.querySelector?.(".caption");
+          if (!caption) continue;
+          caption.querySelector(".chapter-progress")?.remove();
+          if (!entry) continue;
+          const note = document.createElement("span");
+          note.className = "chapter-progress";
+          const label = document.createElement("span");
+          label.textContent = "继续阅读";
+          note.append(label);
+          if (Number.isFinite(entry.percent)) {
+            const line = document.createElement("progress");
+            line.max = 100;
+            line.value = entry.percent;
+            line.title = "上次阅读章节 · " + entry.percent + "%";
+            line.setAttribute("aria-label", line.title);
+            note.append(line);
+          }
+          caption.append(note);
         }
         if (resume) {
           const entry = bookmark(data, data.lastBook);
           if (entry) resume.href = entry.path + RESUME_HASH;
           else resume.removeAttribute("href");
           resume.hidden = !entry;
+          const desk = resume.closest?.("[data-reading-bookmark]");
+          if (desk) {
+            desk.hidden = !entry;
+            if (!entry) return;
+            // Older bookmarks only stored a path, so recover a readable label.
+            const label = (part) => {
+              try { return decodeURIComponent(part).replace(/^\d+[_-]+/, "").replace(/[-_]+/g, " "); }
+              catch { return ""; }
+            };
+            const parts = entry.path.slice(home.pathname.length).split("/").filter(Boolean);
+            const title = entry.bookTitle || label(parts[1]) || "最近阅读";
+            const chapter = entry.chapterTitle || (parts.length > 2 ? label(parts.at(-1)) : "");
+            desk.querySelector("[data-last-book]").textContent = title;
+            desk.querySelector("[data-last-chapter]").textContent = chapter === title ? "" : chapter;
+          }
         }
       };
       updateLinks();
@@ -118,6 +151,8 @@
     let restoreObserver;
     const restoreUntil = Date.now() + 5000;
 
+    const bookTitle = document.querySelector(".chapter-player-book")?.textContent.trim();
+    const chapterTitle = document.querySelector(".chapter-player-title")?.textContent.trim();
     const save = () => {
       clearTimeout(saveTimer);
       saveTimer = null;
@@ -136,7 +171,9 @@
       }
       const data = read();
       if (document.hidden && data.books[book] && data.books[book].path !== path) return;
-      data.books[book] = { path, scrollY: y, width: innerWidth, anchor, audio: audioProgress, updatedAt: Date.now() };
+      const range = (document.scrollingElement || document.body).scrollHeight - window.innerHeight;
+      const percent = range > 0 ? Math.min(100, Math.round(y * 100 / range)) : undefined;
+      data.books[book] = { path, bookTitle, chapterTitle, percent, scrollY: y, width: innerWidth, anchor, audio: audioProgress, updatedAt: Date.now() };
       if (!document.hidden) data.lastBook = book;
       write(data);
     };

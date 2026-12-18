@@ -6,9 +6,18 @@
   {{ $chapterStyles := resources.Get "_mobile-chapter.scss" | css.Sass (dict "targetPath" "mobile-chapter.css") | resources.Minify | resources.Fingerprint }}
   <link rel="stylesheet" href="{{ $chapterStyles.RelPermalink }}" integrity="{{ $chapterStyles.Data.Integrity }}">
 {{ end }}
+{{ $siteStyles := resources.Get "site.css" | resources.Minify | resources.Fingerprint }}
+<link rel="stylesheet" href="{{ $siteStyles.RelPermalink }}" integrity="{{ $siteStyles.Data.Integrity }}">
+<script defer src="{{ "js/site.js" | relURL }}"></script>
 {{ $script := resources.Get "reading-progress.js" | resources.Minify }}
 <script data-home-path="{{ .Site.Home.RelPermalink }}" data-is-home="{{ .IsHome }}">
   {{ $script.Content | safeJS }}
 </script>
 {{ $preferences := resources.Get "reading-preferences.js" | resources.Minify }}
 <script>{{ $preferences.Content | safeJS }}</script>
+
+{{ if or .IsHome (eq .Path "/books") }}
+  {{ with resources.Get "bookshelf.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{ end }}
+{{ end }}

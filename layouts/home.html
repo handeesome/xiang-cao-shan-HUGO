@@ -1,9 +1,7 @@
 {{ define "main" }}
   <article class="markdown book-article">
     <h1 class="visually-hidden">{{ .Title }}</h1>
-    <div class="home-desktop-theme">
-      {{ partial "home-theme-toggle.html" . }}
-    </div>
+    {{ partial "reading-desk" . }}
     {{ $today := time.In "Asia/Shanghai" now }}
     {{ $earliest := ($today.AddDate 0 0 -6).Format "2006-01-02" }}
     {{ $updates := where .Site.Data.recent_updates "date" "ge" $earliest }}
@@ -27,7 +25,7 @@
       {{ end }}
     {{ end }}
     {{ with first 5 $books }}
-      <section class="home-updates" aria-labelledby="home-updates-title">
+      <section class="home-updates" aria-labelledby="home-updates-title" hidden>
         <h2 id="home-updates-title">最近更新</h2>
         <ul class="home-update-slides" id="home-update-slides" role="list">
           {{ range $index, $bookURL := . }}
@@ -69,20 +67,11 @@
             {{ end }}
           </div>
         {{ end }}
-        <script defer src="{{ "js/home-updates.js" | relURL }}"></script>
       </section>
+      {{/* Filter stale updates before the browser lays out the bookshelf below. */}}
+      {{ $updatesScript := resources.Get "home-updates.js" | resources.Minify }}
+      <script>{{ $updatesScript.Content | safeJS }}</script>
     {{ end }}
-    {{ with .Site.GetPage "/books" }}
-      <section class="home-books" aria-labelledby="home-books-title" id="bookshelf">
-        <div class="home-books-heading">
-          <div class="book-shelf-heading">
-            <h2 id="home-books-title">{{ .Title }}</h2>
-            {{ partial "book-shelf-controls.html" . }}
-          </div>
-          <a data-resume-reading hidden>回到上次位置</a>
-        </div>
-        {{ .Content }}
-      </section>
-    {{ end }}
+    {{ partial "bookshelf" . }}
   </article>
 {{ end }}

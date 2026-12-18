@@ -1,0 +1,4 @@
+{{ $art := resources.Get (printf "images/%s.png" .) }}
+{{ $large := $art.Resize "2000x webp q86" }}
+{{ $small := $art.Resize "1080x webp q84" }}
+<img class="landscape" src="{{ $large.RelPermalink }}" srcset="{{ $small.RelPermalink }} 1080w, {{ $large.RelPermalink }} 2000w" sizes="(max-width: 700px) 850px, 1160px" alt="" fetchpriority="high">

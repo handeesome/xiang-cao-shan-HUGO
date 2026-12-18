@@ -23,10 +23,8 @@
     }
   });
 
-  if (!slides.childElementCount) {
-    slides.closest('.home-updates').hidden = true;
-    return;
-  }
+  if (!slides.childElementCount) return;
+  slides.closest('.home-updates').hidden = false;
   if (!pages || slides.childElementCount < 2) return;
 
   const buttons = Array.from(pages.querySelectorAll('button'));

@@ -1,0 +1,170 @@
+.home-library .site-icon,
+.home-library .home-theme-toggle,
+.home-library .shelf-filter,
+.home-library .shelf-empty button {
+  border-radius: 999px;
+}
+
+.home-library .shelf-views {
+  display: inline-flex;
+  flex: none;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 999px;
+  background: var(--panel);
+}
+
+.home-library .shelf-views button {
+  width: 44px;
+  height: 44px;
+  color: var(--muted);
+}
+
+.home-library .shelf-views button:hover,
+.home-library .shelf-filter:is(:hover, :focus-within) {
+  color: var(--accent);
+  background: var(--soft);
+}
+
+.home-library .shelf-views button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.home-library .shelf-views button:focus-visible {
+  outline-color: currentColor !important;
+  outline-offset: -4px;
+}
+
+.home-library .site-bar :is(.site-icon, .home-theme-toggle),
+.home-library .shelf-filter {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  transition: background .16s, border-color .16s, color .16s;
+}
+
+.home-library .site-bar :is(.site-icon, .home-theme-toggle):is(:hover, [aria-pressed='true']),
+.home-library .shelf-filter:is(:hover, :focus-within, :has(option:checked:not([value='all'], [value='default']))) {
+  background: var(--soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.home-library .site-bar :is(.site-icon, .home-theme-toggle) {
+  width: 44px;
+  height: 44px;
+}
+
+.home-library .shelf-filter {
+  padding-inline: 14px;
+}
+
+.home-library #shelf-controls {
+  min-height: 52px;
+}
+
+@media (max-width: 620px) {
+  .home-library .site-bar :is(.site-icon, .home-theme-toggle) {
+    width: 38px;
+    min-height: 38px;
+    height: 38px;
+  }
+  .home-library .home-theme-toggle {
+    margin-left: 4px;
+  }
+  .home-library .shelf-filter {
+    padding-inline: 8px;
+  }
+}
+
+@media (max-width: 375px) {
+  .home-library .shelf-filter {
+    padding-inline: 6px;
+  }
+}
+
+@media (hover: none) {
+  .home-library .book-cover a:hover .jacket {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-library .site-bar :is(.site-icon, .home-theme-toggle),
+  .home-library .shelf-filter {
+    transition: none;
+  }
+}
+.home-library .book-shelf:not(.book-shelf--list) .caption {
+  align-items: stretch;
+  align-self: stretch;
+  padding-right: 0;
+  text-align: left;
+}
+.home-library .book-name {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  text-align: left;
+}
+.home-library .book-shelf:not(.book-shelf--list) .book-name {
+  padding-right: 30px;
+}
+
+.home-library .chapter-progress {
+  display: contents;
+  margin-top: 5px;
+  font-size: 13px;
+  color: var(--accent);
+}
+.home-library .chapter-progress progress {
+  grid-row: 3;
+  grid-column: 1 / -1;
+  margin-top: 7px;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--line);
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  accent-color: var(--accent);
+}
+.chapter-progress progress::-webkit-progress-bar { background: var(--line); }
+.chapter-progress progress::-webkit-progress-value { background: var(--accent); border-radius: 4px; }
+.chapter-progress progress::-moz-progress-bar { background: var(--accent); }
+
+
+/* Share title, author and optional progress rows across each grid row. */
+.home-library .book-shelf:not(.book-shelf--list) .book-cover {
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+.home-library .book-shelf:not(.book-shelf--list) .book-cover a {
+  grid-row: 1 / 5;
+}
+.home-library .book-shelf:not(.book-shelf--list) .caption {
+  display: grid;
+  grid-row: 2 / 5;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  min-width: 0;
+}
+.home-library .book-shelf:not(.book-shelf--list) .book-author {
+  margin-top: 5px;
+}
+.home-library .book-shelf .caption {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  column-gap: 6px;
+  align-items: baseline;
+  text-align: left;
+}
+.home-library .book-shelf--list .caption {flex: 1; min-width: 0; row-gap: 0;}
+.home-library .book-name {grid-column: 1/-1;}
+.home-library .book-author {grid-area: 2/1; overflow-wrap: anywhere; margin-top: 5px;}
+.chapter-progress span {grid-area: 2/2; white-space: nowrap; margin-top: 5px;}
+
+/* The home search and illustration share one continuous surface. */
+.home-library:has(.reading-desk) .site-bar { border-bottom: 0; }

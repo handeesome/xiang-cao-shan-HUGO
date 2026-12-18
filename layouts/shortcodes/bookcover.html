@@ -13,47 +13,70 @@
 {{ $strict := .Site.Params.features.strictShortcodes | default (.Site.Params.strictShortcodes | default false) }}
 {{ $img := resources.Get $imagePath }}
 
-{{ if not $img }}
+{{/* Reuse the shelf's exact cover and display title in every chapter. */}}
+{{ if and $img $canResume }}
+  {{ with .Page.GetPage (.Get "url") }}
+    {{ $.Page.Store.SetInMap "shelf" .RelPermalink (dict "title" $title "author" $author "cover" ($img.Resize "160x webp q80")) }}
+  {{ end }}
+{{ end }}
+
+{{ if and $img (eq .Page.Path "/children") }}
+  {{ $book := .Page.GetPage $url }}
+  {{ $chapters := $book.RegularPagesRecursive.ByWeight }}
+  {{ $cover := $img.Resize "420x webp q84" }}
+  <section class="family-book">
+    <div class="family-intro">
+      <a href="{{ $book.RelPermalink }}" data-resume-book><img src="{{ $cover.RelPermalink }}" alt="{{ $title }}" width="{{ $cover.Width }}" height="{{ $cover.Height }}"></a>
+      <div>
+        <h2>{{ $title }}</h2>
+        <p>{{ $author }} · {{ len $chapters }} 章</p>
+        {{ with index $chapters 0 }}
+          <div class="book-actions">
+            <a href="{{ .RelPermalink }}" data-resume-book>{{ partial "site-icon" "book" }}阅读</a>
+            {{ if .HasShortcode "audio" }}<a href="{{ .RelPermalink }}#listen">{{ partial "site-icon" "listen" }}听故事</a>{{ end }}
+          </div>
+        {{ end }}
+      </div>
+    </div>
+    <div class="family-list">
+      <h3>章节目录</h3>
+      <ol>{{ range $chapters }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{ if .HasShortcode "audio" }}<a href="{{ .RelPermalink }}#listen" class="site-icon" aria-label="听{{ .Title }}">{{ partial "site-icon" "listen" }}</a>{{ end }}</li>
+      {{ end }}</ol>
+    </div>
+  </section>
+{{ else if not $img }}
   {{ if $strict }}
     {{ errorf "bookcover: image not found (%s) on %s" $imagePath .Page.File.Path }}
   {{ else }}
     {{ warnf "bookcover: image not found (%s) on %s" $imagePath .Page.File.Path }}
     <div class="book-cover is-missing" data-author="{{ $author }}" data-title="{{ $title | plainify }}">
       <a href="{{ $url }}"{{ if $canResume }} data-resume-book{{ end }}>
-        <div class="book-cover-placeholder" aria-hidden="true"></div>
-        <div class="book-name">{{ $title }}</div>
-        <div class="book-author">{{ $author }}</div>
+        <div class="jacket" aria-hidden="true"></div>
+        <div class="caption"><div class="book-name">{{ $title }}</div>
+        <div class="book-author">{{ $author }}</div></div>
       </a>
     </div>
   {{ end }}
 {{ else }}
-  {{/* Match the two-, three-, and five-column bookshelf layouts. */}}
+  {{/* Match the two-, three-, four-, and six-column bookshelf layouts. */}}
   {{ $coverXs := $img.Resize "160x webp q80" }}
   {{ $coverSmall := $img.Resize "240x webp q80" }}
   {{ $coverSm := $img.Resize "320x webp q80" }}
   {{ $coverMd := $img.Resize "480x webp q80" }}
-  {{/* Wide originals need extra pixels when object-fit: cover fills a 3:5 box. */}}
-  {{ $coverScale := math.Max 1 (div (float $img.Width) (mul (float $img.Height) 0.6)) }}
-  {{/* Desktop space includes navigation, page gutters, and four grid gaps. */}}
-  {{ $desktopSpace := "25rem" }}
-  {{ $desktopCover := "150px" }}
-  {{ if default true (default .Site.Params.BookToC .Page.Params.BookToC) }}
-    {{ $desktopSpace = "41rem" }}
-    {{ $desktopCover = "99px" }}
-  {{ end }}
-
   <div class="book-cover" data-author="{{ $author }}" data-title="{{ $title | plainify }}">
     <a href="{{ $url }}"{{ if $canResume }} data-resume-book{{ end }}>
-      <img
+      <div class="jacket"><img
         src="{{ $coverSm.RelPermalink }}"
         srcset="{{ $coverXs.RelPermalink }} 160w, {{ $coverSmall.RelPermalink }} 240w, {{ $coverSm.RelPermalink }} 320w, {{ $coverMd.RelPermalink }} 480w"
-        sizes="(max-width: 560px) calc((50vw - 2.5rem) * {{ $coverScale }}), (max-width: 704px) calc(((100vw - 4rem) / 3 - 1.625rem) * {{ $coverScale }}), (max-width: 1024px) calc(188px * {{ $coverScale }}), (max-width: 1280px) calc(((100vw - {{ $desktopSpace }}) / 5 - 1.625rem) * {{ $coverScale }}), calc({{ $desktopCover }} * {{ $coverScale }})"
+        sizes="(max-width:620px) 44vw, (max-width:800px) 30vw, (max-width:1024px) 22vw, (max-width:1280px) 14vw, 164px"
         loading="{{ if $priority }}eager{{ else }}lazy{{ end }}"
         {{ if $priority }}fetchpriority="high"{{ end }}
         decoding="async"
-        alt="{{ $title }} cover" />
-      <div class="book-name">{{ $title }}</div>
-      <div class="book-author">{{ $author }}</div>
+        alt="" /></div>
+      <div class="caption"><div class="book-name">{{ $title }}</div>
+      <div class="book-author">{{ $author }}</div></div>
     </a>
   </div>
 {{ end }}
