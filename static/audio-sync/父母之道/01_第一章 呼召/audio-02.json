@@ -469,7 +469,7 @@
     },
     {
       "start": 715.54,
-      "end": 793.76,
+      "end": 752.0,
       "kind": "paragraph",
       "targetIndex": 24,
       "targetText": "以色列啊你要听耶和华我们上帝是独一的主你要尽心尽性尽力爱耶和华你的上帝我今日所吩咐你的话都要记在",
@@ -500,6 +500,112 @@
         "endSource": "previous-sync",
         "previousStart": 715.54,
         "previousEnd": 793.76
+      },
+      "paragraphTimingReview": {
+        "status": "aligned-at-paragraph-level",
+        "precision": "approximate-word-boundaries",
+        "listenedByAgent": true,
+        "previous": {
+          "start": 715.54,
+          "end": 793.76
+        },
+        "accepted": {
+          "start": 715.54,
+          "end": 752.0
+        },
+        "reason": "段尾「并你的城门上」后复述申命记六章四至九节。试听确认复述结束后有停顿，随后报出二十至二十三节，属于下一段。",
+        "proof": {
+          "audioSha256": "66ed37973b294e502cf474e5f0cad408a10612b8e1bd5fd61563b363cf686ff5",
+          "localModel": "faster-whisper-small",
+          "windows": [
+            {
+              "offset": 706,
+              "sha256": "975b60212a7d96d76bb3576fccf41ee0b469d257f789e04afa2fda45006c1caf"
+            },
+            {
+              "offset": 734,
+              "sha256": "b6f3df2b76cb34b10924577f405c4ffca2c0cbf5822f7fc273899b9974e4f4df"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "start": 753.36,
+      "end": 792.46,
+      "kind": "paragraph",
+      "targetIndex": 25,
+      "targetText": "日后你的儿子问你说耶和华我们上帝吩咐你们的这些法度律例典章是什么意思呢你就告诉你的儿子说我们在埃",
+      "confidence": 0.866,
+      "quality": {
+        "coverage": 0.857,
+        "coherentCoverage": 0.823,
+        "extraSpeechContext": false,
+        "prefixCoverage": 0.95,
+        "suffixCoverage": 0.55,
+        "unmatchedLeadingChars": 0,
+        "unmatchedTrailingChars": 8,
+        "reviewRequired": true,
+        "boundaryAdjusted": [],
+        "startVerified": true,
+        "endVerified": false,
+        "startEvidence": {
+          "verified": true,
+          "coverage": 0.917,
+          "continuousAnchor": true,
+          "timingPrecision": "word",
+          "insideSegment": false,
+          "detachedContext": false,
+          "paragraphSupported": true
+        },
+        "endEvidence": {
+          "verified": false,
+          "coverage": 0.333,
+          "continuousAnchor": false,
+          "timingPrecision": "word",
+          "insideSegment": false,
+          "detachedContext": false,
+          "paragraphSupported": true
+        }
+      },
+      "repair": {
+        "startSource": "paragraph-review",
+        "endSource": "paragraph-review",
+        "previousStart": null,
+        "previousEnd": null
+      },
+      "paragraphTimingReview": {
+        "status": "aligned-at-paragraph-level",
+        "precision": "approximate-word-boundaries",
+        "listenedByAgent": true,
+        "previous": null,
+        "accepted": {
+          "start": 753.36,
+          "end": 792.46
+        },
+        "reason": "试听分界并对照局部识别稿。先报申命记六章二十至二十三节，接着读「日后，你的儿子问你说」，至「把这地赐给我们」结束。出处已在开头读过，末尾没有重读。下一段「这就是上帝赋予父母职分的价值」约在 793.96 秒开始。",
+        "proof": {
+          "audioSha256": "66ed37973b294e502cf474e5f0cad408a10612b8e1bd5fd61563b363cf686ff5",
+          "localModel": "faster-whisper-small",
+          "windows": [
+            {
+              "offset": 734,
+              "sha256": "b6f3df2b76cb34b10924577f405c4ffca2c0cbf5822f7fc273899b9974e4f4df"
+            },
+            {
+              "offset": 760,
+              "sha256": "b0081bc336e1d58f6c5e70f0f847478aaf02a5387a9432e92a35a253e06537df"
+            },
+            {
+              "offset": 782,
+              "sha256": "e2e0fa249f3adce2b4844093450f326a1e1c93963b2226451f88e2ed9c58d9d3"
+            }
+          ]
+        },
+        "candidate": {
+          "start": 757.54,
+          "end": 792.46
+        }
       }
     },
     {
@@ -938,13 +1044,11 @@
   "repairSummary": {
     "updatedStarts": 2,
     "updatedEnds": 16,
-    "addedCues": 0,
+    "addedCues": 1,
     "headingsRemoved": 2,
     "unverifiedStarts": 4,
     "unverifiedEnds": 2,
-    "missingTargets": [
-      25
-    ]
+    "missingTargets": []
   },
   "targetMigrations": [
     {
@@ -989,5 +1093,5 @@
     }
   ],
   "repairFingerprint": "49f9bdb02dd66f2f8f35c86bdf3bec996b3031733508acb1a1d210d70683b056",
-  "repairCueDigest": "6ec92779013947a0d4115b56dce3b339b4ff42e29718ce5116caad6105d96993"
+  "repairCueDigest": "1d2131148ff288c3d03ffbc8a8fed40cceb6a4b62fb4f1f8e30b0c39659a3b60"
 }

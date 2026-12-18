@@ -144,7 +144,7 @@
     },
     {
       "start": 99.02,
-      "end": 140.14,
+      "end": 141.4,
       "kind": "paragraph",
       "targetIndex": 4,
       "targetText": "这是难熬的日子之一你有理由相信两兄弟在联合起来和你作对他们故意让你感到特别难受看起来你是孤身一人",
@@ -181,6 +181,30 @@
         "endSource": "previous-sync",
         "previousStart": 97.74,
         "previousEnd": 140.14
+      },
+      "paragraphTimingReview": {
+        "status": "aligned-at-paragraph-level",
+        "precision": "approximate-word-boundaries",
+        "listenedByAgent": true,
+        "previous": {
+          "start": 99.02,
+          "end": 140.14
+        },
+        "accepted": {
+          "start": 99.02,
+          "end": 141.4
+        },
+        "reason": "局部试听确认末句读作「一些罪恶感」，末字在 141.4 秒左右读完，下一段「从做父母以来」在 142.38 秒左右开始。",
+        "proof": {
+          "audioSha256": "c86089ef740b33f75dc8d50f2262c7764e401caf820ffda9f9c46ff003de5587",
+          "localModel": "faster-whisper-small",
+          "windows": [
+            {
+              "offset": 128,
+              "sha256": "0bd209dddc98f4ffb9f4d7f5599595759f94560ab631f45b9527393995500349"
+            }
+          ]
+        }
       }
     },
     {
@@ -530,5 +554,5 @@
     "missingTargets": []
   },
   "repairFingerprint": "02522c2c128f5c5c7ebeaca9adec234da0a7f584b83df248bab2baaf1bd828c4",
-  "repairCueDigest": "36d2f54bca73cd913647bb9a0175febecc4f98bff1f684930b5c77893dabb659"
+  "repairCueDigest": "77af1d90ab2db9098bb013945d4b2d11d64b410daaa15c7cd2b59156aa37239e"
 }
