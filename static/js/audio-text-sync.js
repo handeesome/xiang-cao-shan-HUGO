@@ -23,6 +23,30 @@
         .toLowerCase()
         .replace(/[^\p{Script=Han}a-z0-9]/gu, "");
 
+    // Older sync files can describe one Markdown quotation that Hugo
+    // rendered as several paragraphs. Require a unique, continuous match.
+    const splitQuote = (target, candidates, claimed) => {
+      let match = null;
+      for (const { element, text } of candidates) {
+        const quote = element.parentElement;
+        if (!text || !target.startsWith(text) || quote?.tagName !== "BLOCKQUOTE" ||
+            quote.firstElementChild !== element) continue;
+
+        const parts = Array.from(quote.children);
+        // A quote immediately followed by prose without a Markdown blank line
+        // was also counted as one unit. Only join if the prefix reaches it.
+        if (parts.length === 1 && quote.nextElementSibling?.tagName === "P") {
+          parts.push(quote.nextElementSibling);
+        }
+        if (parts.length < 2 || parts.some((part) => part.tagName !== "P" || claimed.has(part))) continue;
+        const combined = parts.map((part) => normalizeText(part.textContent || "")).join("");
+        if (!combined.startsWith(target)) continue;
+        if (match) return null;
+        match = { element, continuation: parts.slice(1) };
+      }
+      return match;
+    };
+
     const createController = async (audio) => {
       const article = audio.closest(".book-article");
       const syncSource = audio.dataset.syncSrc;
@@ -45,20 +69,34 @@
         articleCandidates.set(article, candidates);
       }
 
-      const cues = data.cues
+      const resolved = data.cues
         .filter((cue) => cue.kind !== "heading")
         .map((cue) => {
           const target = normalizeText(cue.targetText || "");
+          if (!target) return null;
           const indexedMatch = Number.isInteger(cue.targetIndex)
             ? candidates[cue.targetIndex]
             : null;
-          const match = indexedMatch?.text.startsWith(target)
+          // The Python generator filters Han outside U+3400..U+9FFF (including 〇).
+          // Allow its spelling only at the recorded index, never for a page-wide search.
+          const indexedPrefix = indexedMatch && target && (indexedMatch.text.startsWith(target) ||
+            indexedMatch.text.replace(/[^\u3400-\u9fffa-z0-9]/gu, "").startsWith(target));
+          const match = indexedPrefix
             ? indexedMatch
             : candidates.find(({ text }) => text.startsWith(target));
-          return match && !/^H[1-6]$/.test(match.element.tagName)
-            ? { ...cue, element: match.element }
-            : null;
+          if (!match) return { cue, target };
+          return /^H[1-6]$/.test(match.element.tagName) ? null : { cue, element: match.element };
         })
+        .filter(Boolean);
+      const claimed = new Set(resolved.map((item) => item.element).filter(Boolean));
+      const cues = resolved.map(({ cue, target, element }) => {
+        if (element) return { ...cue, element };
+        const group = splitQuote(target, candidates, claimed);
+        if (!group) return null;
+        claimed.add(group.element);
+        group.continuation.forEach((part) => claimed.add(part));
+        return { ...cue, ...group };
+      })
         .filter(Boolean)
         .sort((left, right) => left.start - right.start);
 
@@ -68,6 +106,7 @@
 
       const clear = () => {
         activeCue?.element.classList.remove("audio-sync-active");
+        activeCue?.continuation?.forEach((part) => part.classList.remove("audio-sync-active"));
         activeCue = null;
       };
 
@@ -86,10 +125,14 @@
         if (nextCue === activeCue) return;
         clear();
         activeCue = nextCue;
+        activeCue?.continuation?.forEach((part) => part.classList.add("audio-sync-active"));
         activeCue?.element.classList.add("audio-sync-active");
+        if (activeCue && typeof CustomEvent === "function") document.dispatchEvent(new CustomEvent('reading-cue', {
+          detail: { element: activeCue.element, start: activeCue.start, end: activeCue.end }
+        }));
       };
 
-      const startFor = (element) => cues.find((cue) => cue.element === element && cue.targetText?.trim() &&
+      const startFor = (element) => cues.find((cue) => (cue.element === element || cue.continuation?.includes(element)) && cue.targetText?.trim() &&
         Number.isFinite(cue.start) && cue.start >= 0 && cue.end > cue.start)?.start;
 
       const passageForSeek = (time) =>

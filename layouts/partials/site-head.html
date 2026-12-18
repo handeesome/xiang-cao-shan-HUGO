@@ -33,4 +33,9 @@
   {{ with resources.Get "reader.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ .RelPermalink }}">
   {{ end }}
+  {{ if .HasShortcode "audio" }}
+    {{ with resources.Get "auto-follow.css" | minify | fingerprint }}
+      <link rel="stylesheet" href="{{ .RelPermalink }}">
+    {{ end }}
+  {{ end }}
 {{ end }}

@@ -79,6 +79,9 @@
   {{ if $readingPage }}
     {{ partial "chapter-player.html" . }}
     <script defer src="{{ "js/chapter-player.js" | relURL }}"></script>
+    {{ if .HasShortcode "audio" }}
+      <script defer src="{{ "js/auto-follow.js" | relURL }}"></script>
+    {{ end }}
     <div id="chapter-passage-action" class="chapter-passage-action" role="group" aria-label="段落播放" hidden>
       <span role="status" hidden>正在定位音频…</span>
       <button type="button">{{ partial "chapter-player-icon.html" "play" }}从这开始播放</button>
