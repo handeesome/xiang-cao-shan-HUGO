@@ -6,6 +6,10 @@
   {{ $chapterStyles := resources.Get "_mobile-chapter.scss" | css.Sass (dict "targetPath" "mobile-chapter.css") | resources.Minify | resources.Fingerprint }}
   <link rel="stylesheet" href="{{ $chapterStyles.RelPermalink }}" integrity="{{ $chapterStyles.Data.Integrity }}">
 {{ end }}
+{{ if eq .Path "/music" }}
+  {{ $musicStyles := resources.Get "music.css" | resources.Minify | resources.Fingerprint }}
+  <link rel="stylesheet" href="{{ $musicStyles.RelPermalink }}">
+{{ end }}
 {{ $siteStyles := resources.Get "site.css" | resources.Minify | resources.Fingerprint }}
 <link rel="stylesheet" href="{{ $siteStyles.RelPermalink }}" integrity="{{ $siteStyles.Data.Integrity }}">
 <script defer src="{{ "js/site.js" | relURL }}"></script>
@@ -20,4 +24,9 @@
   {{ with resources.Get "bookshelf.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ .RelPermalink }}">
   {{ end }}
+{{ else if in (slice "/music" "/children") .Path }}
+  {{ with resources.Get "resources.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{ end }}
+  <script defer src="{{ "js/resource-search.js" | relURL }}"></script>
 {{ end }}

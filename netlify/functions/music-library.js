@@ -88,6 +88,28 @@ exports.handler = async (event) => {
 
     const videos = await getVideos();
 
+    // A compact index lets one search span every folder and page.
+    if (qs.index === "1") {
+      const byFolder = new Map();
+      for (const video of videos) {
+        const folder = video.name.slice(0, video.name.lastIndexOf("/") + 1);
+        if (!byFolder.has(folder)) byFolder.set(folder, []);
+        byFolder.get(folder).push(video);
+      }
+      const groups = Array.from(byFolder, ([folder, entries]) => ({
+        folder,
+        names: sortFiles(entries, "numeric").map(item => item.name.slice(folder.length)),
+      }));
+      return {
+        statusCode: 200,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": "public, max-age=60, s-maxage=60",
+        },
+        body: JSON.stringify({ groups, pageSize: DEFAULT_PAGE_SIZE }),
+      };
+    }
+
     const folders = [];
     const foldersSeen = new Set();
     const files = [];
@@ -166,4 +188,3 @@ exports.handler = async (event) => {
     };
   }
 };
-

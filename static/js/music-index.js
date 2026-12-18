@@ -9,11 +9,17 @@
   const app = document.getElementById('music-app');
   if (!app) return;
 
-  const placeholderImg = '/img/video-placeholder.jpg';
-
   const params = new URLSearchParams(location.search);
   const currentVideo = params.get('v');
-  const currentFolder = params.get('folder') || '';
+  const currentFolder = params.get('folder') || currentVideo?.slice(0, currentVideo.lastIndexOf('/') + 1) || '';
+  const folderKey = 'xcs.music.list.' + currentFolder;
+  let previous;
+  try { previous = JSON.parse(sessionStorage.getItem(folderKey)); } catch {}
+  if (currentFolder && !params.has('sort') && !params.has('page') && previous) {
+    params.set('sort', previous.sort);
+    params.set('page', previous.page);
+    history.replaceState(history.state, '', '/music/?' + params);
+  }
   const requestedPage = Math.max(
     1,
     parseInt(params.get('page') || '1', 10) || 1
@@ -63,8 +69,8 @@
 
     app.innerHTML = '';
 
-    const h2 = document.createElement('h2');
-    h2.textContent = title;
+    const heading = document.createElement('h1');
+    heading.textContent = title;
 
     const videoEl = document.createElement('video');
     videoEl.controls = true;
@@ -90,9 +96,9 @@
 
     backWrap.appendChild(backLink);
 
-    app.appendChild(h2);
-    app.appendChild(videoEl);
-    app.appendChild(backWrap);
+    document.querySelector('.section-art')?.remove();
+    app.classList.add('music-viewer');
+    app.append(backWrap, heading, videoEl);
   }
 
   const MUSIC_CACHE_NAME = 'music-index-v1';
@@ -209,19 +215,13 @@
       const a = document.createElement('a');
       a.href = `/music/?folder=${encodeURIComponent(currentFolder + folder + '/')}`;
 
-      const img = document.createElement('img');
-      img.src = '/img/folder-placeholder.jpg';
-      img.width = 320;
-      img.height = 180;
-      img.alt = folder;
-      img.loading = 'lazy';
-      img.decoding = 'async';
+      card.classList.add('music-collection');
+      a.insertAdjacentHTML('afterbegin', '<svg class="folder-icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.65"><path d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><path d="M2 10h20"/></svg>');
 
       const titleEl = document.createElement('div');
       titleEl.className = 'music-title';
-      titleEl.textContent = `📁 ${folder}`;
+      titleEl.textContent = folder;
 
-      a.appendChild(img);
       a.appendChild(titleEl);
       card.appendChild(a);
       fragment.appendChild(card);
@@ -245,8 +245,8 @@
       thumbWrap.className = 'music-thumb';
 
       const img = document.createElement('img');
-      img.src = placeholderImg;
-      img.dataset.src = thumb || placeholderImg;
+
+      img.dataset.src = thumb;
       img.className = 'music-thumb-img is-loading';
       img.alt = title;
       img.width = 320;
@@ -273,9 +273,26 @@
       fragment.appendChild(card);
     });
 
+    if (currentFolder) {
+      const remember = item => {
+        try { sessionStorage.setItem(folderKey, JSON.stringify({ sort: sortMode, page, item })); } catch {}
+      };
+      const selected = previous?.sort === sortMode && previous.page === page && previous.item;
+      remember(selected);
+      for (const link of fragment.querySelectorAll('a[href*="?v="]')) {
+        const id = new URL(link.href).searchParams.get('v');
+        link.addEventListener('click', () => remember(id));
+        if (id === selected) requestAnimationFrame(() => link.scrollIntoView({ block: 'center', behavior: 'instant' }));
+      }
+      if (data.pageInfo?.totalPages > 1) {
+        const position = document.createElement('p');
+        position.className = 'music-load-status';
+        position.textContent = (sortMode === 'title' ? '按标题' : '按编号') + ' · 第 ' + page + ' / ' + data.pageInfo.totalPages + ' 页';
+        app.appendChild(position);
+      }
+    }
     grid.appendChild(fragment);
     app.appendChild(grid);
-
     app.appendChild(
       renderPagination({
         hasMore: Boolean(data.pageInfo?.hasMore),
@@ -301,7 +318,8 @@
           };
 
           img.onerror = () => {
-            img.src = placeholderImg;
+            img.onerror = null;
+            img.remove();
             img.classList.remove('is-loading');
             thumbnailObserver?.unobserve(img);
           };
@@ -378,6 +396,7 @@
 
   const parentLink = document.querySelector('.music-back');
   if (currentFolder && parentLink) {
+    document.getElementById('music-folder').textContent = currentFolder.split('/').filter(Boolean).pop();
     const parent = currentFolder.split('/').filter(Boolean).slice(0, -1).join('/');
     parentLink.href = parent ? `/music/?folder=${encodeURIComponent(parent + '/')}` : '/music/';
     parentLink.hidden = false;
@@ -411,4 +430,3 @@
 
   await renderFolderPage();
 })();
-

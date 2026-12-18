@@ -14,9 +14,13 @@
       <div id="shelf-search"></div>
       <div id="shelf-saved"></div>
     {{ else }}
-      <form class="site-search" action="{{ .Site.Home.RelPermalink }}" role="search">
+      {{ $local := in (slice "/music" "/children") .Path }}
+      {{ $label := "搜索书名或作者" }}
+      {{ if eq .Path "/music" }}{{ $label = "搜索诗歌或歌集" }}{{ end }}
+      {{ if eq .Path "/children" }}{{ $label = "搜索童书或章节" }}{{ end }}
+      <form class="site-search" action="{{ if $local }}{{ .RelPermalink }}{{ else }}{{ .Site.Home.RelPermalink }}{{ end }}" role="search">
         {{ partial "site-icon" "search" }}
-        <input type="search" name="q" placeholder="搜索书名或作者" aria-label="搜索书名或作者" required>
+        <input type="search" name="q" placeholder="{{ $label }}" aria-label="{{ $label }}" required>
         <kbd>/</kbd>
       </form>
       <a class="site-icon" href="{{ .Site.Home.RelPermalink }}?saved=1" title="我的收藏" aria-label="我的收藏">{{ partial "site-icon" "bookmark" }}</a>
